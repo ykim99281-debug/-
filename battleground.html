@@ -767,7 +767,7 @@ function finalizeInst(){
 const frustum=new THREE.Frustum(),pm=new THREE.Matrix4(),sph=new THREE.Sphere();
 function updateChunks(){
   updateTerrainLOD();
-  { const cp0=camera.position;for(const sg of siteGroups){const dx=sg.x-cp0.x,dz=sg.z-cp0.z;sg.g.visible=dx*dx+dz*dz<3400*3400} }
+  { const cp0=camera.position;for(const sg of siteGroups){const dx=sg.x-cp0.x,dz=sg.z-cp0.z;sg.g.visible=dx*dx+dz*dz<(TOUCH?2400:3200)*(TOUCH?2400:3200)} }
   pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(pm);
   const cp=camera.position;
   for(const c of chunkMeshes){
@@ -781,7 +781,7 @@ function updateChunks(){
 }
 async function placeVegetation(prog){
   buildKinds();
-  const step=TOUCH?22:14,VK=TOUCH?.5:.72;let cnt=0;
+  const step=TOUCH?24:16,VK=TOUCH?.5:.8;let cnt=0;
   for(let gz=-HALF+4;gz<HALF-4;gz+=step){
     for(let gx=-HALF+4;gx<HALF-4;gx+=step){
       const x=gx+rnd()*step,z=gz+rnd()*step,h=heightAt(x,z);
@@ -987,7 +987,7 @@ function hideItem(it){if(!it.mesh)return;it.mesh.visible=false;(itemPool[it.mesh
 let itemT=0;const shown=new Set();
 function updateItems(dt,t){
   itemT-=dt;
-  if(itemT<=0){itemT=.3;const cx=P.x,cz=P.z,r=170;
+  if(itemT<=0){itemT=.3;const cx=P.x,cz=P.z,r=115;
     const next=new Set();
     for(let j=((cz-r+HALF)/40)|0;j<=((cz+r+HALF)/40)|0;j++)for(let i=((cx-r+HALF)/40)|0;i<=((cx+r+HALF)/40)|0;i++){const l=itemCells.get(j*1000+i);if(!l)continue;for(const it of l){if(it.taken)continue;if(Math.hypot(it.x-cx,it.z-cz)<r){showItem(it);next.add(it)}}}
     for(const it of shown)if(!next.has(it))hideItem(it);shown.clear();for(const it of next)shown.add(it);
