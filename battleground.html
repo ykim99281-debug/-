@@ -309,7 +309,7 @@ function extraSpecs(){
   const used=new Set(SITE_SPECS.map(s=>s.name));
   const A=['붉은','푸른','큰','작은','새','옛','고요한','높은','깊은','맑은','달빛','별빛','솔','갈대','자작','버들','안개','바람','노을','은행','다람쥐','학','여우','늑대','곰','소나무','구름','샘물','돌','모래'];
   const B={city:['시티','도시'],village:['마을','골','터','말','나루','울'],town:['읍','시장','항','시'],farm:['농장','목장'],factory:['공장','광산','창고'],base:['기지','요새']};
-  const plan=[['city',1],['town',16],['village',90],['farm',16],['factory',6],['base',3]],R_={city:270,town:150,village:95,farm:105,factory:125,base:175},out=[];
+  const plan=[['city',2],['town',34],['village',200],['farm',34],['factory',14],['base',6]],R_={city:270,town:150,village:95,farm:105,factory:125,base:175},out=[];
   for(const [t,n] of plan)for(let i=0;i<n;i++){let nm;let g=0;do{nm=pick(A)+' '+pick(B[t]);g++}while(used.has(nm)&&g<60);used.add(nm);out.push({type:t,R:R_[t],name:nm})}
   return out;
 }
@@ -332,7 +332,7 @@ function placeSites(){
   }
 }
 function addCabins(){
-  for(let i=0,n=0;i<25000&&n<700;i++){
+  for(let i=0,n=0;i<90000&&n<2000;i++){
     const a=rnd()*6.283,d=Math.sqrt(rnd())*15600,x=Math.cos(a)*d,z=Math.sin(a)*d,h=baseHeight(x,z);
     if(h<6||h>55)continue;let rel=0;for(let k=0;k<6;k++){rel=Math.max(rel,Math.abs(baseHeight(x+Math.cos(k)*20,z+Math.sin(k)*20)-h))}if(rel>5)continue;
     let near=false;for(const s of sites)if(Math.hypot(s.x-x,s.z-z)<s.R*1.4+60){near=true;break}if(near)continue;
@@ -546,7 +546,7 @@ class Site{
   }
   build(){
     const g=new THREE.Group(),mk=(gb,m,sh)=>{if(!gb.p.length)return;const me=new THREE.Mesh(gb.geo(),m);me.castShadow=true;me.receiveShadow=true;g.add(me)};
-    mk(this.W,MWALL);mk(this.Rf,MROOF);mk(this.P,MPROP);scene.add(g);return g}
+    mk(this.W,MWALL);mk(this.Rf,MROOF);mk(this.P,MPROP);scene.add(g);this.W=this.Rf=this.P=null;return g}
 }
 const siteObjs=[],siteGroups=[];
 function genSites(){
@@ -767,6 +767,7 @@ function finalizeInst(){
 const frustum=new THREE.Frustum(),pm=new THREE.Matrix4(),sph=new THREE.Sphere();
 function updateChunks(){
   updateTerrainLOD();
+  { const cq=camera.position;for(const v of vehicles){const dx=v.x-cq.x,dz=v.z-cq.z;v.mesh.visible=!!v.driver||dx*dx+dz*dz<1400*1400} }
   { const cp0=camera.position;for(const sg of siteGroups){const dx=sg.x-cp0.x,dz=sg.z-cp0.z;sg.g.visible=dx*dx+dz*dz<(TOUCH?2400:3200)*(TOUCH?2400:3200)} }
   pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(pm);
   const cp=camera.position;
