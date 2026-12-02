@@ -62,7 +62,7 @@ input[type=text]{width:100%;padding:12px;border-radius:12px;border:2px solid #4c
 <canvas id="c"></canvas>
 
 <div class="hud" id="tl">
-  <div class="chip" id="me">🙂 <span id="nm">손님</span> · 🪙 <span id="cn">0</span></div>
+  <div class="chip" id="me">🙂 <span id="nm">손님</span> · 🪙 <span id="cn">0</span> · <span id="online" title="접속자">👥 1</span></div>
   <div id="em">
     <button class="btn" data-e="👋">👋</button><button class="btn" data-e="😂">😂</button><button class="btn" data-e="❤️">❤️</button><button class="btn" data-e="👍">👍</button>
   </div>
@@ -393,6 +393,72 @@ var bots=[],BN=["별빛지기","Luna","Max","Mong","건축왕","하길이","코�
   }
 })();
 
+/* ===== 멀티플레이 (파이어베이스 실시간 DB, 익명 로그인) ===== */
+var FBC={apiKey:"AIzaSyDFFs0EqhlomgiHw4CZTzRHx2clSXQZXs8",authDomain:"vwiwvwkwj.firebaseapp.com",databaseURL:"https://vwiwvwkwj-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"vwiwvwkwj",storageBucket:"vwiwvwkwj.firebasestorage.app",messagingSenderId:"870276348788",appId:"1:870276348788:web:78c0de7924c8218d734a21"};
+var NET={on:false,uid:null,D:null,ref:null,remotes:{},nRem:0,sent:null,lastSend:0,dirty:true,emo:"",emoT:0},MAXR=30,NODE="worldPlayers";
+function netState(){
+  return {n:S.name.slice(0,10),x:+P.x.toFixed(2),y:+P.y.toFixed(2),z:+P.z.toFixed(2),f:+P.face.toFixed(2),a:P.air?1:0,
+    sh:S.shirt,pa:S.pants,sk:S.skin,h:S.hat||0,e:NET.emo,et:NET.emoT,t:Date.now()};
+}
+function netSend(force){
+  if(!NET.on)return;
+  var now=Date.now(),st=netState(),o=NET.sent;
+  var moved=!o||Math.abs(o.x-st.x)>.03||Math.abs(o.y-st.y)>.03||Math.abs(o.z-st.z)>.03||Math.abs(o.f-st.f)>.05||o.a!==st.a;
+  if(!(force||NET.dirty||moved||now-NET.lastSend>4000))return;
+  if(!force&&!NET.dirty&&moved&&now-NET.lastSend<110)return;
+  NET.sent=st;NET.lastSend=now;NET.dirty=false;
+  NET.D.set(NET.ref,st).catch(function(){});
+}
+function upsertRemote(k,v){
+  if(!v||k===NET.uid||typeof v.x!=="number")return;
+  var r=NET.remotes[k];
+  var look={shirt:(v.sh|0)%PAL_SHIRT.length,pants:(v.pa|0)%PAL_PANTS.length,skin:(v.sk|0)%PAL_SKIN.length,hat:(v.h|0)%HATS.length};
+  var name=String(v.n||"손님").slice(0,10);
+  if(!r){
+    if(NET.nRem>=MAXR)return;
+    var av=makeAvatar(look,name);av.position.set(v.x,v.y,v.z);scene.add(av);
+    r={av:av,look:look,name:name,tx:v.x,ty:v.y,tz:v.z,tf:v.f||0,face:v.f||0,air:!!v.a,spd:0,et:v.et||0};
+    NET.remotes[k]=r;NET.nRem++;updateOnline();
+  }else{
+    if(name!==r.name){r.name=name;renameAv(r.av,name)}
+    if(look.shirt!==r.look.shirt||look.pants!==r.look.pants||look.skin!==r.look.skin||look.hat!==r.look.hat){r.look=look;restyle(r.av,look)}
+  }
+  r.tx=v.x;r.ty=v.y;r.tz=v.z;r.tf=v.f||0;r.air=!!v.a;r.seen=Date.now();
+  if(v.e&&v.et&&v.et!==r.et&&Date.now()-v.et<8000){r.et=v.et;say(r.av,String(v.e).slice(0,4))}
+}
+function dropRemote(k){
+  var r=NET.remotes[k];if(!r)return;
+  scene.remove(r.av);delete NET.remotes[k];NET.nRem--;updateOnline();
+}
+function updateOnline(){$("online").textContent="👥 "+(NET.nRem+1)}
+function connectNet(){
+  var base="https://www.gstatic.com/firebasejs/10.14.1/";
+  Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-database.js")]).then(function(m){
+    var A=m[0],Au=m[1],D=m[2];
+    var app=A.initializeApp(FBC,"world"),auth=Au.getAuth(app);
+    return (auth.authStateReady?auth.authStateReady():Promise.resolve()).then(function(){
+      return auth.currentUser||Au.signInAnonymously(auth)
+    }).then(function(){
+      var uid=auth.currentUser.uid,db=D.getDatabase(app),root=D.ref(db,NODE),me=D.ref(db,NODE+"/"+uid);
+      NET.uid=uid;NET.D=D;NET.ref=me;
+      D.onDisconnect(me).remove();
+      return D.set(me,netState()).then(function(){
+        NET.on=true;NET.sent=netState();NET.lastSend=Date.now();
+        D.onChildAdded(root,function(sn){upsertRemote(sn.key,sn.val())});
+        D.onChildChanged(root,function(sn){upsertRemote(sn.key,sn.val())});
+        D.onChildRemoved(root,function(sn){dropRemote(sn.key)});
+        toast("🌐 온라인! 다른 손님과 함께 놀 수 있어요");
+      });
+    });
+  }).catch(function(e){console.warn("멀티플레이 연결 실패",e);toast("오프라인 모드예요 (다른 손님은 봇이에요)")});
+}
+setInterval(function(){
+  netSend(false);
+  var now=Date.now();
+  for(var k in NET.remotes){if(now-NET.remotes[k].seen>25000)dropRemote(k)}
+},120);
+if(/^https?:$/.test(location.protocol))connectNet();
+
 /* ===== 코인 ===== */
 var coins=[];
 (function(){
@@ -447,7 +513,7 @@ function joyEnd(e){if(e.pointerId===joyId){joyId=null;joy.x=joy.y=0;knob.style.t
 joyEl.addEventListener("pointerup",joyEnd);joyEl.addEventListener("pointercancel",joyEnd);
 $("jump").addEventListener("pointerdown",function(e){jumpReq=true;e.stopPropagation()});
 // 이모티콘
-$("em").onclick=function(e){var b=e.target.closest("button");if(b){say(player,b.dataset.e);beep(660,.12)}};
+$("em").onclick=function(e){var b=e.target.closest("button");if(b){say(player,b.dataset.e);beep(660,.12);NET.emo=b.dataset.e;NET.emoT=Date.now();NET.dirty=true;netSend(true)}};
 $("bGo").onclick=function(){tryEnter()};
 
 /* ===== 근처 포털 ===== */
@@ -519,8 +585,18 @@ function loop(now){
     }else{co.t-=dt;if(co.t<=0){co.on=true;co.o.visible=true}}
   }
 
-  // 봇
-  for(var b=0;b<bots.length;b++){var bo=bots[b],av=bo.av,pp=av.position;
+  // 다른 손님(진짜 접속자) 부드럽게 따라가기
+  for(var rk in NET.remotes){var rm=NET.remotes[rk],rp=rm.av.position;
+    var ox=rp.x,oz=rp.z,f=Math.min(1,dt*10);
+    rp.x+=(rm.tx-rp.x)*f;rp.y+=(rm.ty-rp.y)*f;rp.z+=(rm.tz-rp.z)*f;
+    if(Math.hypot(rm.tx-rp.x,rm.tz-rp.z)>30){rp.set(rm.tx,rm.ty,rm.tz)}
+    rm.face+=angDiff(rm.face,rm.tf)*Math.min(1,dt*12);rm.av.rotation.y=rm.face;
+    rm.spd+=((Math.hypot(rp.x-ox,rp.z-oz)/Math.max(dt,.001))-rm.spd)*.3;
+    animate(rm.av,rm.spd,rm.air,tt+rk.length);
+  }
+  var showBots=NET.nRem===0;
+  // 봇 (접속자가 없을 때만)
+  for(var b=0;b<bots.length;b++){var bo=bots[b],av=bo.av,pp=av.position;av.visible=showBots;if(!showBots)continue;
     var ddx=bo.tx-pp.x,ddz=bo.tz-pp.z,dd=Math.hypot(ddx,ddz);
     if(bo.wait>0){bo.wait-=dt;bo.spd=0}
     else if(dd<.6){bo.wait=1+Math.random()*4;var a=Math.random()*6.28,r=6+Math.random()*50;bo.tx=Math.cos(a)*r;bo.tz=Math.sin(a)*r;bo.spd=0}
@@ -552,8 +628,8 @@ addEventListener("resize",resize);resize();
 
 window.__world={
   startObby:startObby,
-  refreshLook:function(){restyle(player,S)},
-  refreshName:function(){renameAv(player,S.name)},
+  refreshLook:function(){restyle(player,S);NET.dirty=true},
+  refreshName:function(){renameAv(player,S.name);NET.dirty=true},
   _dbg:{P:P,portals:portals,cam:cam}
 };
 camera.position.set(0,6,18);
