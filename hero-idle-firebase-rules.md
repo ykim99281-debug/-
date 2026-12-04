@@ -9,6 +9,10 @@
 | `heroIdleBans/<uid>` | 이 게임 정지·삭제 기록 | 본인, 관리자 | 관리자 (뇌절RPG 밴 규칙과 같음) |
 | `heroIdleEvent` | 진행 중인 이벤트 | 로그인한 모두 | 관리자 |
 | `heroIdleConfig` | 점검·최소 버전 | 로그인한 모두 | 관리자 |
+| `heroIdleRank/<uid>` | ⚔️ 대련 랭킹 (이름·RP·승패) | 로그인한 모두 | 본인(정지 아닐 때), 관리자 |
+| `heroIdleQueue/<uid>` | 자동 매칭 대기열 | 로그인한 모두 | 본인, 관리자 |
+| `heroIdleMatch/<uid>` | 매칭된 방 번호 전달 | 본인 | 본인, 또는 비어 있을 때 누구나(상대가 방 번호를 남겨요) |
+| `heroIdleRooms/<방>` | 대련 방 (방 번호를 알아야 읽어요) | 로그인한 모두 | 방장(만들 때는 본인이 방장일 때만), 손님 칸은 본인 이름으로만 |
 
 관리자 확인은 뇌절RPG와 같은 `brainRpgAdmins/<uid>`예요. 최고관리자는 로그인하면 자기 자신을 `brainRpgAdmins`에 `"super"`로 등록해요.
 
