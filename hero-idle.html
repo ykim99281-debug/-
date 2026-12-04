@@ -2892,6 +2892,8 @@ function pvClean(f){                                  // 상대에게서 받은 
     atk:clampN(+f.atk,1,1e250),hp:clampN(+f.hp,1,1e250),aspd:clampN(+f.aspd,.3,6),crit:clampN(+f.crit,0,.9),cdmg:clampN(+f.cdmg,1.5,4)};
 }
 /* 같은 방(seed)이면 두 사람 화면에서 똑같이 진행돼요 */
+const PVM={war:.96,mage:.97,asn:1,arc:1.04,beg:.99,pal:.9,ber:.93,nec:.99,dgn:.98,pir:.98,bard:.88,nin:.93,cln:.83,bot:.91,sam:.98,chf:.86,ice:.86,bmb:.97,vmp:.9,thr:.96,hnt:.98,alch:.99};   // 직업별 균형 보정 (같은 능력치면 어떤 직업이든 승률 약 50%)
+const PVX={smash:"💥 강타!",mana:"🔮 마나 폭발!",coin:"🪙 동전 던지기!",bones:"💀 해골 소환!",cannon:"🏴‍☠️ 대포!",wolf:"🐺 늑대 습격!",poison:"☠️ 독!",fix:"🔧 수리!",boom:"💣 BOOM!",bolt:"⚡ 번개!",dragon:"🐲 용 소환!",freeze:"❄️ 얼음!",heal:"💚 회복",beat:"🎵 박자 콤보!"};
 function pvSim(P,seed){
   const R=mulberry(seed),ev=[];
   const F=P.map((p,i)=>({p,hp:1000,nx:.6+R()*.4,sk:4.6+R()*1.8,itv:clampN(1.1/Math.sqrt(Math.max(.3,p.aspd)),.5,1.6),n:0}));
@@ -2901,12 +2903,12 @@ function pvSim(P,seed){
     let i=F[0].nx<=F[1].nx?0:1,kind="atk",tt=F[i].nx;
     const sj=F[0].sk<=F[1].sk?0:1;if(F[sj].sk<tt){i=sj;kind="skill";tt=F[sj].sk}
     t=tt;if(t>75)break;
-    const me=F[i],op=F[1-i],cls=me.p.cls,b0=base(me.p,op.p);
+    const me=F[i],op=F[1-i],cls=me.p.cls,b0=base(me.p,op.p)*(PVM[cls]||1);
     const e={t:+t.toFixed(3),w:i,k:kind,d:0,c:0,x:""};
     if(kind==="skill"){
       me.sk+=6.4+R()*1.4;
       e.d=b0*3.3*(.9+R()*.2);
-      if(cls==="chf"||cls==="vmp"||cls==="ice"){me.hp=Math.min(1000,me.hp+100);e.x=cls==="ice"?"freeze":"heal";if(cls==="ice")op.nx+=.9}
+      if(cls==="chf"||cls==="vmp"||cls==="ice"||cls==="bot"){me.hp=Math.min(1000,me.hp+(cls==="bot"?80:60));e.x=cls==="ice"?"freeze":cls==="bot"?"fix":"heal";if(cls==="ice")op.nx+=.6}
     }else{
       me.nx+=me.itv;me.n++;
       if(R()<(op.p.cls==="nin"?.18:.06)){e.k="miss";e.h=[Math.round(F[0].hp),Math.round(F[1].hp)];ev.push(e);continue}
@@ -2919,9 +2921,16 @@ function pvSim(P,seed){
       if(cls==="bmb"&&R()<.15){d+=b0*.9;e.x="boom"}
       if(cls==="thr"&&R()<.2){d+=b0*.7;e.x="bolt"}
       if(cls==="dgn"&&R()<.06){d+=b0*2;e.x="dragon"}
-      if(cls==="ice"&&R()<.1){op.nx+=.8;e.x="freeze"}
-      if(cls==="asn"||cls==="vmp")me.hp=Math.min(1000,me.hp+d*.08);
-      if(cls==="chf")me.hp=Math.min(1000,me.hp+12);
+      if(cls==="ice"&&R()<.1){op.nx+=.5;e.x="freeze"}
+      if(cls==="war"&&me.n%6===0){d*=1.8;e.x="smash"}
+      if(cls==="mage"&&R()<.15){d+=b0*.8;e.x="mana"}
+      if(cls==="beg"&&R()<.12){d+=b0*.7;e.x="coin"}
+      if(cls==="nec"&&R()<.12){d+=b0*.8;e.x="bones"}
+      if(cls==="pir"&&R()<.12){d+=b0*.9;e.x="cannon"}
+      if(cls==="hnt"&&R()<.12){d+=b0*.9;e.x="wolf"}
+      if(cls==="alch"&&R()<.12){d+=b0*.7;e.x="poison"}
+      if(cls==="asn"||cls==="vmp")me.hp=Math.min(1000,me.hp+d*.05);
+      if(cls==="chf")me.hp=Math.min(1000,me.hp+5);
       if(cls==="pal"||op.p.cls==="pal")d*=op.p.cls==="pal"?.82:1;
       e.d=d;e.c=cr?1:0;
     }
@@ -3011,12 +3020,7 @@ function pvPlay(room,meIdx,mode){
       combo[a]++;combo[v]=0;
       pvText((e.c&&!big?"💥":"")+(e.d>=1000?Math.round(e.d):e.d),cv.x+(Math.random()*30-15),cv.y-cv.h*.35,big?"#ff7ad9":e.c?"#ffd43b":"#fff",big?44:e.c?36:24,big?1000:750,70);
       if(e.c&&!big)pvText("CRITICAL!",cv.x,cv.y-cv.h*.62,"#ff6b6b",15,800,28);
-      if(e.x==="boom")pvText("💣 BOOM!",cv.x,cv.y+cv.h*.1,"#ff9f43",20,800,40);
-      if(e.x==="bolt")pvText("⚡ 번개!",cv.x,cv.y+cv.h*.1,"#ffe27a",20,800,40);
-      if(e.x==="dragon")pvText("🐲 용 소환!",cv.x,cv.y+cv.h*.1,"#ff9f43",20,800,40);
-      if(e.x==="freeze")pvText("❄️ 얼음!",cv.x,cv.y+cv.h*.1,"#9be7ff",20,800,40);
-      if(e.x==="heal")pvText("💚 회복",ca.x,ca.y-ca.h*.4,"#7bed9f",18,800,40);
-      if(e.x==="beat")pvText("🎵 박자 콤보!",cv.x,cv.y+cv.h*.1,"#ff9ff3",18,800,40);
+      if(e.x&&PVX[e.x]){const xc={heal:"#7bed9f",fix:"#7bed9f",freeze:"#9be7ff",bolt:"#ffe27a",beat:"#ff9ff3"}[e.x]||"#ff9f43";pvText(PVX[e.x],e.x==="heal"||e.x==="fix"?ca.x:cv.x,e.x==="heal"||e.x==="fix"?ca.y-ca.h*.4:cv.y+cv.h*.1,xc,19,800,40)}
       if(big||e.c){pvShake(big?12:6,big?340:200);lag+=big?.12:.05}
       if(combo[a]>=3){mid.innerHTML=`<div id="pvCb" style="font-size:26px;color:${a===meIdx?"#ffd43b":"#ff7675"}">${combo[a]} COMBO!</div>`;$("pvCb").animate([{transform:"scale(1.9)",opacity:0},{transform:"scale(1)",opacity:1,offset:.3},{opacity:0}],{duration:700});setTimeout(()=>{if($("pvCb"))mid.innerHTML=""},720)}
     },hitAt);
@@ -3083,7 +3087,7 @@ function pvResult(mode,won,me,op,room){
 }
 function pvBotFight(){
   const me=pvFighter(),r=()=>.75+Math.random()*.5,nm=["연습봇 ⚙️","그림자 용사","불꽃 검객","얼음 마녀 봇","번개 소년","철벽 로봇","떠돌이 닌자","용기 있는 꼬마"],cl=Object.keys(CLS);
-  const bot={uid:"bot",name:nm[Math.floor(Math.random()*nm.length)],cls:cl[Math.floor(Math.random()*cl.length)],rp:Math.max(0,me.rp+Math.round((Math.random()-.4)*220)),atk:me.atk*r(),hp:me.hp*r(),aspd:clampN(me.aspd*r(),.4,6),crit:me.crit,cdmg:me.cdmg};
+  const bot={uid:"bot",name:nm[Math.floor(Math.random()*nm.length)],cls:cl[Math.floor(Math.random()*cl.length)],rp:Math.max(0,me.rp+Math.round((Math.random()-.4)*220)),atk:me.atk*r()*.92,hp:me.hp*r()*.92,aspd:clampN(me.aspd*r(),.4,6),crit:me.crit,cdmg:me.cdmg};
   pvPlay({host:Object.assign({uid:"me"},me),guest:bot,seed:Math.floor(Math.random()*2147483646)+1,startAt:Date.now()+4200,mode:"bot"},0,"bot");
 }
 /* ---- 대련 탭 ---- */
@@ -3285,7 +3289,7 @@ function setRole(r){
 function startSession(){
   if(sessionOn)return;sessionOn=true;
   const {D,db}=FB,uid=cur.uid,noop=()=>{};
-  if(isSuper()){setRole("super");D.set(D.ref(db,"brainRpgAdmins/"+uid),"super").catch(e=>console.warn("super reg",e))}   // 뇌절RPG처럼 최고관리자 등록(규칙이 요구해요)
+  if(isSuper()){setRole("super");D.set(D.ref(db,"brainRpgAdmins/"+uid),"super").then(()=>{window.__superOk=1}).catch(e=>{console.warn("super reg",e);HG().toast("⚠️ 최고관리자 등록 실패: Firebase 규칙을 최신으로 게시했는지 확인해 주세요 ("+errMsg(e).slice(0,30)+")")})}   // 뇌절RPG처럼 최고관리자 등록(규칙이 요구해요)
   D.onValue(D.ref(db,"heroIdleBans/"+uid),sn=>{const v=sn.val();if(v){cloudOn=false;block("ban",v)}},noop);
   D.onValue(D.ref(db,"brainRpgAdmins/"+uid),sn=>{const v=sn.val();setRole(isSuper()?"super":v?"admin":null)},()=>{if(!roleKnown)setRole(isSuper()?"super":null)});
   D.onValue(D.ref(db,".info/serverTimeOffset"),sn=>{ys=sn.val()||0},noop);
