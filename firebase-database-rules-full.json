@@ -334,7 +334,8 @@
     "heroIdleChat": {
       ".read": "auth != null",
       ".indexOn": [
-        "t"
+        "t",
+        "u"
       ],
       "$mid": {
         ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid && !root.child('heroIdleBans/' + auth.uid).exists() && !root.child('heroIdleMutes/' + auth.uid).exists() && !root.child('heroIdleConfig/maint/on').exists()) || (data.exists() && !newData.exists() && data.child('u').val() === auth.uid) || root.child('brainRpgAdmins/' + auth.uid).exists())",
