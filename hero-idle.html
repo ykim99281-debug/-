@@ -201,6 +201,24 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 #heroBlock.show{display:flex}
 #evBar{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:95;background:#000b;border:1px solid #fdcb6e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:#ffd36a;display:none;white-space:nowrap}
 /* 로그인 */
+/* 채팅 · 문서 */
+#tabs{overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;padding-left:11px;padding-right:11px;white-space:nowrap}
+#chatList{height:250px;overflow-y:auto;background:#0004;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.cm{background:#2b2655;border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.35;word-break:break-all;align-self:flex-start;max-width:92%}
+.cm.me{background:#4a3fa8;align-self:flex-end}
+.cm.notice{background:#7a4a00;border:1px solid #fdcb6e;align-self:stretch;max-width:100%}
+.cm .ch{display:flex;gap:6px;align-items:baseline}.cm .ch b{font-size:12px;color:#fdcb6e}.cm .ch small{font-size:10px;opacity:.6}
+.chRow{display:flex;gap:6px;margin-top:8px}.chRow input{flex:1;min-width:0;padding:11px;border-radius:12px;border:2px solid #4b4770;background:#1a1730;color:#fff;font-size:14px;font-family:inherit;user-select:text;-webkit-user-select:text}
+.chLinks{margin-top:8px;font-size:11px;opacity:.75;text-align:center}.chLinks a,.lnk{color:#cdbdf5;text-decoration:underline;font-weight:700;cursor:pointer}
+#docOv,#chSheet{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
+#docOv.show,#chSheet.show{display:flex}
+#docBox{width:100%;max-width:440px;max-height:86vh;background:#272250;border:2px solid #fdcb6e;border-radius:18px;padding:16px;display:flex;flex-direction:column}
+#docBody{overflow-y:auto;font-size:13px;line-height:1.6;color:#e8e4ff;margin:8px 0;user-select:text;-webkit-user-select:text}
+#docBody h3{margin:0 0 4px;font-size:17px;color:#fdcb6e}#docBody h4{margin:12px 0 2px;font-size:13.5px;color:#fff}#docBody p{margin:2px 0}#docBody ul{margin:2px 0;padding-left:18px}
+#chBox{width:100%;max-width:340px;background:#272250;border:2px solid #fdcb6e;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+#chBox .who{font-weight:900;color:#fdcb6e;font-size:14px}#chBox .txt{font-size:12px;opacity:.8;word-break:break-all}
+.agr{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12px;color:#cdbdf5;margin:0 0 10px}.agr input{width:18px;height:18px;margin-top:1px;flex:none}
 #loginModal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 18%,#3b2f80,#12101f 70%)}
 #loginModal.show{display:flex}
 #lbox{width:100%;max-width:360px;background:#272250;border:2px solid #fdcb6e;border-radius:22px;padding:24px 20px;text-align:center}
@@ -329,6 +347,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
     <button class="tab" data-t="3">🐾 펫</button>
     <button class="tab" data-t="4">🔥 환생</button>
     <button class="tab" data-t="5">⚔️ 대련</button>
+    <button class="tab" data-t="6">💬 채팅</button>
   </div>
 
   <div id="panel">
@@ -381,6 +400,12 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
       <div id="pvTop"></div>
     </div>
     <!-- 환생 -->
+    <div class="pg" id="pg6">
+      <div id="chatList"><div class="cm">💬 채팅을 불러오는 중...</div></div>
+      <div class="chRow"><input id="chIn" maxlength="100" placeholder="메시지 (욕설·광고·개인정보 금지)" autocomplete="off"><button class="btn" id="chSend" style="min-width:70px">보내기</button></div>
+      <label id="chNoticeRow" style="display:none;margin-top:6px;font-size:12px"><input type="checkbox" id="chNotice"> 📢 공지로 보내기 (관리자)</label>
+      <div class="chLinks">글을 누르면 <b>신고·차단</b>할 수 있어요 · <a data-doc="terms">이용약관</a> · <a data-doc="privacy">개인정보 처리방침</a></div>
+    </div>
     <div class="pg" id="pg4">
       <div class="row"><div class="ic" id="clsIc"></div><div class="tx"><b>내 직업: <span id="clsName"></span></b><small id="clsDesc"></small></div><button class="btn" id="changeBtn" style="min-width:84px">🔄 직업<br>바꾸기</button></div>
       <div class="row" style="display:block"><b>🎚️ 난이도</b><small style="display:block;margin:2px 0 8px;opacity:.8" id="diffInfo"></small><div class="seg" id="diffSeg" style="margin:0"><button data-d="e">😊 쉬움</button><button data-d="n">😐 보통</button><button data-d="h">😈 어려움</button></div></div>
@@ -406,6 +431,16 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
         <div style="display:flex;flex-direction:column;gap:6px"><button class="btn" id="expBtn" style="min-width:80px;padding:7px 8px">내보내기</button><button class="btn" id="impBtn" style="min-width:80px;padding:7px 8px">불러오기</button></div>
       </div>
       <div class="row">
+        <div class="ic">📜</div>
+        <div class="tx"><b>이용약관 · 개인정보 처리방침</b><small>채팅 규칙과 내 정보가 어떻게 쓰이는지 볼 수 있어요</small></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><button class="btn" data-doc="terms" style="min-width:80px;padding:7px 8px">이용약관</button><button class="btn" data-doc="privacy" style="min-width:80px;padding:7px 8px">개인정보</button></div>
+      </div>
+      <div class="row">
+        <div class="ic">☁️</div>
+        <div class="tx"><b>내 클라우드 데이터 삭제</b><small>서버에 있는 내 게임 데이터·랭킹을 지워요 (뇌절RPG 계정은 그대로)</small></div>
+        <button class="btn off" id="cloudDelBtn" style="min-width:80px">삭제</button>
+      </div>
+      <div class="row">
         <div class="ic">🗑️</div>
         <div class="tx"><b>처음부터 다시</b><small>저장 데이터를 모두 지워요</small></div>
         <button class="btn off" id="resetBtn">초기화</button>
@@ -416,10 +451,13 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 
 <button id="admFab" title="관리자 패널">🛠️</button><div id="evBar"></div><div id="heroBlock"></div>
 <div id="admOv"><div id="admBox"></div></div>
+<div id="docOv"><div id="docBox"><div id="docBody"></div><button class="btn" id="docClose" style="width:100%;padding:12px">닫기</button></div></div>
+<div id="chSheet"><div id="chBox"></div></div>
 <div id="loginModal"><div id="lbox">
   <div class="logo">🦸</div><h1>용사 키우기</h1><p>뇌절RPG와 같은 계정으로 로그인해요!</p>
   <input id="lname" placeholder="아이디(닉네임)" maxlength="10" autocomplete="username">
   <input id="lpw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" maxlength="24">
+  <label class="agr"><input type="checkbox" id="lagree"><span>회원가입하면 <a class="lnk" data-doc="terms">이용약관</a>과 <a class="lnk" data-doc="privacy">개인정보 처리방침</a>에 동의한 것으로 봐요. (회원가입할 때 체크해 주세요)</span></label>
   <div id="lerr"></div>
   <div style="display:flex;gap:8px"><button class="btn" id="lgo" style="flex:1;padding:14px">로그인</button><button class="btn" id="lup" style="flex:1;padding:14px;background:#4b4770">회원가입</button></div>
   <div id="lstat" style="margin-top:8px;font-size:12px;color:#cdbdf5;min-height:1.3em">☁️ 클라우드 연결 중...</div>
@@ -453,6 +491,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
     const nick=$("lname").value.trim().normalize("NFC"),pw=$("lpw").value;
     if(!nick||nick.length>10)return err("아이디는 1~10글자로 해줘요");
     if(pw.length<6)return err("비밀번호는 6자 이상이에요");
+    if(signup&&!$("lagree").checked)return err("회원가입은 이용약관·개인정보 처리방침에 동의해야 해요 (위 체크)");
     $("lgo").disabled=$("lup").disabled=true;err("⏳ 처리 중...");
     try{
       const C=await window.__cloudP;
@@ -704,6 +743,60 @@ CSK.thr=mk("u",[
     {ic:"🔌",n:"전기 장사",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
     {ic:"⛈️",n:"뇌우",cd:28,color:"#ffe27a",kind:"aoe",mul:50,fx:"firerain"},
     {ic:"⚡",n:"천둥신의 분노",cd:45,color:"#fff3b0",kind:"aoe",mul:150,fx:"judge"}]);
+CSK.kni=mk("e",[
+    {ic:"🛡️",n:"방패 강타",cd:10,color:"#74b9ff",kind:"snipe",mul:14,fx:"strike"},
+    {ic:"💙",n:"기사의 맹세",cd:20,color:"#74b9ff",kind:"heal",fx:"heal"},
+    {ic:"🏰",n:"철벽 방어",cd:26,color:"#b2bec3",kind:"shield",dur:5,fx:"shield"},
+    {ic:"🐎",n:"기마 돌격",cd:20,color:"#dfe6e9",kind:"aoe",mul:18,fx:"slam"},
+    {ic:"⚔️",n:"전투 함성",cd:30,color:"#ff7675",kind:"rage",dur:8,fx:"rage"},
+    {ic:"👑",n:"왕실 보급",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
+    {ic:"🗡️",n:"검의 폭풍",cd:28,color:"#dfe6e9",kind:"aoe",mul:50,fx:"flurry"},
+    {ic:"🏆",n:"성기사단 출격",cd:45,color:"#74b9ff",kind:"aoe",mul:150,fx:"judge"}]);
+CSK.shm=mk("f",[
+    {ic:"📿",n:"부적 던지기",cd:10,color:"#ffeaa7",kind:"snipe",mul:14,fx:"snipe"},
+    {ic:"🔔",n:"방울 정화",cd:20,color:"#55efc4",kind:"heal",fx:"heal"},
+    {ic:"🪬",n:"부적 결계",cd:26,color:"#ffeaa7",kind:"shield",dur:5,fx:"shield"},
+    {ic:"🕯️",n:"도깨비불",cd:20,color:"#74b9ff",kind:"aoe",mul:18,fx:"fire"},
+    {ic:"🥁",n:"신내림 북",cd:30,color:"#ff7675",kind:"rage",dur:8,fx:"rage"},
+    {ic:"🍚",n:"풍년 굿",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
+    {ic:"👻",n:"귀신 행렬",cd:28,color:"#a29bfe",kind:"aoe",mul:50,fx:"curse"},
+    {ic:"🐯",n:"산신령 강림",cd:45,color:"#fdcb6e",kind:"aoe",mul:150,fx:"legion"}]);
+CSK.ang=mk("q",[
+    {ic:"✨",n:"빛의 화살",cd:10,color:"#fff3b0",kind:"snipe",mul:14,fx:"starbeam"},
+    {ic:"💛",n:"치유의 빛",cd:20,color:"#fff3b0",kind:"heal",fx:"heal"},
+    {ic:"🪽",n:"날개 보호막",cd:26,color:"#fff",kind:"shield",dur:5,fx:"shield"},
+    {ic:"🎺",n:"나팔 소리",cd:20,color:"#ffe27a",kind:"aoe",mul:18,fx:"notes"},
+    {ic:"😇",n:"성스러운 가호",cd:30,color:"#fff3b0",kind:"rage",dur:8,fx:"rage"},
+    {ic:"🕊️",n:"축복의 비둘기",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
+    {ic:"☀️",n:"심판의 빛",cd:28,color:"#ffe27a",kind:"aoe",mul:50,fx:"smite"},
+    {ic:"👼",n:"대천사 강림",cd:45,color:"#fff3b0",kind:"aoe",mul:150,fx:"holysword"}]);
+CSK.dmn=mk("z",[
+    {ic:"🔱",n:"지옥 삼지창",cd:10,color:"#ff4757",kind:"snipe",mul:14,fx:"stab"},
+    {ic:"🩸",n:"영혼 흡수",cd:20,color:"#ff4757",kind:"heal",fx:"heal"},
+    {ic:"🔥",n:"불꽃 방벽",cd:26,color:"#ff7f50",kind:"shield",dur:5,fx:"shield"},
+    {ic:"👿",n:"지옥불 세례",cd:20,color:"#ff4757",kind:"aoe",mul:18,fx:"fire"},
+    {ic:"😈",n:"악마의 계약",cd:30,color:"#a55eea",kind:"rage",dur:8,fx:"rage"},
+    {ic:"💰",n:"영혼 거래",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
+    {ic:"🌋",n:"용암 폭발",cd:28,color:"#ff4757",kind:"aoe",mul:50,fx:"volcano"},
+    {ic:"👹",n:"마왕 강림",cd:45,color:"#c0392b",kind:"aoe",mul:150,fx:"inferno"}]);
+CSK.fsh=mk("A",[
+    {ic:"🎣",n:"낚싯대 채기",cd:10,color:"#74b9ff",kind:"snipe",mul:14,fx:"snipe"},
+    {ic:"🍣",n:"회 한 접시",cd:20,color:"#ff9ff3",kind:"heal",fx:"heal"},
+    {ic:"🥅",n:"그물 방어",cd:26,color:"#b2bec3",kind:"shield",dur:5,fx:"shield"},
+    {ic:"🐟",n:"물고기 폭탄",cd:20,color:"#74b9ff",kind:"aoe",mul:18,fx:"flask"},
+    {ic:"🌊",n:"파도 타기",cd:30,color:"#0abde3",kind:"rage",dur:8,fx:"rage"},
+    {ic:"🐠",n:"대어 판매",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
+    {ic:"🦈",n:"상어 습격",cd:28,color:"#74b9ff",kind:"aoe",mul:50,fx:"wave"},
+    {ic:"🐋",n:"고래 소환",cd:45,color:"#0984e3",kind:"aoe",mul:150,fx:"iceage"}]);
+CSK.frm=mk("B",[
+    {ic:"🔱",n:"쇠스랑 찌르기",cd:10,color:"#a0522d",kind:"snipe",mul:14,fx:"stab"},
+    {ic:"🥕",n:"당근 먹기",cd:20,color:"#ff9f43",kind:"heal",fx:"heal"},
+    {ic:"🌽",n:"옥수수 방벽",cd:26,color:"#feca57",kind:"shield",dur:5,fx:"shield"},
+    {ic:"🍅",n:"토마토 투척",cd:20,color:"#ff4757",kind:"aoe",mul:18,fx:"flask"},
+    {ic:"🌾",n:"추수 광란",cd:30,color:"#feca57",kind:"rage",dur:8,fx:"rage"},
+    {ic:"🚜",n:"대풍년",cd:40,color:"#fdcb6e",kind:"gold",dur:10,fx:"gold"},
+    {ic:"🐂",n:"황소 떼",cd:28,color:"#a0522d",kind:"aoe",mul:50,fx:"quake"},
+    {ic:"🌪️",n:"농장 토네이도",cd:45,color:"#b2bec3",kind:"aoe",mul:150,fx:"thunderdragon"}]);
 CSK.hnt=mk("v",[
     {ic:"🏹",n:"급소 사격",cd:10,color:"#8bc34a",kind:"snipe",mul:14,fx:"snipe"},
     {ic:"🌿",n:"약초 치료",cd:20,color:"#55efc4",kind:"heal",fx:"heal"},
@@ -756,14 +849,26 @@ const ULT={
        {ic:"🔱",n:"뇌신 강림",cd:75,color:"#fff3b0",kind:"aoe",mul:1200,fx:"summonbig",emo:"⚡",mode:"holy"}],
   hnt:[{ic:"🌠",n:"별빛 화살비",cd:55,color:"#8bc34a",kind:"aoe",mul:400,fx:"meteorstorm",emo:"🏹"},
        {ic:"🐻",n:"숲의 왕 강림",cd:75,color:"#8bc34a",kind:"aoe",mul:1200,fx:"summonbig",emo:"🐻",mode:"stomp"}],
+  kni:[{ic:"⚔️",n:"성검 개방",cd:55,color:"#74b9ff",kind:"aoe",mul:400,fx:"holysword"},
+       {ic:"🏰",n:"왕국 수호령",cd:75,color:"#74b9ff",kind:"aoe",mul:1200,fx:"summonbig",emo:"🛡️",mode:"holy"}],
+  shm:[{ic:"👻",n:"백귀야행",cd:55,color:"#a29bfe",kind:"aoe",mul:400,fx:"curse"},
+       {ic:"🐯",n:"호랑이 신령",cd:75,color:"#fdcb6e",kind:"aoe",mul:1200,fx:"summonbig",emo:"🐯",mode:"stomp"}],
+  ang:[{ic:"☀️",n:"천상의 빛",cd:55,color:"#fff3b0",kind:"aoe",mul:400,fx:"starbeam"},
+       {ic:"👼",n:"대천사 강림",cd:75,color:"#fff3b0",kind:"aoe",mul:1200,fx:"summonbig",emo:"👼",mode:"holy"}],
+  dmn:[{ic:"🌋",n:"지옥문 개방",cd:55,color:"#ff4757",kind:"aoe",mul:400,fx:"volcano"},
+       {ic:"👹",n:"마왕 강림",cd:75,color:"#c0392b",kind:"aoe",mul:1200,fx:"summonbig",emo:"👹",mode:"bone"}],
+  fsh:[{ic:"🌊",n:"해일",cd:55,color:"#0abde3",kind:"aoe",mul:400,fx:"wave"},
+       {ic:"🐋",n:"고래 강림",cd:75,color:"#0984e3",kind:"aoe",mul:1200,fx:"summonbig",emo:"🐋",mode:"stomp"}],
+  frm:[{ic:"🌪️",n:"농장 토네이도",cd:55,color:"#b2bec3",kind:"aoe",mul:400,fx:"thunderdragon"},
+       {ic:"🚜",n:"거대 트랙터 질주",cd:75,color:"#fdcb6e",kind:"aoe",mul:1200,fx:"summonbig",emo:"🚜",mode:"stomp"}],
   alch:[{ic:"☢️",n:"핵 실험",cd:55,color:"#7bed9f",kind:"aoe",mul:400,fx:"nuke"},
        {ic:"🧊",n:"절대영도",cd:75,color:"#9be7ff",kind:"aoe",mul:1200,fx:"iceage"}],
 };
-Object.keys(ULT).forEach(k=>{const pre={war:"w",mage:"m",arc:"a",asn:"s",pal:"p",ber:"b",nec:"n",dgn:"d",beg:"g",pir:"o",bard:"t",alch:"c",nin:"j",cln:"k",bot:"r",sam:"x",chf:"h",ice:"i",bmb:"l",vmp:"y",thr:"u",hnt:"v"}[k];
+Object.keys(ULT).forEach(k=>{const pre={war:"w",mage:"m",arc:"a",asn:"s",pal:"p",ber:"b",nec:"n",dgn:"d",beg:"g",pir:"o",bard:"t",alch:"c",nin:"j",cln:"k",bot:"r",sam:"x",chf:"h",ice:"i",bmb:"l",vmp:"y",thr:"u",hnt:"v",kni:"e",shm:"f",ang:"q",dmn:"z",fsh:"A",frm:"B"}[k];
   ULT[k].forEach((x,i)=>CSK[k].push(Object.assign({id:pre+(9+i),price:PR[8+i],star:STAR[8+i]},x,{id:pre+(9+i)})))});
 const DEF={};Object.values(CSK).forEach(l=>l.forEach(d=>DEF[d.id]=d));
 let SKILLS=[];
-const clsPre=()=>({war:"w",mage:"m",arc:"a",asn:"s",pal:"p",ber:"b",nec:"n",dgn:"d",beg:"g",pir:"o",bard:"t",alch:"c",nin:"j",cln:"k",bot:"r",sam:"x",chf:"h",ice:"i",bmb:"l",vmp:"y",thr:"u",hnt:"v"}[S.cls||"war"]);
+const clsPre=()=>({war:"w",mage:"m",arc:"a",asn:"s",pal:"p",ber:"b",nec:"n",dgn:"d",beg:"g",pir:"o",bard:"t",alch:"c",nin:"j",cln:"k",bot:"r",sam:"x",chf:"h",ice:"i",bmb:"l",vmp:"y",thr:"u",hnt:"v",kni:"e",shm:"f",ang:"q",dmn:"z",fsh:"A",frm:"B"}[S.cls||"war"]);
 const sid=r=>clsPre()+r;                       // 현재 직업의 r번째 스킬 id
 function setSkills(){SKILLS=[{id:"cls",price:0,star:1,kind:"core"},...CSK[S.cls||"war"]]}
 const PETS=[
@@ -774,9 +879,9 @@ const PETS=[
   {n:"드래곤",e:"🐲",cost:500, t:"atk", v:1.00},
   {n:"유니콘",e:"🦄",cost:1000,t:"gold",v:1.00},
 ];
-const CLS_NEED={war:0,mage:0,arc:0,asn:1,pal:1,ber:2,nec:3,dgn:4,beg:0,pir:2,bard:3,alch:4,nin:5,cln:6,bot:7,sam:8,chf:9,ice:10,bmb:11,vmp:12,thr:13,hnt:14};   // 필요한 환생 횟수 (환생할수록 새 직업이 열려요)
-const CM={war:{a:1,h:2.2,s:1,c:0},mage:{a:1.3,h:.8,s:1,c:0},arc:{a:1,h:1,s:1.6,c:.1},asn:{a:1.7,h:.3,s:1.35,c:.15},pal:{a:1,h:1.8,s:1,c:0},ber:{a:1.4,h:1.2,s:1.1,c:0},nec:{a:1.3,h:.9,s:1,c:0},dgn:{a:1.25,h:1.4,s:1.2,c:.05},beg:{a:.7,h:.8,s:1,c:0},pir:{a:1.3,h:1.1,s:1.15,c:.1},bard:{a:1,h:1,s:1.25,c:0},alch:{a:1.15,h:1,s:1,c:0},nin:{a:1.2,h:.7,s:1.4,c:.1},cln:{a:.9,h:1.1,s:1,c:0},bot:{a:1.1,h:1.5,s:1,c:0},sam:{a:1.45,h:.9,s:1.1,c:.2},chf:{a:1,h:1.3,s:1,c:0},ice:{a:1.3,h:.9,s:1,c:0},bmb:{a:1.2,h:.9,s:1,c:0},vmp:{a:1.25,h:.8,s:1.1,c:.05},thr:{a:1.3,h:.8,s:1.1,c:0},hnt:{a:1.1,h:1,s:1.3,c:.1}};
-const MELEE=["vmp","sam","war","asn","pal","ber","dgn","beg","pir"];
+const CLS_NEED={war:0,mage:0,arc:0,asn:1,pal:1,ber:2,nec:3,dgn:4,beg:0,pir:2,bard:3,alch:4,nin:5,cln:6,bot:7,sam:8,chf:9,ice:10,bmb:11,vmp:12,thr:13,hnt:14,kni:15,shm:16,ang:17,dmn:18,fsh:19,frm:20};   // 필요한 환생 횟수 (환생할수록 새 직업이 열려요)
+const CM={war:{a:1,h:2.2,s:1,c:0},mage:{a:1.3,h:.8,s:1,c:0},arc:{a:1,h:1,s:1.6,c:.1},asn:{a:1.7,h:.3,s:1.35,c:.15},pal:{a:1,h:1.8,s:1,c:0},ber:{a:1.4,h:1.2,s:1.1,c:0},nec:{a:1.3,h:.9,s:1,c:0},dgn:{a:1.25,h:1.4,s:1.2,c:.05},beg:{a:.7,h:.8,s:1,c:0},pir:{a:1.3,h:1.1,s:1.15,c:.1},bard:{a:1,h:1,s:1.25,c:0},alch:{a:1.15,h:1,s:1,c:0},nin:{a:1.2,h:.7,s:1.4,c:.1},cln:{a:.9,h:1.1,s:1,c:0},bot:{a:1.1,h:1.5,s:1,c:0},sam:{a:1.45,h:.9,s:1.1,c:.2},chf:{a:1,h:1.3,s:1,c:0},ice:{a:1.3,h:.9,s:1,c:0},bmb:{a:1.2,h:.9,s:1,c:0},vmp:{a:1.25,h:.8,s:1.1,c:.05},thr:{a:1.3,h:.8,s:1.1,c:0},hnt:{a:1.1,h:1,s:1.3,c:.1},kni:{a:1.05,h:1.9,s:1,c:0},shm:{a:1.2,h:.9,s:1,c:.05},ang:{a:1.1,h:1.2,s:1.1,c:.05},dmn:{a:1.35,h:.9,s:1,c:.1},fsh:{a:.95,h:1.1,s:1.2,c:.1},frm:{a:.95,h:1.6,s:1,c:0}};
+const MELEE=["kni","dmn","frm","vmp","sam","war","asn","pal","ber","dgn","beg","pir"];
 const CLS={
   war :{n:"전사",  d:"체력 +120%",           skill:"⚔️ 대폭격",  cd:8, color:"#ff7675",info:"필살기: 5배 강타"},
   mage:{n:"마법사",d:"공격력 +30%, 체력 -20%",skill:"⚡ 번개",    cd:10,color:"#a29bfe",info:"필살기: 8배 번개 데미지"},
@@ -799,6 +904,12 @@ const CLS={
   vmp :{n:"뱀파이어",d:"공격력 +25%, 공속 +10%, 체력 -20%, 준 피해의 7% 흡혈 (패시브)",skill:"🦇 박쥐 떼",cd:9,color:"#c0392b",info:"필살기: 전체 6배 박쥐 습격 + 흡혈"},
   thr :{n:"번개술사",d:"공격력 +30%, 공속 +10%, 체력 -20%, 공격할 때 20% 확률로 번개가 4마리에게 튀어요 (패시브)",skill:"⚡ 천둥 번개",cd:9,color:"#ffe27a",info:"필살기: 전체 7배 번개"},
   hnt :{n:"사냥꾼",d:"공격력 +10%, 공속 +30%, 치명타 +10%, 늑대 2마리가 함께 싸워요 (패시브)",skill:"🏹 화살 사냥",cd:9,color:"#8bc34a",info:"필살기: 화살 8발 (각 1.3배)"},
+  kni :{n:"기사",d:"체력 +90%, 공격할 때 15% 확률로 방패 강타 (1.6배 추가 피해) (패시브)",skill:"🛡️ 방패 돌격",cd:9,color:"#74b9ff",info:"필살기: 전체 6배 돌격"},
+  shm :{n:"무당",d:"공격력 +20%, 체력 -10%, 공격할 때 20% 확률로 부적이 2마리에게 추가 피해 (패시브)",skill:"📿 부적 난사",cd:9,color:"#ffeaa7",info:"필살기: 부적 6발 (각 2.2배)"},
+  ang :{n:"천사",d:"공격력 +10%, 체력 +20%, 공속 +10%, 공격할 때 12% 확률로 체력 6% 회복 (패시브)",skill:"✨ 치유의 빛",cd:9,color:"#fff3b0",info:"필살기: 전체 6배 + 체력 25% 회복"},
+  dmn :{n:"악마",d:"공격력 +35%, 체력 -10%, 공격할 때 10% 확률로 지옥불이 전체에게 번져요 (패시브)",skill:"👿 지옥불 세례",cd:9,color:"#ff4757",info:"필살기: 전체 7배 지옥불"},
+  fsh :{n:"낚시꾼",d:"공속 +20%, 체력 +10%, 공격할 때 10% 확률로 대어를 낚아 골드를 얻어요 (패시브)",skill:"🎣 대어 낚기",cd:9,color:"#74b9ff",info:"필살기: 전체 6배 + 골드 획득"},
+  frm :{n:"농부",d:"체력 +60%, 공격할 때 8% 확률로 수확해서 체력 8% 회복 (패시브)",skill:"🌾 대풍년 수확",cd:9,color:"#feca57",info:"필살기: 전체 6배 + 체력 15% 회복"},
   alch:{n:"연금술사",d:"공격력 +15%, 처치할 때 25% 확률로 물약을 얻어 체력 20% 회복 (패시브)",skill:"⚗️ 폭발 플라스크",cd:10,color:"#55efc4",info:"필살기: 전체 6배 폭발"},
 };
 
@@ -869,7 +980,7 @@ const skLv=id=>S.sk[id]||1;
 const owned=id=>id==="cls"||!!(S.own&&S.own[id]);
 function skVals(id){
   const d=DEF[id]||{},lv=skLv(id),m=1+0.15*(lv-1);
-  const base=id==="cls"?({war:5,mage:8,arc:1,asn:2,pal:5,ber:6,nec:7,dgn:6,beg:3,pir:6,bard:5,alch:6,nin:1.5,cln:3,bot:6,sam:6,chf:5,ice:7,bmb:6,vmp:6,thr:7,hnt:1.3}[S.cls||"war"]):(d.mul||0);
+  const base=id==="cls"?({war:5,mage:8,arc:1,asn:2,pal:5,ber:6,nec:7,dgn:6,beg:3,pir:6,bard:5,alch:6,nin:1.5,cln:3,bot:6,sam:6,chf:5,ice:7,bmb:6,vmp:6,thr:7,hnt:1.3,kni:6,shm:2.2,ang:6,dmn:7,fsh:6,frm:6}[S.cls||"war"]):(d.mul||0);
   return{m,lv,dmg:base*m,heal:Math.min(0.95,0.5+0.03*(lv-1)),
     dur:Math.min(d.kind==="rage"?20:d.kind==="shield"?12:30,(d.dur||0)+0.5*(lv-1)),
     atk:2+0.1*(lv-1),gold:3+0.2*(lv-1),frz:Math.min(8,3+0.2*(lv-1))};
@@ -879,7 +990,7 @@ function skInfo(id){
   const v=skVals(id);
   if(id==="cls"){const k=CLS[S.cls||"war"],p=k.skill.split(" ");
     return{ic:p[0],n:p.slice(1).join(" "),cd:k.cd,color:k.color,price:0,
-      desc:S.cls==="war"?`몬스터 전체 강타 (가장 가까운 적 ${n1(v.dmg)}배, 나머지 60%)`:S.cls==="mage"?`몬스터 전체에 ${n1(v.dmg)}배 번개 폭풍`:S.cls==="asn"?`8연속 베기 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="hnt"?`화살 8발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="vmp"?`전체 ${n1(v.dmg)}배 + 체력 15% 흡혈`:S.cls==="sam"?`전체 ${n1(v.dmg)}배 거합 베기`:S.cls==="chf"?`전체 ${n1(v.dmg)}배 + 체력 20% 회복`:S.cls==="ice"?`전체 ${n1(v.dmg)}배 + 3초 얼리기`:S.cls==="nin"?`수리검 10발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="cln"?`풍선 6발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="arc"?`화살 8발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="pal"?`전체 ${n1(v.dmg)}배 강타`:S.cls==="nec"?`전체 ${n1(v.dmg)}배 공격`:`전체 ${n1(v.dmg)}배 공격`}}
+      desc:S.cls==="war"?`몬스터 전체 강타 (가장 가까운 적 ${n1(v.dmg)}배, 나머지 60%)`:S.cls==="mage"?`몬스터 전체에 ${n1(v.dmg)}배 번개 폭풍`:S.cls==="asn"?`8연속 베기 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="hnt"?`화살 8발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="vmp"?`전체 ${n1(v.dmg)}배 + 체력 15% 흡혈`:S.cls==="sam"?`전체 ${n1(v.dmg)}배 거합 베기`:S.cls==="chf"?`전체 ${n1(v.dmg)}배 + 체력 20% 회복`:S.cls==="ice"?`전체 ${n1(v.dmg)}배 + 3초 얼리기`:S.cls==="nin"?`수리검 10발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="cln"?`풍선 6발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="shm"?`부적 6발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="ang"?`전체 ${n1(v.dmg)}배 + 체력 25% 회복`:S.cls==="frm"?`전체 ${n1(v.dmg)}배 + 체력 15% 회복`:S.cls==="fsh"?`전체 ${n1(v.dmg)}배 + 골드 획득`:S.cls==="arc"?`화살 8발 (각 ${n1(v.dmg)}배, 랜덤 대상)`:S.cls==="pal"?`전체 ${n1(v.dmg)}배 강타`:S.cls==="nec"?`전체 ${n1(v.dmg)}배 공격`:`전체 ${n1(v.dmg)}배 공격`}}
   const d=DEF[id];
   const desc={snipe:`가장 가까운 적 하나에 ${n1(v.dmg)}배 강타`,heal:`체력 ${Math.round(v.heal*100)}% 즉시 회복`,
     shield:`${n1(v.dur)}초 동안 몬스터 공격을 모두 막아요`,aoe:`몬스터 전체에 ${n1(v.dmg)}배 공격`,
@@ -1055,6 +1166,45 @@ const HEROES={
     FACE+`<path d="M44 84 Q60 94 76 84" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>`+
     `<path d="M30 60 L24 30 L40 42 L42 14 L54 36 L64 10 L72 36 L88 18 L86 44 L96 38 L90 62 Q80 46 60 44 Q40 46 30 60z" fill="#ffe27a" ${O}/>`+
     `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#2e86de")}<rect x="97" y="30" width="6" height="76" rx="3" fill="#8d6e63" ${O}/><path d="M100 2 L110 18 L102 18 L108 36 L90 14 L98 14z" fill="#ffe27a" ${O}/><circle cx="98" cy="104" r="6" fill="url(#gSkin)" ${O}/></g></g>`),
+  kni:()=>svg(HERO_VB,HSH+
+    `<rect x="46" y="114" width="13" height="22" rx="5" fill="#636e72" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#636e72" ${O}/>`+boot(51)+boot(77)+
+    `<path d="M42 82 Q42 74 60 74 Q78 74 78 82 L82 122 Q60 128 38 122z" fill="#b2bec3" ${O}/><path d="M60 78 V120" stroke="#636e72" stroke-width="3"/><path d="M46 96 H74" stroke="#636e72" stroke-width="3"/><circle cx="60" cy="98" r="5" fill="#fdcb6e" ${O}/>`+
+    FACE+`<path d="M44 84 Q60 94 76 84" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+    `<path d="M30 56 Q30 14 60 14 Q90 14 90 56 Q76 44 60 44 Q44 44 30 56z" fill="#b2bec3" ${O}/><path d="M58 16 Q48 -4 72 2 Q64 12 62 18z" fill="#e74c3c" ${O}/><rect x="56" y="22" width="8" height="18" rx="3" fill="#636e72"/>`+
+    `<path d="M26 92 h28 v18 q0 14 -14 18 q-14 -4 -14 -18z" fill="#2e86de" ${O}/><path d="M40 96 v26 M30 106 h20" stroke="#fdcb6e" stroke-width="3"/>`+
+    `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#b2bec3")}<rect x="97" y="16" width="8" height="74" rx="3" fill="#dfe6e9" ${O}/><path d="M97 16 L101 4 L105 16z" fill="#fff" ${O}/><rect x="88" y="88" width="26" height="7" rx="3" fill="#fdcb6e" ${O}/><circle cx="98" cy="104" r="6" fill="url(#gSkin)" ${O}/></g></g>`),
+  shm:()=>svg(HERO_VB,HSH+
+    `<rect x="46" y="114" width="13" height="22" rx="5" fill="#ecf0f1" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#ecf0f1" ${O}/>`+boot(51)+boot(77)+
+    `<path d="M40 82 Q40 74 60 74 Q80 74 80 82 L86 124 Q60 130 34 124z" fill="#f5f6fa" ${O}/><path d="M48 76 L60 100 L72 76" stroke="#e74c3c" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="36" y="104" width="48" height="6" fill="#2e86de"/>`+
+    FACE+`<path d="M44 84 Q60 94 76 84" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+    `<path d="M32 62 Q30 28 60 28 Q90 28 88 62 Q80 44 60 42 Q42 44 32 62z" fill="#2d3436" ${O}/><circle cx="60" cy="20" r="10" fill="#2d3436" ${O}/><rect x="34" y="48" width="52" height="6" rx="3" fill="#e74c3c"/><rect x="54" y="52" width="12" height="16" fill="#ffeaa7" stroke="${OL}" stroke-width="1.5"/><path d="M60 54 v12" stroke="#e74c3c" stroke-width="2"/>`+
+    `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#f5f6fa")}<rect x="97" y="30" width="5" height="68" rx="2" fill="#8d6e63" ${O}/><path d="M92 30 L112 30 L110 62 L94 62z" fill="#ffeaa7" ${O}/><path d="M102 36 v20 M96 42 h12 M96 50 h12" stroke="#e74c3c" stroke-width="2.2"/><circle cx="99" cy="104" r="6" fill="url(#gSkin)" ${O}/></g></g>`),
+  ang:()=>svg(HERO_VB,HSH+
+    `<path d="M40 86 Q6 56 8 96 Q12 118 40 112z M80 86 Q114 56 112 96 Q108 118 80 112z" fill="#fff" ${O}/><path d="M30 92 Q16 82 14 96 M90 92 Q104 82 106 96" stroke="#dfe6e9" stroke-width="3" fill="none"/>`+
+    `<rect x="46" y="114" width="13" height="22" rx="5" fill="#fff" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#fff" ${O}/>`+boot(51)+boot(77)+
+    `<path d="M40 82 Q40 74 60 74 Q80 74 80 82 L86 124 Q60 130 34 124z" fill="#fff" ${O}/><path d="M44 96 Q60 104 76 96" stroke="#ffe27a" stroke-width="4" fill="none"/><path d="M60 80 V122" stroke="#dfe6e9" stroke-width="2"/>`+
+    FACE+`<path d="M44 84 Q60 94 76 84" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+    `<path d="M32 62 Q30 30 60 30 Q90 30 88 62 Q80 44 60 42 Q42 44 32 62z" fill="#f9ca24" ${O}/><ellipse cx="60" cy="14" rx="26" ry="7" fill="none" stroke="#ffe27a" stroke-width="5"/><ellipse cx="60" cy="14" rx="26" ry="7" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`+
+    `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#fff")}<rect x="97" y="26" width="5" height="76" rx="2" fill="#ffe27a" ${O}/><circle cx="99" cy="22" r="12" fill="#fff3b0" ${O}/><path d="M99 12 V32 M89 22 H109" stroke="#ffe27a" stroke-width="3"/><circle cx="99" cy="104" r="6" fill="url(#gSkin)" ${O}/></g></g>`),
+  dmn:()=>svg(HERO_VB,HSH+
+    `<path d="M40 86 Q4 50 6 98 Q16 116 40 108z M80 86 Q116 50 114 98 Q104 116 80 108z" fill="#4a0e1a" ${O}/><path d="M30 120 Q10 130 14 146 Q24 138 36 126" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 146 l-4 -8 l10 2z" fill="#c0392b"/>`+
+    `<rect x="46" y="114" width="13" height="22" rx="5" fill="#2d3436" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#2d3436" ${O}/>`+boot(51)+boot(77)+
+    `<path d="M42 82 Q42 74 60 74 Q78 74 78 82 L82 122 Q60 128 38 122z" fill="#7b1d1d" ${O}/><path d="M60 80 V122 M44 98 H76" stroke="#ff4757" stroke-width="3"/>`+
+    `<circle cx="60" cy="68" r="27" fill="#ff6b6b" ${O}/>`+E(53,70,5,"#ffe27a")+E(73,70,5,"#ffe27a")+`<path d="M48 82 Q60 90 72 82" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 83 l2 6 l2 -5 M64 83 l2 5 l2 -6" fill="#fff" stroke="${OL}" stroke-width="1.4"/>`+
+    `<path d="M36 52 Q22 36 28 14 Q40 28 48 44z M84 52 Q98 36 92 14 Q80 28 72 44z" fill="#2d3436" ${O}/><path d="M34 48 Q60 36 86 48 Q80 40 60 38 Q40 40 34 48z" fill="#4a0e1a" ${O}/>`+
+    `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#7b1d1d")}<rect x="97" y="22" width="5" height="82" rx="2" fill="#2d3436" ${O}/><path d="M90 6 V28 Q99 34 108 28 V6 M99 2 V30" stroke="#ff4757" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="99" cy="104" r="6" fill="#ff6b6b" ${O}/></g></g>`),
+  fsh:()=>svg(HERO_VB,HSH+
+    `<rect x="46" y="114" width="13" height="22" rx="5" fill="#2e86de" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#2e86de" ${O}/>`+boot(51)+boot(77)+
+    `<path d="M42 82 Q42 74 60 74 Q78 74 78 82 L82 122 Q60 128 38 122z" fill="#feca57" ${O}/><path d="M42 98 H78" stroke="#e1a800" stroke-width="3"/><circle cx="60" cy="88" r="3" fill="#2d3436"/><circle cx="60" cy="108" r="3" fill="#2d3436"/>`+
+    FACE+`<path d="M44 84 Q60 94 76 84" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+    `<path d="M28 52 Q30 24 60 24 Q90 24 92 52z" fill="#feca57" ${O}/><ellipse cx="60" cy="52" rx="40" ry="8" fill="#feca57" ${O}/><rect x="30" y="40" width="60" height="6" fill="#e17055"/>`+
+    `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#feca57")}<path d="M98 100 L126 8" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/><path d="M126 8 Q136 40 120 64" stroke="#dfe6e9" stroke-width="1.8" fill="none"/><path d="M110 60 Q124 54 132 66 Q124 78 110 70z M132 66 l8 -8 v16z" fill="#74b9ff" ${O}/><circle cx="116" cy="64" r="2" fill="#2d3436"/><circle cx="98" cy="104" r="6" fill="url(#gSkin)" ${O}/></g></g>`),
+  frm:()=>svg(HERO_VB,HSH+
+    `<rect x="46" y="114" width="13" height="22" rx="5" fill="#6d4c41" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#6d4c41" ${O}/>`+boot(51)+boot(77)+
+    `<path d="M42 82 Q42 74 60 74 Q78 74 78 82 L82 122 Q60 128 38 122z" fill="#2e86de" ${O}/><rect x="46" y="76" width="8" height="24" fill="#2e86de" stroke="${OL}" stroke-width="2"/><rect x="66" y="76" width="8" height="24" fill="#2e86de" stroke="${OL}" stroke-width="2"/><rect x="48" y="96" width="24" height="16" rx="3" fill="#1e6fbf" stroke="${OL}" stroke-width="2"/><circle cx="50" cy="80" r="3" fill="#feca57"/><circle cx="70" cy="80" r="3" fill="#feca57"/>`+
+    FACE+`<path d="M44 84 Q60 94 76 84" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+    `<path d="M34 50 Q34 22 60 22 Q86 22 86 50z" fill="#f6d365" ${O}/><ellipse cx="60" cy="50" rx="46" ry="9" fill="#f6d365" ${O}/><path d="M34 44 Q60 52 86 44" stroke="#e17055" stroke-width="5" fill="none"/><path d="M40 50 h40 M44 54 h32" stroke="#e1b84a" stroke-width="1.5"/>`+
+    `<g class="wp" ${PV}><g transform="translate(0 10)">${limb(78,92,96,104,"#2e86de")}<rect x="97" y="14" width="5" height="92" rx="2" fill="#8d6e63" ${O}/><path d="M88 6 V24 Q99 30 110 24 V6 M99 2 V26" stroke="#b2bec3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="99" cy="104" r="6" fill="url(#gSkin)" ${O}/></g></g>`),
   hnt:()=>svg(HERO_VB,HSH+
     `<rect x="46" y="114" width="13" height="22" rx="5" fill="#6d4c41" ${O}/><rect x="70" y="114" width="13" height="22" rx="5" fill="#6d4c41" ${O}/>`+boot(51)+boot(77)+
     `<path d="M42 82 Q42 74 60 74 Q78 74 78 82 L82 122 Q60 128 38 122z" fill="#6b8e23" ${O}/><path d="M42 82 Q60 96 78 82 L80 94 Q60 106 40 94z" fill="#d7b98a" ${O}/><rect x="39" y="108" width="43" height="7" rx="3" fill="#6d4c41" ${O}/>`+
@@ -1425,6 +1575,12 @@ function heroHit(quiet){
   let xtra=null;
   if(S.cls==="bmb"&&Math.random()<0.15)xtra=()=>{aliveF().forEach(t=>dealDamage(t,c.atk*2,false,quiet));if(!quiet){const t0=tgt();if(t0){const r=rel(spOf(t0));ring(r.cx,r.cy,"#ff9f43",110,320);burst(r.cx,r.cy,{n:10,colors:["#ff9f43","#ffe27a","#fff"],dist:50,size:9,shape:"s"});shakeB(4,140)}}};
   if(S.cls==="thr"&&Math.random()<0.2)xtra=()=>{aliveF().slice(0,4).forEach(t=>{dealDamage(t,c.atk*1.5,false,quiet);if(!quiet&&t.el){const r=rel(spOf(t));boltFx(r.cx,-10,r.cy,"#ffe27a",0,22)}})};
+  if(S.cls==="kni"&&Math.random()<0.15)xtra=()=>{const t=tgt();if(t)dealDamage(t,c.atk*1.6,true,quiet)};
+  if(S.cls==="shm"&&Math.random()<0.2)xtra=()=>{aliveF().slice(0,2).forEach(t=>{dealDamage(t,c.atk*1.2,false,quiet);if(!quiet&&t.el){const r=rel(spOf(t));burst(r.cx,r.cy,{n:6,colors:["#ffeaa7","#ff4757","#fff"],dist:36,size:8,shape:"s"})}})};
+  if(S.cls==="dmn"&&Math.random()<0.1)xtra=()=>{aliveF().forEach(t=>{dealDamage(t,c.atk,false,quiet);if(!quiet&&t.el){const r=rel(spOf(t));burst(r.cx,r.cy,{n:6,colors:["#ff4757","#ffb142","#fff"],dist:40,size:9,shape:"s"})}})};
+  if(S.cls==="ang"&&Math.random()<0.12){const hh=c.maxHp*0.06;hp=Math.min(c.maxHp,hp+hh);if(!quiet)float("✨+"+fmt(hh),"heal","heroBox")}
+  if(S.cls==="frm"&&Math.random()<0.08){const hh=c.maxHp*0.08;hp=Math.min(c.maxHp,hp+hh);if(!quiet)float("🌾+"+fmt(hh),"heal","heroBox")}
+  if(S.cls==="fsh"&&Math.random()<0.1){const g=goldFor(S.stage)*c.goldMul*2;S.gold+=g;S.earned=(S.earned||0)+g;gpsAcc+=g;if(!quiet)float("🐟+"+fmt(g),"gold","heroBox")}
   if(quiet){dealDamage(f,d,crit,true);xtra&&xtra();return}
   const id=monId,delay=playAttack(Math.min(0.34,0.85/c.aspd),f);
   setTimeout(()=>{if(monId!==id||paused)return;const t=f.dead?tgt():f;if(t)dealDamage(t,d,crit,false);xtra&&xtra()},delay);
@@ -1476,10 +1632,13 @@ function useSkill(id,quiet){
       else if(S.cls==="vmp"){all(v.dmg,true);run(()=>{const h=c.maxHp*0.15;hp=Math.min(c.maxHp,hp+h);if(!quiet)float("+"+fmt(h),"heal","heroBox")},delay)}
       else if(S.cls==="chf"){all(v.dmg,true);run(()=>{const h=c.maxHp*0.2;hp=Math.min(c.maxHp,hp+h);if(!quiet)float("+"+fmt(h),"heal","heroBox")},delay)}
       else if(S.cls==="ice"){all(v.dmg,true);run(()=>aliveF().forEach(f=>{f.frz=3;if(f.sprite)f.sprite.classList.add("frz")}),delay)}
+      else if(S.cls==="shm")hits(6,v.dmg,110);
+      else if(S.cls==="ang"){all(v.dmg,true);run(()=>{const h=c.maxHp*0.25;hp=Math.min(c.maxHp,hp+h);if(!quiet)float("+"+fmt(h),"heal","heroBox")},delay)}
+      else if(S.cls==="frm"){all(v.dmg,true);run(()=>{const h=c.maxHp*0.15;hp=Math.min(c.maxHp,hp+h);if(!quiet)float("+"+fmt(h),"heal","heroBox")},delay)}
       else if(S.cls==="nin")hits(10,v.dmg,60);
       else if(S.cls==="cln")hits(6,v.dmg,110);
       else{                                         // 성기사 · 광전사 · 네크로맨서 · 용기사
-        if(S.cls==="beg"){const g=goldFor(S.stage)*c.goldMul*6;S.gold+=g;S.earned=(S.earned||0)+g;gpsAcc+=g;if(!quiet)float("+"+fmt(g),"gold","heroBox")}
+        if(S.cls==="beg"||S.cls==="fsh"){const g=goldFor(S.stage)*c.goldMul*6;S.gold+=g;S.earned=(S.earned||0)+g;gpsAcc+=g;if(!quiet)float("+"+fmt(g),"gold","heroBox")}
         all(v.dmg,true);
       }
       break;
@@ -1681,7 +1840,7 @@ function boltFx(x,y1,y2,color,delay=0,w=34){
 }
 const SHURI='<svg viewBox="0 0 20 20"><path d="M10 0 L13 7 L20 10 L13 13 L10 20 L7 13 L0 10 L7 7z" fill="#cfd8dc" stroke="#2b1d3a" stroke-width="1.2"/><circle cx="10" cy="10" r="2.2" fill="#2b1d3a"/></svg>';
 const BOTSHOT='<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#fff,#55efc4 55%,transparent 72%)"></div>';
-const PROJ={mage:FX.orb,nec:FX.orbG,bard:FX.note,alch:"🧪",nin:SHURI,cln:"🔴",bot:BOTSHOT,chf:"🍳",ice:"❄️",bmb:"💣",thr:"⚡"};
+const PROJ={mage:FX.orb,nec:FX.orbG,bard:FX.note,alch:"🧪",nin:SHURI,cln:"🔴",bot:BOTSHOT,chf:"🍳",ice:"❄️",bmb:"💣",thr:"⚡",shm:"📿",ang:"✨"};
 function fly(html,w,h,x1,y1,x2,y2,ms,delay=0,done,easing){
   const rot=html.charAt(0)==="<"?Math.atan2(y2-y1,x2-x1):0;
   fx(html,x1,y1,w,h,[{transform:`translate(0,0) rotate(${rot}rad)`},{transform:`translate(${x2-x1}px,${y2-y1}px) rotate(${rot}rad)`}],{duration:ms,delay,easing:easing||"linear",fill:"backwards"});
@@ -1759,6 +1918,13 @@ const SKFX={
     return 230;
   },
   hnt(ps,h){return SKFX.arc(ps,h)},
+  kni(ps,h){return SKFX.spin(ps,h,{ic:"🛡️",n:"방패 돌격",color:"#74b9ff"})},
+  shm(ps,h){return SKFX.arc(ps,h)},
+  ang(ps,h){return SKFX.thunderstorm(ps,h,{ic:"✨",n:"치유의 빛",color:"#fff3b0"})},
+  dmn(ps,h){return SKFX.thunderstorm(ps,h,{ic:"🔥",n:"지옥불 세례",color:"#ff4757"})},
+  fsh(ps,h){return SKFX.flask(ps,h,{ic:"🐟",n:"대어 낚기",color:"#74b9ff",kind:"aoe"})},
+  frm(ps,h){return SKFX.flask(ps,h,{ic:"🍅",n:"대풍년 수확",color:"#feca57",kind:"aoe"})},
+
   bmb(ps,h){
     banner("💣 연쇄 폭탄!","#ff9f43");heroCast("#ff9f43");flashScr("#ff9f43",300,.3);
     const list=ps.length?ps:[centroid(ps,h)];
@@ -2830,6 +2996,7 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
   document.querySelectorAll(".pg").forEach((p,i)=>p.classList.toggle("on",p.id==="pg"+t.dataset.t));
   if(t.dataset.t==="5")pvRefresh();
+  if(t.dataset.t==="6")chatOpen();else chatClose();
 });
 $("upList").addEventListener("click",e=>{const b=e.target.closest("[data-up]");if(b)buyUp(b.dataset.up)});
 $("petList").addEventListener("click",e=>{const b=e.target.closest("[data-pet]");if(b)buyPet(+b.dataset.pet)});
@@ -2899,7 +3066,7 @@ function pvClean(f){                                  // 상대에게서 받은 
     atk:clampN(+f.atk,1,1e250),hp:clampN(+f.hp,1,1e250),aspd:clampN(+f.aspd,.3,6),crit:clampN(+f.crit,0,.9),cdmg:clampN(+f.cdmg,1.5,4)};
 }
 /* 같은 방(seed)이면 두 사람 화면에서 똑같이 진행돼요 */
-const PVM={war:.96,mage:.97,asn:1,arc:1.04,beg:.99,pal:.9,ber:.93,nec:.99,dgn:.98,pir:.98,bard:.88,nin:.93,cln:.83,bot:.91,sam:.98,chf:.86,ice:.86,bmb:.97,vmp:.9,thr:.96,hnt:.98,alch:.99};   // 직업별 균형 보정 (같은 능력치면 어떤 직업이든 승률 약 50%)
+const PVM={war:1.026,mage:1.063,asn:1.109,arc:1.142,beg:1.09,pal:0.98,ber:0.998,nec:1.077,dgn:1.067,pir:1.069,bard:0.976,nin:1.028,cln:0.879,bot:1.057,sam:1.106,chf:1.011,ice:0.946,bmb:1.051,vmp:1.044,thr:1.052,hnt:1.069,kni:1.079,shm:1.084,ang:1.056,dmn:1.086,fsh:1.101,frm:1.071,alch:1.09};   // 직업별 균형 보정 (같은 능력치면 어떤 직업이든 승률 약 50%)
 const PVX={smash:"💥 강타!",mana:"🔮 마나 폭발!",coin:"🪙 동전 던지기!",bones:"💀 해골 소환!",cannon:"🏴‍☠️ 대포!",wolf:"🐺 늑대 습격!",poison:"☠️ 독!",fix:"🔧 수리!",boom:"💣 BOOM!",bolt:"⚡ 번개!",dragon:"🐲 용 소환!",freeze:"❄️ 얼음!",heal:"💚 회복",beat:"🎵 박자 콤보!"};
 function pvSim(P,seed){
   const R=mulberry(seed),ev=[];
@@ -2915,7 +3082,7 @@ function pvSim(P,seed){
     if(kind==="skill"){
       me.sk+=6.4+R()*1.4;
       e.d=b0*3.3*(.9+R()*.2);
-      if(cls==="chf"||cls==="vmp"||cls==="ice"||cls==="bot"){me.hp=Math.min(1000,me.hp+(cls==="bot"?80:60));e.x=cls==="ice"?"freeze":cls==="bot"?"fix":"heal";if(cls==="ice")op.nx+=.6}
+      if(cls==="chf"||cls==="vmp"||cls==="ice"||cls==="bot"||cls==="ang"||cls==="frm"){me.hp=Math.min(1000,me.hp+(cls==="bot"?80:cls==="ang"||cls==="frm"?50:60));e.x=cls==="ice"?"freeze":cls==="bot"?"fix":"heal";if(cls==="ice")op.nx+=.6}
     }else{
       me.nx+=me.itv;me.n++;
       if(R()<(op.p.cls==="nin"?.18:.06)){e.k="miss";e.h=[Math.round(F[0].hp),Math.round(F[1].hp)];ev.push(e);continue}
@@ -2936,6 +3103,12 @@ function pvSim(P,seed){
       if(cls==="pir"&&R()<.12){d+=b0*.9;e.x="cannon"}
       if(cls==="hnt"&&R()<.12){d+=b0*.9;e.x="wolf"}
       if(cls==="alch"&&R()<.12){d+=b0*.7;e.x="poison"}
+      if(cls==="kni"&&R()<.15){d+=b0*.6;e.x="smash"}
+      if(cls==="shm"&&R()<.2){d+=b0*.5;e.x="poison"}
+      if(cls==="dmn"&&R()<.1){d+=b0*1;e.x="boom"}
+      if(cls==="fsh"&&R()<.1){d+=b0*.8;e.x="coin"}
+      if(cls==="ang"&&R()<.12)me.hp=Math.min(1000,me.hp+25);
+      if(cls==="frm"&&R()<.08)me.hp=Math.min(1000,me.hp+30);
       if(cls==="asn"||cls==="vmp")me.hp=Math.min(1000,me.hp+d*.05);
       if(cls==="chf")me.hp=Math.min(1000,me.hp+5);
       if(cls==="pal"||op.p.cls==="pal")d*=op.p.cls==="pal"?.82:1;
@@ -3149,6 +3322,87 @@ function pvInit(){
   pvRefresh();
 }
 
+/* ---------- 💬 채팅 ---------- */
+const CHAT={list:[],blk:new Set(),last:0,unsub:null,muted:false,msg:""};
+try{JSON.parse(localStorage.getItem("hero_block_v1")||"[]").forEach(x=>CHAT.blk.add(x))}catch(e){}
+const chEsc=x=>String(x==null?"":x).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[c]));
+const CH_BAD=["씨발","시발","병신","개새끼","좆","지랄","섹스","ㅅㅂ","ㅂㅅ","fuck","shit","bitch"];
+function chClean(t){let s=String(t||"").replace(/\s+/g," ").trim().slice(0,100);CH_BAD.forEach(w=>{s=s.replace(new RegExp(w,"gi"),m=>"*".repeat(m.length))});return s}
+const chLink=t=>/(https?:\/\/|www\.|\.com|\.net|\.kr|\.io|kakao|discord|\d{3}[-\s]?\d{3,4}[-\s]?\d{4})/i.test(t);
+const chCl=()=>window.HeroCloud&&window.HeroCloud.chat;
+function chOk(){return !!(window.__cloud&&chCl()&&chCl().ok())}
+function chRender(){
+  const el=$("chatList");if(!el)return;
+  if(!chOk()){el.innerHTML='<div class="cm">☁️ 채팅은 클라우드 계정으로 로그인했을 때 쓸 수 있어요.<br><small>설정에서 로그아웃 후 아이디로 로그인해 주세요.</small></div>';return}
+  const uid=window.HeroCloud&&window.HeroCloud.uid;
+  const L=CHAT.list.filter(m=>!CHAT.blk.has(m.u));
+  const near=el.scrollHeight-el.scrollTop-el.clientHeight<60;
+  el.innerHTML=(L.map(m=>{
+    const tm=new Date(m.t||0),hh=String(tm.getHours()).padStart(2,"0")+":"+String(tm.getMinutes()).padStart(2,"0");
+    const bd=m.r==="super"?"👑 ":m.r?"🛡️ ":"";
+    return `<div class="cm${m.a?" notice":""}${m.u===uid?" me":""}" data-id="${chEsc(m.id)}"><div class="ch"><b>${m.a?"📢 ":""}${bd}${chEsc(m.n)}</b><small>${chEsc(HeroGame.CLSN[m.c]||"")} ${hh}</small></div><div>${chEsc(m.m)}</div></div>`}).join("")||'<div class="cm">아직 글이 없어요. 첫 인사를 남겨 보세요! 👋</div>');
+  if(near||!el.dataset.init){el.scrollTop=el.scrollHeight;el.dataset.init=1}
+}
+async function chatOpen(){
+  chRender();
+  const cl=chCl();if(!chOk())return;
+  const adm=!!(window.HeroCloud&&window.HeroCloud.role);
+  $("chNoticeRow").style.display=adm?"block":"none";
+  try{CHAT.muted=await cl.myMute()}catch(e){CHAT.muted=false}
+  $("chIn").disabled=$("chSend").disabled=CHAT.muted;
+  $("chIn").placeholder=CHAT.muted?"🔇 운영자가 채팅을 금지했어요":"메시지 (욕설·광고·개인정보 금지)";
+  if(CHAT.unsub)return;
+  CHAT.unsub=cl.sub((l,err)=>{if(!l){$("chatList").innerHTML='<div class="cm">⚠️ 채팅을 불러올 수 없어요<br><small>'+chEsc(err||"")+'</small></div>';return}CHAT.list=l;chRender()});
+  if(adm&&cl.prune)cl.prune().catch(()=>{});
+}
+function chatClose(){if(CHAT.unsub){try{CHAT.unsub()}catch(e){}CHAT.unsub=null}}
+async function chatSend(){
+  const cl=chCl();if(!chOk())return toast("☁️ 로그인 후 쓸 수 있어요");
+  if(CHAT.muted)return toast("🔇 채팅이 금지된 상태예요");
+  const raw=$("chIn").value.trim();if(!raw)return;
+  if(chLink(raw))return toast("🚫 링크·전화번호는 보낼 수 없어요");
+  const t=Date.now();if(t-CHAT.last<2500)return toast("⏳ 너무 빨라요! 잠깐만요");
+  CHAT.last=t;
+  const m=chClean(raw);if(!m)return;
+  try{await cl.send({m,c:S.cls||"",a:$("chNotice")&&$("chNotice").checked});$("chIn").value=""}
+  catch(e){toast(/permission/i.test(String(e&&(e.code||e.message)))?"🚫 보낼 수 없어요 (금지·점검 중일 수 있어요)":"전송 실패")}
+}
+function chSheet(id){
+  const m=CHAT.list.find(x=>x.id===id);if(!m)return;
+  const uid=window.HeroCloud&&window.HeroCloud.uid,adm=!!(window.HeroCloud&&window.HeroCloud.role),mine=m.u===uid;
+  const b=(a,l,c)=>`<button class="btn${c||""}" data-ca="${a}" style="width:100%;padding:11px">${l}</button>`;
+  $("chBox").innerHTML=`<div class="who">${chEsc(m.n)}</div><div class="txt">${chEsc(m.m)}</div>`+
+    (mine?b("del","🗑️ 내 글 삭제"):b("rep","🚩 신고하기")+b("blk","🚫 이 사람 차단"))+
+    (adm&&!mine?b("adel","🛡️ 글 삭제 (관리자)"," off")+b("mute","🔇 채팅 금지 (관리자)"," off"):"")+
+    b("x","닫기"," off");
+  $("chSheet").classList.add("show");
+  $("chBox").onclick=async e=>{
+    const a=e.target.closest("[data-ca]");if(!a)return;const k=a.dataset.ca;
+    $("chSheet").classList.remove("show");if(k==="x")return;
+    try{
+      if(k==="blk"){CHAT.blk.add(m.u);localStorage.setItem("hero_block_v1",JSON.stringify([...CHAT.blk]));chRender();toast("🚫 차단했어요 (그 사람 글이 안 보여요)")}
+      else if(k==="rep"){await chCl().report(m);toast("🚩 신고했어요. 확인할게요!")}
+      else if(k==="del"||k==="adel"){await chCl().del(m.id);toast("지웠어요")}
+      else if(k==="mute"){if(confirm("'"+m.n+"' 님의 채팅을 금지할까요?")){await chCl().mute(m.u,m.n);await chCl().del(m.id);toast("🔇 채팅을 금지했어요")}}
+    }catch(er){toast("실패했어요: "+String(er&&(er.code||er.message)||er).slice(0,30))}
+  };
+}
+$("chatList").addEventListener("click",e=>{const c=e.target.closest(".cm[data-id]");if(c)chSheet(c.dataset.id)});
+$("chSheet").addEventListener("click",e=>{if(e.target===$("chSheet"))$("chSheet").classList.remove("show")});
+$("chSend").onclick=chatSend;
+$("chIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chatSend()}});
+/* ---------- 📜 약관 · 데이터 삭제 ---------- */
+function showDoc(k){const D=window.HeroDocs||{};$("docBody").innerHTML=D[k]||"";$("docBody").scrollTop=0;$("docOv").classList.add("show")}
+$("docClose").onclick=()=>$("docOv").classList.remove("show");
+$("docOv").addEventListener("click",e=>{if(e.target===$("docOv"))$("docOv").classList.remove("show")});
+document.addEventListener("click",e=>{const d=e.target.closest("[data-doc]");if(d){e.preventDefault();showDoc(d.dataset.doc)}});
+$("cloudDelBtn").onclick=()=>{
+  if(!window.HeroCloud||!window.HeroCloud.deleteMine||!window.__cloud)return toast("☁️ 클라우드에 로그인해 있을 때만 쓸 수 있어요");
+  modal("☁️ 클라우드 데이터 삭제","서버에 있는 <b>이 게임의 내 데이터</b>(저장 파일·랭킹)를 모두 지우고 로그아웃해요.<br>이 기기의 저장도 같이 지워져요. <b>되돌릴 수 없어요!</b><br><small>뇌절RPG 등 다른 게임의 계정과 데이터는 그대로예요.</small>",async()=>{
+    try{await window.HeroCloud.deleteMine();try{localStorage.removeItem(SAVE_KEY)}catch(e){}window.__noSave=true;window.HeroAuth.logout()}
+    catch(er){toast("삭제 실패: "+String(er&&(er.code||er.message)||er).slice(0,30))}
+  },true);
+};
 /* ================= 시작 ================= */
 if(window.__user){
 setSkills();buildUp();buildSkills();buildEquip();buildPets();
@@ -3195,6 +3449,32 @@ window.HeroGame={
       setSkills();buildSkills();refreshUI();toast("🛠️ 관리자 권한이 없어서 원래 상태로 돌아갔어요");save();
     }
   },
+};
+</script>
+<script>
+/* 이용약관 · 개인정보 처리방침 (게임 안에서 보여줘요) */
+window.HeroDocs={
+terms:`<h3>용사 키우기 이용약관</h3><p>시행일: 2026년 12월 5일</p>
+<h4>제1조 (목적)</h4><p>이 약관은 "용사 키우기"(이하 "게임")를 이용할 때 운영자와 이용자의 권리와 의무를 정해요.</p>
+<h4>제2조 (이용 계약)</h4><p>이용자가 약관에 동의하고 회원가입(아이디·비밀번호 만들기)을 하면 계약이 맺어져요. 오프라인으로 시작하면 이 기기에만 저장되고 계정이 만들어지지 않아요.</p>
+<h4>제3조 (서비스)</h4><p>게임은 무료예요. 광고와 현금 결제는 없고, 게임 재화(골드·💎)는 현금과 바꿀 수 없어요. 운영자는 점검·개선을 위해 서비스를 바꾸거나 잠시 멈출 수 있어요.</p>
+<h4>제4조 (이용자의 의무)</h4><p>이용자는 아래 행동을 하면 안 돼요.</p><ul><li>다른 사람의 계정을 훔치거나 사칭하기</li><li>해킹, 저장 데이터 조작, 자동 프로그램으로 랭킹·대련을 망치기</li><li>채팅에서 욕설, 비방, 차별, 성적인 말, 광고, 개인정보(전화번호·주소 등) 올리기</li><li>다른 이용자를 괴롭히거나 도배하기</li><li>그 밖에 법을 어기거나 게임 운영을 방해하는 행동</li></ul>
+<h4>제5조 (채팅과 신고)</h4><p>채팅에 올린 글은 다른 이용자에게 공개돼요. 이용자는 불쾌한 글을 <b>신고</b>하고 상대를 <b>차단</b>할 수 있어요. 운영자는 신고 내용을 확인해서 글을 지우거나 채팅을 금지할 수 있어요.</p>
+<h4>제6조 (이용 제한)</h4><p>약관을 어기면 운영자는 채팅 금지, 대련·랭킹 제한, 계정 정지, 계정 삭제를 할 수 있어요.</p>
+<h4>제7조 (계정과 데이터 삭제)</h4><p>이용자는 설정에서 언제든지 내 클라우드 데이터를 삭제할 수 있어요. 삭제하면 되돌릴 수 없어요.</p>
+<h4>제8조 (책임의 한계)</h4><p>게임은 있는 그대로 제공돼요. 기기·네트워크 문제, 점검, 데이터 오류로 생긴 손해에 대해 운영자는 고의 또는 중대한 잘못이 없는 한 책임지지 않아요. 저장 코드로 백업해 두는 걸 권해요.</p>
+<h4>제9조 (약관 변경)</h4><p>약관이 바뀌면 게임이나 홈페이지에 알려요.</p>
+<h4>제10조 (문의)</h4><p>문의: https://github.com/ykim99281-debug/hero-idle/issues</p>`,
+privacy:`<h3>개인정보 처리방침</h3><p>시행일: 2026년 12월 5일</p>
+<p>"용사 키우기"는 개인정보를 최소한으로 수집해요.</p>
+<h4>1. 수집하는 정보</h4><ul><li>아이디(닉네임)</li><li>게임 진행 데이터(레벨, 재화, 직업, 스테이지, 대련 점수·승패 등)</li><li>채팅 글, 신고 내용(채팅·신고 기능을 쓴 경우)</li><li>로그인용 비밀번호 (암호화되어 Firebase Authentication에 저장돼요. 운영자는 볼 수 없어요)</li></ul><p>이메일, 전화번호, 위치, 연락처, 사진은 수집하지 않아요. 계정 처리를 위해 게임이 내부용 가짜 이메일(아이디@brainrpg.local)을 만들어 쓰지만 실제 이메일이 아니에요.</p>
+<h4>2. 이용 목적</h4><ul><li>게임 저장과 다른 기기에서 이어하기</li><li>랭킹, 대련 매칭, 채팅</li><li>부정 이용과 욕설 방지, 안정적인 운영</li></ul>
+<h4>3. 보관 장소와 기간</h4><p>이 기기의 저장소와 Google Firebase(Realtime Database, Authentication)에 저장돼요. 이용자가 삭제할 때까지 보관해요. 채팅 글은 일정 기간(약 3일) 뒤 자동으로 정리될 수 있어요.</p>
+<h4>4. 제3자 제공</h4><p>광고·마케팅 목적으로 제공하지 않아요. 서비스 제공을 위해 Google Firebase를 이용해요.</p>
+<h4>5. 공개되는 정보</h4><p>아이디, 직업, 대련 점수·승패는 랭킹에 공개돼요. 채팅 글은 아이디와 함께 다른 이용자에게 보여요.</p>
+<h4>6. 이용자의 권리</h4><p>설정의 <b>☁️ 내 클라우드 데이터 삭제</b>에서 내 게임 데이터·랭킹·저장 파일을 지울 수 있어요. 채팅 글 삭제나 그 밖의 요청은 아래 문의처로 알려 주세요.</p>
+<h4>7. 아동</h4><p>만 14세 미만 아동의 정보를 일부러 수집하지 않아요.</p>
+<h4>8. 문의</h4><p>https://github.com/ykim99281-debug/hero-idle/issues</p>`
 };
 </script>
 <script type="module">
@@ -3322,11 +3602,12 @@ async function openPanel(){
   if(!role)return;
   const ov=$("admOv"),box=$("admBox"),{D,db}=FB,uid=cur.uid,sup=role==="super";
   ov.classList.add("show");
-  let tab="users",users=[],bans={},admins={},q="",errs="";
+  let tab="users",users=[],bans={},admins={},q="",errs="",reports=[],mutes={};
   const rd=async p=>{try{return(await D.get(D.ref(db,p))).val()}catch(e){errs+=`[${p}: ${errMsg(e)}] `;return null}};
   const load=async()=>{
     errs="";
-    const [pub,saves,bn,ad,cf]=await Promise.all([rd("heroIdlePub"),rd("heroIdle"),rd("heroIdleBans"),rd("brainRpgAdmins"),rd("heroIdleConfig")]);
+    const [pub,saves,bn,ad,cf,rp,mt]=await Promise.all([rd("heroIdlePub"),rd("heroIdle"),rd("heroIdleBans"),rd("brainRpgAdmins"),rd("heroIdleConfig"),rd("heroIdleReports"),rd("heroIdleMutes")]);
+    reports=Object.entries(rp||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.t||0)-(a.t||0));mutes=mt||{};
     cfg=cf||{};const m=Object.assign({},pub||{});
     for(const [k,v] of Object.entries(saves||{})){if(m[k]||!v)continue;let g={};try{g=JSON.parse(v.save)}catch(e){}m[k]={name:v.name||"?",cls:g.cls||"",stage:g.stage|0,best:g.best|0,rb:g.rb|0,t:v.t||0}}
     users=Object.entries(m).map(([id,v])=>({id,...v}));bans=bn||{};admins=ad||{};
@@ -3341,7 +3622,7 @@ async function openPanel(){
   };
   const draw=()=>{
     const T=(k,l)=>`<button data-t="${k}" class="${tab===k?"on":""}">${l}</button>`;
-    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("events","🎉 이벤트")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx">닫기</button></div>`;
+    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("events","🎉 이벤트")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx">닫기</button></div>`;
     if(tab==="users"){
       const list=users.filter(u=>!q||String(u.name).includes(q)).sort((a,b)=>(b.t||0)-(a.t||0));
       h+=`<input id="admq" placeholder="이름 검색" value="${esc(q)}"><div style="max-height:52vh;overflow:auto;margin-top:8px">`+(list.map(u=>{
@@ -3354,6 +3635,10 @@ async function openPanel(){
       h+=`<div class="ac">${on?`진행 중: <b>${EV[ev.type].i} ${EV[ev.type].n}</b> (남은 ${Math.max(0,Math.round((ev.until-now())/1000))}초)`:"진행 중인 이벤트 없음"}</div>`+
         Object.entries(EV).map(([k,v])=>`<div class="ac"><b>${v.i} ${v.n}</b><div style="display:flex;gap:6px;margin-top:6px">${[1,5,30].map(m=>`<button class="ab" data-a="ev" data-k="${k}" data-m="${m}">${m}분</button>`).join("")}</div></div>`).join("")+
         `<button class="ab red" data-a="evstop" style="width:100%">이벤트 중지</button>`;
+    }else if(tab==="chat"){
+      h+=`<div class="ac"><b>🚩 신고 (${reports.length})</b><br><small>글을 지우거나 채팅을 금지할 수 있어요</small></div>`+(reports.map(r=>`<div class="ac"><b>${esc(r.n||"?")}</b> <small>${ago(r.t||0)}</small><br>${esc(r.m||"")}<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="ab" data-a="rdel" data-i="${r.id}" data-m="${esc(r.mid||"")}">글 삭제</button>${mutes[r.u]?"":`<button class="ab red" data-a="rmute" data-i="${r.id}" data-u="${esc(r.u)}" data-n="${esc(r.n||"")}">채팅 금지</button>`}<button class="ab" data-a="rclear" data-i="${r.id}">신고 지우기</button></div></div>`).join("")||'<div class="ac"><small>들어온 신고가 없어요 👍</small></div>')+
+        `<div class="ac"><b>🔇 채팅 금지 목록 (${Object.keys(mutes).length})</b></div>`+(Object.entries(mutes).map(([k,v])=>`<div class="ac"><b>${esc(v.n||k.slice(0,8))}</b> <small>${ago(v.t||0)}</small> <button class="ab" data-a="unmute" data-u="${k}" style="margin-left:8px">해제</button></div>`).join("")||'<div class="ac"><small>없어요</small></div>')+
+        `<div class="ac"><b>🧹 오래된 채팅 정리</b><br><small>3일 지난 글을 지워요 (관리자가 채팅 탭을 열면 자동으로도 해요)</small><div style="margin-top:6px"><button class="ab" data-a="cprune">지금 정리</button></div></div>`;
     }else if(tab==="server"){
       const mo=cfg.maint&&cfg.maint.on;
       h+=`<div class="ac"><b>🛠 서버 점검</b> ${mo?'<span style="color:#ffd36a">켜짐</span>':"꺼짐"}<br><small>켜면 관리자 말고는 접속할 수 없어요</small><input id="maintmsg" placeholder="점검 안내 문구" maxlength="60" style="margin-top:6px" value="${esc(mo&&cfg.maint.msg||"")}"><div style="display:flex;gap:6px;margin-top:6px">${mo?'<button class="ab gold" data-a="maint_off">점검 끝내기</button>':'<button class="ab red" data-a="maint_on">점검 시작</button>'}</div></div>`+
@@ -3375,6 +3660,11 @@ async function openPanel(){
     const b=e.target.closest("[data-a]");if(!b)return;
     const a=b.dataset.a,i=b.dataset.i,u=users.find(x=>x.id===i)||{name:"?"};
     if(a==="ban"){const r=prompt(`'${u.name}' 밴 사유 (선택)`,"");if(r===null)return;run(()=>D.set(D.ref(db,"heroIdleBans/"+i),{reason:r.slice(0,60),t:Date.now(),by:uid}),"밴했어요")}
+    else if(a==="rdel")run(async()=>{if(b.dataset.m)await D.remove(D.ref(db,"heroIdleChat/"+b.dataset.m));await D.remove(D.ref(db,"heroIdleReports/"+i))},"글을 지웠어요");
+    else if(a==="rmute")run(async()=>{await D.set(D.ref(db,"heroIdleMutes/"+b.dataset.u),{n:(b.dataset.n||"").slice(0,16),t:Date.now(),by:uid});await D.remove(D.ref(db,"heroIdleReports/"+i))},"채팅을 금지했어요");
+    else if(a==="rclear")run(()=>D.remove(D.ref(db,"heroIdleReports/"+i)),"신고를 지웠어요");
+    else if(a==="unmute")run(()=>D.remove(D.ref(db,"heroIdleMutes/"+b.dataset.u)),"금지를 풀었어요");
+    else if(a==="cprune")run(()=>CH.prune(),"오래된 채팅을 정리했어요");
     else if(a==="unban")run(()=>D.remove(D.ref(db,"heroIdleBans/"+i)),"밴을 해제했어요");
     else if(a==="del"){if(!confirm(`'${u.name}' 계정을 삭제할까요?\n이 게임 데이터가 지워지고 로그인할 수 없게 돼요.`))return;run(async()=>{await D.set(D.ref(db,"heroIdleBans/"+i),{deleted:true,t:Date.now(),by:uid});await D.remove(D.ref(db,"heroIdle/"+i));await D.remove(D.ref(db,"heroIdlePub/"+i))},"계정을 삭제했어요")}
     else if(a==="appoint"){if(!sup||!confirm(`'${u.name}'을(를) 관리자로 임명할까요?\n(뇌절RPG에서도 관리자가 돼요)`))return;run(()=>D.set(D.ref(db,"brainRpgAdmins/"+i),true),"관리자로 임명했어요")}
@@ -3515,7 +3805,44 @@ PV.top=async function(){
   }catch(e){v=(await D.get(D.ref(db,"heroIdleRank"))).val()}
   return Object.values(v||{}).filter(x=>x&&isFinite(x.rp)).sort((a,b)=>b.rp-a.rp).slice(0,20);
 };
-const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,now,get role(){return role}};
+/* ---------- 💬 채팅 · 신고 · 금지 ---------- */
+const CH={};
+Object.defineProperty(CH,"ok",{value:()=>!!(FB&&FB.D&&cur&&cloudOn&&window.__cloud)});
+CH.sub=function(cb){
+  if(!CH.ok())return null;
+  const {D,db}=FB;
+  const q=(D.query&&D.orderByChild&&D.limitToLast)?D.query(D.ref(db,"heroIdleChat"),D.orderByChild("t"),D.limitToLast(60)):D.ref(db,"heroIdleChat");
+  return D.onValue(q,sn=>{const v=sn.val()||{};cb(Object.entries(v).map(([id,x])=>Object.assign({id},x)).filter(x=>x&&typeof x.m==="string").sort((a,b)=>(a.t||0)-(b.t||0)).slice(-60))},e=>cb(null,errMsg(e)));
+};
+CH.send=async function(o){
+  if(!CH.ok())throw new Error("login");
+  const {D,db}=FB,id=now().toString(36)+Math.random().toString(36).slice(2,6);
+  const m={u:cur.uid,n:String(cur.name).slice(0,16),m:String(o.m).slice(0,100),t:now()};
+  if(o.c)m.c=String(o.c).slice(0,8);
+  if(role){m.r=role;if(o.a)m.a=1}
+  await D.set(D.ref(db,"heroIdleChat/"+id),m);
+};
+CH.del=async id=>{await FB.D.remove(FB.D.ref(FB.db,"heroIdleChat/"+id))};
+CH.report=async function(m){
+  const {D,db}=FB,id=now().toString(36)+Math.random().toString(36).slice(2,6);
+  await D.set(D.ref(db,"heroIdleReports/"+id),{by:cur.uid,u:String(m.u||""),n:String(m.n||"").slice(0,16),m:String(m.m||"").slice(0,100),mid:String(m.id||""),t:now()});
+};
+CH.mute=async(u,n)=>{await FB.D.set(FB.D.ref(FB.db,"heroIdleMutes/"+u),{n:String(n||"").slice(0,16),t:now(),by:cur.uid})};
+CH.unmute=async u=>{await FB.D.remove(FB.D.ref(FB.db,"heroIdleMutes/"+u))};
+CH.myMute=async()=>{try{return (await FB.D.get(FB.D.ref(FB.db,"heroIdleMutes/"+cur.uid))).exists()}catch(e){return false}};
+CH.prune=async function(){                       // 관리자가 채팅을 열면 3일 지난 글을 정리해요
+  if(!role||!FB.D.query||!FB.D.orderByChild||!FB.D.endAt||!FB.D.limitToFirst)return;
+  const {D,db}=FB,v=(await D.get(D.query(D.ref(db,"heroIdleChat"),D.orderByChild("t"),D.endAt(now()-3*864e5),D.limitToFirst(100)))).val();
+  if(!v)return;const o={};Object.keys(v).forEach(k=>{o["heroIdleChat/"+k]=null});await D.update(D.ref(db),o);
+};
+async function deleteMine(){
+  if(!FB||!cur)throw new Error("login");
+  const {D,db}=FB,u=cur.uid,o={};
+  window.__noSave=true;
+  ["heroIdle","heroIdlePub","heroIdleRank","heroIdleQueue","heroIdleMatch"].forEach(p=>{o[p+"/"+u]=null});
+  try{await D.update(D.ref(db),o)}catch(e){window.__noSave=false;throw e}
+}
+const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,now,get uid(){return cur&&cur.uid},get role(){return role}};
 (async()=>{
   const fb=await loadFB();
   window.HeroCloud=api;window.__cloudRes(fb?api:null);
