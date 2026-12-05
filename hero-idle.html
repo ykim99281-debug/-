@@ -2,12 +2,19 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#241f45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="용사 키우기">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>용사 키우기</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overscroll-behavior:none}
-#app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:#1a1730}
+#app{max-width:480px;height:100%;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);margin:0 auto;display:flex;flex-direction:column;background:#1a1730}
 /* 상단 */
 #top{display:flex;gap:6px;padding:8px 10px;background:#241f45;font-weight:800;font-size:14px;align-items:center}
 .chip{background:#0004;border-radius:20px;padding:5px 10px;white-space:nowrap}
@@ -3523,5 +3530,6 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,now,get role(){retu
   startSession();
 })();
 </script>
+<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
