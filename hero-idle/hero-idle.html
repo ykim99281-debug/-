@@ -531,36 +531,82 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 const SAVE_KEY=window.__saveKey||null;   // 로그인한 계정 전용 저장 칸
 /* ================= 효과음 (코드로 만든 소리 · 파일 없음) ================= */
 const SFX=(()=>{
-  let ac=null,on=true,last={},vol=.5;
+  let ac=null,master=null,comp=null,on=true,last={},vol=.65;
   try{on=localStorage.getItem("hero_sfx")!=="0"}catch(e){}
-  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
-  const tone=(type,f0,f1,dur,v,at=0)=>{const a=ctx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*vol),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)};
-  const noise=(dur,v,f,at=0)=>{const a=ctx();if(!a)return;const t=a.currentTime+at,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type="bandpass";fl.frequency.value=f;g.gain.setValueAtTime(Math.max(.0002,v*vol),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl).connect(g).connect(a.destination);s.start(t)};
-  const arp=(fs,gap,type,dur,v)=>fs.forEach((f,i)=>tone(type,f,f,dur,v,i*gap));
+  const ctx=()=>{
+    if(!ac){
+      try{
+        const AC=window.AudioContext||window.webkitAudioContext;
+        ac=new AC();
+        comp=ac.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-14,ac.currentTime);
+        comp.knee.setValueAtTime(18,ac.currentTime);
+        comp.ratio.setValueAtTime(6,ac.currentTime);
+        comp.attack.setValueAtTime(0.004,ac.currentTime);
+        comp.release.setValueAtTime(0.14,ac.currentTime);
+        master=ac.createGain();
+        master.gain.setValueAtTime(on?vol:0.0001,ac.currentTime);
+        comp.connect(master);
+        master.connect(ac.destination);
+      }catch(e){return null}
+    }
+    if(ac.state==="suspended")ac.resume().catch(()=>{});
+    return ac;
+  };
+  const out=()=>ctx()?comp:null;
+  const tone=(type,f0,f1,dur,v,at=0,detune=0)=>{
+    const a=ctx(),dst=out();if(!a||!dst)return;
+    const t=a.currentTime+at;
+    const o=a.createOscillator(),g=a.createGain();
+    o.type=type;
+    if(detune)o.detune.setValueAtTime(detune,t);
+    o.frequency.setValueAtTime(Math.max(20,f0),t);
+    if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(Math.max(0.0002,v),t+Math.min(0.012,dur*0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g).connect(dst);
+    o.start(t);o.stop(t+dur+0.03);
+  };
+  const noise=(dur,v,freq,at=0,q=1.2,filterType="bandpass",endFreq=null)=>{
+    const a=ctx(),dst=out();if(!a||!dst)return;
+    const t=a.currentTime+at,n=Math.max(1,Math.floor(a.sampleRate*dur));
+    const b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+    const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();
+    s.buffer=b;
+    fl.type=filterType;
+    fl.frequency.setValueAtTime(Math.max(20,freq),t);
+    if(endFreq&&endFreq!==freq)fl.frequency.exponentialRampToValueAtTime(Math.max(20,endFreq),t+dur);
+    fl.Q.setValueAtTime(q,t);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(Math.max(0.0002,v),t+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(fl).connect(g).connect(dst);
+    s.start(t);s.stop(t+dur+0.03);
+  };
+  const arp=(fs,gap,type,dur,v,at0=0,detune=0)=>fs.forEach((f,i)=>tone(type,f,f,dur,v,at0+i*gap,detune));
   const S={
-    click:()=>tone("square",620,520,.05,.08),
-    hit:()=>{noise(.07,.28,1800);tone("triangle",220,110,.08,.18)},
-    crit:()=>{noise(.1,.4,2600);tone("sawtooth",520,180,.14,.22);tone("square",880,440,.08,.12)},
-    kill:()=>{tone("triangle",420,160,.16,.2);noise(.1,.2,900)},
-    boss:()=>{tone("sawtooth",160,50,.5,.3);noise(.4,.3,500)},
-    clear:()=>arp([523,659,784,1046],.08,"triangle",.18,.22),
-    die:()=>{tone("sawtooth",330,70,.6,.25)},
-    skill:()=>{tone("sawtooth",300,900,.25,.18);noise(.25,.2,2200)},
-    heal:()=>arp([523,659,784],.07,"sine",.2,.2),
-    buy:()=>{tone("square",700,1000,.09,.12);tone("square",1000,1400,.09,.1,.07)},
-    gem:()=>arp([1318,1760],.06,"sine",.15,.18),
-    equip:()=>{tone("triangle",300,200,.1,.2);noise(.08,.2,1200)},
-    pull:()=>arp([440,554,659],.07,"triangle",.15,.2),
-    rare:()=>arp([523,659,784,1046,1318,1568],.09,"triangle",.28,.24),
-    pet:()=>arp([784,988,1175,1568],.08,"sine",.2,.22),
-    rebirth:()=>{tone("sawtooth",110,880,.9,.2);arp([523,659,784,1046,1318],.12,"triangle",.4,.2)},
-    toast:()=>tone("sine",880,880,.08,.1),
-    err:()=>tone("square",180,140,.15,.14),
+    hit:()=>{noise(0.055,0.28,1850,0,1.6,"bandpass",900);tone("triangle",230,95,0.07,0.24,0)},
+    crit:()=>{noise(0.095,0.52,4600,0,2.8,"highpass",2200);tone("sawtooth",1240,210,0.125,0.28,0);tone("square",1860,480,0.09,0.18,0.008);tone("triangle",920,1480,0.05,0.14,0)},
+    kill:()=>{tone("triangle",440,140,0.15,0.26,0);tone("sine",220,90,0.14,0.16,0.02);noise(0.08,0.18,1100,0,1.4,"bandpass")},
+    boss:()=>{tone("sine",115,32,0.62,0.55,0);tone("sawtooth",145,42,0.52,0.34,0,-6);tone("sawtooth",145,42,0.52,0.34,0,6);noise(0.45,0.42,260,0,0.9,"lowpass",80)},
+    clear:()=>{const notes=[523.25,659.25,783.99,1046.5];arp(notes,0.075,"triangle",0.2,0.28,0,-4);arp(notes,0.075,"sine",0.2,0.18,0,4);tone("triangle",1046.5,1046.5,0.48,0.3,0.3);tone("sine",1318.5,1318.5,0.48,0.2,0.3);tone("sine",1567.98,1567.98,0.48,0.16,0.3)},
+    die:()=>{tone("sawtooth",300,62,0.62,0.28,0,-5);tone("sawtooth",296,60,0.62,0.24,0,5);tone("triangle",175,48,0.62,0.22,0)},
+    skill:()=>{tone("sawtooth",260,960,0.24,0.22,0,-5);tone("sawtooth",264,970,0.24,0.22,0,5);noise(0.22,0.24,1200,0,1.5,"bandpass",3600)},
+    heal:()=>{const chimes=[659.25,880,1174.66,1318.5];arp(chimes,0.065,"sine",0.28,0.24,0);arp(chimes,0.065,"triangle",0.22,0.09,0.015);tone("sine",1760,1760,0.44,0.14,0.25);tone("sine",2637.02,2637.02,0.36,0.07,0.28)},
+    buy:()=>{tone("triangle",660,990,0.075,0.22,0);tone("triangle",990,1318.5,0.11,0.24,0.06);tone("sine",1318.5,1318.5,0.12,0.1,0.065)},
+    gem:()=>{arp([1318.5,1760,2093,2637.02],0.05,"sine",0.22,0.22,0);tone("triangle",2093,2637.02,0.16,0.1,0.12)},
+    pull:()=>{arp([440,554.37,659.25],0.065,"triangle",0.16,0.24,0);tone("sine",880,880,0.14,0.09,0.14)},
+    rare:()=>{const f=[523.25,659.25,783.99,1046.5,1318.5,1567.98];arp(f,0.065,"triangle",0.26,0.3,0,-5);arp(f,0.065,"triangle",0.26,0.24,0,5);arp([1567.98,1975.53,2093,2637.02,3135.96],0.055,"sine",0.38,0.2,0.34);noise(0.18,0.18,3200,0.12,2.0,"highpass",5200)},
+    pet:()=>{const n=[783.99,987.77,1174.66,1567.98];arp(n,0.075,"sine",0.26,0.25,0);arp(n,0.075,"triangle",0.18,0.1,0.01)},
+    rebirth:()=>{tone("sawtooth",110,920,0.92,0.22,0,-6);tone("sawtooth",112,925,0.92,0.22,0,6);arp([523.25,659.25,783.99,1046.5,1318.5,1567.98,2093],0.09,"triangle",0.4,0.25,0.1);tone("sine",2093,2093,0.55,0.16,0.72)},
+    click:()=>{tone("triangle",780,520,0.04,0.14,0);noise(0.02,0.08,2400,0,2.2,"bandpass")},
   };
   return {
-    play(n,gap){if(!on||document.hidden)return;const t=Date.now();if(t-(last[n]||0)<(gap==null?60:gap))return;last[n]=t;try{S[n]&&S[n]()}catch(e){}},
+    play(n,gap){if(!on||document.hidden)return;const t=Date.now();if(t-(last[n]||0)<(gap==null?55:gap))return;last[n]=t;try{S[n]&&S[n]()}catch(e){}},
     get on(){return on},
-    set(v){on=!!v;try{localStorage.setItem("hero_sfx",on?"1":"0")}catch(e){}if(on)SFX.play("buy",0)},
+    set(v){on=!!v;try{localStorage.setItem("hero_sfx",on?"1":"0")}catch(e){}const a=ctx();if(a&&master)master.gain.setTargetAtTime(on?vol:0.0001,a.currentTime,0.02);if(on)SFX.play("buy",0)},
   };
 })();
 const stageCount=s=>Math.min(s,10);      // 1스테이지=1마리, 2스테이지=2마리 … 최대 10마리
