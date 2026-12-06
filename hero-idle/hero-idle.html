@@ -3998,6 +3998,19 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
   startSession();
 })();
 </script>
-<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
+/* 자동 업데이트: 새 버전이 올라오면 알려 주고, 앱을 다시 열 때 저장 후 새로고침해요 */
+if(/^https?:/.test(location.protocol)){(()=>{
+  let base=null,newer=false;
+  const sig=async()=>{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();let h=t.length;for(let i=0;i<t.length;i+=97)h=(h*31+t.charCodeAt(i))|0;return h};
+  const chk=async()=>{try{const h=await sig();if(base===null){base=h;return}if(h!==base&&!newer){newer=true;try{window.HeroGame&&HeroGame.toast("🆕 새 버전이 나왔어요! 앱을 다시 열면 적용돼요")}catch(e){}}}catch(e){}};
+  addEventListener("load",()=>setTimeout(chk,3000));
+  setInterval(chk,300000);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden"){if(newer)try{window.HeroCloud&&HeroCloud.push&&HeroCloud.push(true)}catch(e){}}
+    else{const go=()=>{try{window.HeroCloud&&HeroCloud.push&&HeroCloud.push(true)}catch(e){}setTimeout(()=>location.reload(),300)};if(newer)go();else chk().then(()=>{if(newer)go()})}
+  });
+})()}
+</script>
 </body>
 </html>
