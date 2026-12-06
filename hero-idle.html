@@ -199,6 +199,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 #admBox input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid #fff3;background:#0006;color:#fff;font-family:inherit;font-size:14px;user-select:text;-webkit-user-select:text}
 #heroBlock{position:fixed;inset:0;z-index:200;background:#0a0614;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #heroBlock.show{display:flex}
+#ntBar{position:fixed;left:50%;top:34px;transform:translateX(-50%);z-index:94;background:#7a1f3d;border:1px solid #ff7a93;border-radius:14px;padding:5px 12px;font-size:12px;font-weight:800;color:#fff;display:none;max-width:92vw;text-align:center;line-height:1.35}
 #evBar{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:95;background:#000b;border:1px solid #fdcb6e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:#ffd36a;display:none;white-space:nowrap}
 /* 로그인 */
 /* 채팅 · 문서 */
@@ -449,7 +450,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
   </div>
 </div>
 
-<button id="admFab" title="관리자 패널">🛠️</button><div id="evBar"></div><div id="heroBlock"></div>
+<button id="admFab" title="관리자 패널">🛠️</button><div id="evBar"></div><div id="ntBar"></div><div id="heroBlock"></div>
 <div id="admOv"><div id="admBox"></div></div>
 <div id="docOv"><div id="docBox"><div id="docBody"></div><button class="btn" id="docClose" style="width:100%;padding:12px">닫기</button></div></div>
 <div id="chSheet"><div id="chBox"></div></div>
@@ -3343,14 +3344,16 @@ function chRender(){
     return `<div class="cm${m.a?" notice":""}${m.u===uid?" me":""}" data-id="${chEsc(m.id)}"><div class="ch"><b>${m.a?"📢 ":""}${bd}${chEsc(m.n)}</b><small>${chEsc(HeroGame.CLSN[m.c]||"")} ${hh}</small></div><div>${chEsc(m.m)}</div></div>`}).join("")||'<div class="cm">아직 글이 없어요. 첫 인사를 남겨 보세요! 👋</div>');
   if(near||!el.dataset.init){el.scrollTop=el.scrollHeight;el.dataset.init=1}
 }
+const chLocked=()=>{const c=window.HeroCloud&&window.HeroCloud.cfg;return !!(c&&c.chatOff&&!(window.HeroCloud&&window.HeroCloud.role))};
 async function chatOpen(){
   chRender();
   const cl=chCl();if(!chOk())return;
   const adm=!!(window.HeroCloud&&window.HeroCloud.role);
   $("chNoticeRow").style.display=adm?"block":"none";
   try{CHAT.muted=await cl.myMute()}catch(e){CHAT.muted=false}
-  $("chIn").disabled=$("chSend").disabled=CHAT.muted;
-  $("chIn").placeholder=CHAT.muted?"🔇 운영자가 채팅을 금지했어요":"메시지 (욕설·광고·개인정보 금지)";
+  const lk=chLocked();
+  $("chIn").disabled=$("chSend").disabled=CHAT.muted||lk;
+  $("chIn").placeholder=CHAT.muted?"🔇 운영자가 채팅을 금지했어요":lk?"🔒 운영자가 채팅을 잠시 잠갔어요":"메시지 (욕설·광고·개인정보 금지)";
   if(CHAT.unsub)return;
   CHAT.unsub=cl.sub((l,err)=>{if(!l){$("chatList").innerHTML='<div class="cm">⚠️ 채팅을 불러올 수 없어요<br><small>'+chEsc(err||"")+'</small></div>';return}CHAT.list=l;chRender()});
   if(adm&&cl.prune)cl.prune().catch(()=>{});
@@ -3359,6 +3362,7 @@ function chatClose(){if(CHAT.unsub){try{CHAT.unsub()}catch(e){}CHAT.unsub=null}}
 async function chatSend(){
   const cl=chCl();if(!chOk())return toast("☁️ 로그인 후 쓸 수 있어요");
   if(CHAT.muted)return toast("🔇 채팅이 금지된 상태예요");
+  if(chLocked())return toast("🔒 지금은 채팅이 잠겨 있어요");
   const raw=$("chIn").value.trim();if(!raw)return;
   if(chLink(raw))return toast("🚫 링크·전화번호는 보낼 수 없어요");
   const t=Date.now();if(t-CHAT.last<2500)return toast("⏳ 너무 빨라요! 잠깐만요");
@@ -3437,6 +3441,9 @@ window.HeroGame={
   toast:t=>toast(t),
   setEvent(e,off){EVT.t=e&&e.type||null;EVT.u=e&&+e.until||0;EVT.off=off||0;dirty=true},
   setStage(n){n=Math.max(1,Math.min(3000,Math.round(+n)||1));S.stage=n;if(n>S.best)S.best=n;S.kill=0;spawn();refreshUI();toast("스테이지 "+n+"(으)로 이동!")},
+  gift(o){const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;refreshUI();save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd):""))},
+  pvpSeason(n){n=+n||0;if(n>(S.pvpSeason||0)){const p=pvp();p.rp=0;p.w=0;p.l=0;p.streak=0;S.pvpSeason=n;try{pvRefresh()}catch(e){}save();toast("🏆 새 시즌이 시작됐어요! 대련 점수가 초기화됐어요")}},
+  tier:rp=>{const r=rankOf(rp);return r.e+" "+r.t.n},
   perks(on){
     window.__adm=!!on;                                  // 관리자 권한: 코인 무한 · 모든 직업/스킬 해금 (권한이 없어지면 원래대로)
     if(on){
@@ -3484,6 +3491,7 @@ privacy:`<h3>개인정보 처리방침</h3><p>시행일: 2026년 12월 5일</p>
 <tr><td>공개 프로필·랭킹</td><td>아이디, 직업, 스테이지, 최고 스테이지, 환생 횟수, 영혼, 대련 점수·승패</td></tr>
 <tr><td>대련</td><td>매칭 대기 정보(아이디, 직업, 능력치 수치, 점수), 대련방 정보(방 코드, 상대 정보, 시드)</td></tr>
 <tr><td>채팅·신고</td><td>채팅 글(아이디, 직업, 내용, 시각), 신고 내용(신고한 사람의 UID, 신고된 사람의 UID·아이디, 글 내용, 시각)</td></tr>
+<tr><td>운영자 선물·공지</td><td>선물 대상 UID, 선물 내용(💎·골드·메모), 시각 (받으면 삭제돼요)</td></tr>
 <tr><td>이용 제한</td><td>채팅 금지·정지 기록(대상 UID, 사유, 시각, 조치한 관리자)</td></tr>
 <tr><td>자동으로 생기는 정보</td><td>접속 기록, IP 주소, 기기·브라우저 정보 (서비스를 제공하는 Google이 보안·운영을 위해 처리해요. 운영자는 이 정보를 직접 열람하지 않아요.)</td></tr></table>
 <p>이름, 실제 이메일, 전화번호, 주소, 위치, 연락처, 사진, 결제 정보는 <b>수집하지 않아요.</b></p>
@@ -3587,6 +3595,7 @@ function block(kind,info){
   $("hbx").onclick=async()=>{if(kind==="ban"){try{await FB.Au.signOut(FB.auth)}catch(e){}window.__noSave=true;HeroAuth.clearCache()}location.reload()};
 }
 function checkConfig(){
+  if(cfg.season)HG().pvpSeason(cfg.season);
   if(cfg.minVersion&&cfg.minVersion>HERO_VER){block("update");return}
   if(cfg.maint&&cfg.maint.on&&roleKnown&&!role)block("maint",cfg.maint.msg);
 }
@@ -3618,20 +3627,36 @@ function startSession(){
     if(ev&&EV[ev.type]&&ev.until>now()){const s=Math.max(0,Math.round((ev.until-now())/1000));bar.style.display="block";bar.textContent=`🎉 ${EV[ev.type].i} ${EV[ev.type].n} 이벤트! 남은 ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
     else if(cfg.maint&&cfg.maint.on&&role){bar.style.display="block";bar.textContent="🛠 서버 점검 중 (관리자만 접속 중)"}
     else bar.style.display="none";
+    const nb=$("ntBar"),nt=cfg.notice;
+    if(nt&&nt.msg&&(!nt.until||nt.until>now())){nb.style.display="block";nb.textContent="📢 "+nt.msg;nb.style.top=bar.style.display==="block"?"34px":"6px"}else nb.style.display="none";
   },500);
+  claimGifts();setInterval(claimGifts,60000);
   push(true);
   stat("☁️ 클라우드 연결됨");
+}
+async function claimGifts(){                         // 운영자가 보낸 선물 받기
+  if(!FB||!cur||!cloudOn||window.__noSave)return;
+  try{
+    const {D,db}=FB,v=(await D.get(D.ref(db,"heroIdleGifts/"+cur.uid))).val();if(!v)return;
+    for(const [id,g] of Object.entries(v)){
+      if(!g||typeof g!=="object")continue;
+      await D.remove(D.ref(db,"heroIdleGifts/"+cur.uid+"/"+id));
+      HG().gift(g);
+    }
+    push(true);
+  }catch(e){}
 }
 /* ---------- 🛠️ 관리자 패널 ---------- */
 async function openPanel(){
   if(!role)return;
   const ov=$("admOv"),box=$("admBox"),{D,db}=FB,uid=cur.uid,sup=role==="super";
   ov.classList.add("show");
-  let tab="users",users=[],bans={},admins={},q="",errs="",reports=[],mutes={},insp=null;
+  let tab="users",users=[],bans={},admins={},q="",errs="",reports=[],mutes={},insp=null,ranks=[];
   const rd=async p=>{try{return(await D.get(D.ref(db,p))).val()}catch(e){errs+=`[${p}: ${errMsg(e)}] `;return null}};
   const load=async()=>{
     errs="";
-    const [pub,saves,bn,ad,cf,rp,mt]=await Promise.all([rd("heroIdlePub"),rd("heroIdle"),rd("heroIdleBans"),rd("brainRpgAdmins"),rd("heroIdleConfig"),rd("heroIdleReports"),rd("heroIdleMutes")]);
+    const [pub,saves,bn,ad,cf,rp,mt,rk]=await Promise.all([rd("heroIdlePub"),rd("heroIdle"),rd("heroIdleBans"),rd("brainRpgAdmins"),rd("heroIdleConfig"),rd("heroIdleReports"),rd("heroIdleMutes"),rd("heroIdleRank")]);
+    ranks=Object.entries(rk||{}).map(([id,v])=>({id,...v})).filter(x=>x&&isFinite(x.rp)).sort((a,b)=>b.rp-a.rp);
     reports=Object.entries(rp||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.t||0)-(a.t||0));mutes=mt||{};
     cfg=cf||{};const m=Object.assign({},pub||{});
     for(const [k,v] of Object.entries(saves||{})){if(m[k]||!v)continue;let g={};try{g=JSON.parse(v.save)}catch(e){}m[k]={name:v.name||"?",cls:g.cls||"",stage:g.stage|0,best:g.best|0,rb:g.rb|0,t:v.t||0}}
@@ -3647,19 +3672,41 @@ async function openPanel(){
   };
   const draw=()=>{
     const T=(k,l)=>`<button data-t="${k}" class="${tab===k?"on":""}">${l}</button>`;
-    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("events","🎉 이벤트")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx">닫기</button></div>`;
+    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("stats","📊 통계")}${T("notice","📢 공지")}${T("ranks","🏆 랭킹")}${T("events","🎉 이벤트")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx">닫기</button></div>`;
     if(tab==="users"){
       const list=users.filter(u=>!q||String(u.name).includes(q)).sort((a,b)=>(b.t||0)-(a.t||0));
       h+=`<input id="admq" placeholder="이름 검색" value="${esc(q)}"><div style="max-height:52vh;overflow:auto;margin-top:8px">`+(list.map(u=>{
         const bn=bans[u.id],ad=admins[u.id],self=u.id===uid,prot=(ad&&!sup)||ad==="super"||self;
         return `<div class="ac"><b>${esc(u.name)}</b> ${ad==="super"?"👑":ad?"🛡️":""} ${bn?(bn.deleted?'<span style="color:#ff7a93">[삭제됨]</span>':'<span style="color:#ff7a93">[밴]</span>'):""}<br><small>${esc(HG().CLSN[u.cls]||"—")} · 스테이지 ${u.stage|0} (최고 ${u.best|0}) · 환생 ${u.rb|0} · ${ago(u.t||0)}</small><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">`+
           (prot?'<small>보호된 계정</small>':(bn&&!bn.deleted?`<button class="ab" data-a="unban" data-i="${u.id}">밴 해제</button>`:bn?"":`<button class="ab" data-a="ban" data-i="${u.id}">밴</button>`)+`<button class="ab red" data-a="del" data-i="${u.id}">계정 삭제</button>`)+
-          (sup&&!self&&ad!=="super"?(ad?`<button class="ab" data-a="dismiss" data-i="${u.id}">관리자 해임</button>`:`<button class="ab gold" data-a="appoint" data-i="${u.id}">관리자 임명</button>`):"")+`</div></div>`}).join("")||`<div class="ac">유저가 없어요<br><small>${errs?"⚠️ "+esc(errs):"유저가 이 게임에 로그인하면 여기에 나타나요"}</small></div>`)+`</div>`;
+          (self?"":`<button class="ab gold" data-a="gift" data-i="${u.id}">🎁 선물</button>`)+(sup&&!self&&ad!=="super"?(ad?`<button class="ab" data-a="dismiss" data-i="${u.id}">관리자 해임</button>`:`<button class="ab gold" data-a="appoint" data-i="${u.id}">관리자 임명</button>`):"")+`</div></div>`}).join("")||`<div class="ac">유저가 없어요<br><small>${errs?"⚠️ "+esc(errs):"유저가 이 게임에 로그인하면 여기에 나타나요"}</small></div>`)+`</div>`;
     }else if(tab==="events"){
       const on=ev&&EV[ev.type]&&ev.until>now();
       h+=`<div class="ac">${on?`진행 중: <b>${EV[ev.type].i} ${EV[ev.type].n}</b> (남은 ${Math.max(0,Math.round((ev.until-now())/1000))}초)`:"진행 중인 이벤트 없음"}</div>`+
         Object.entries(EV).map(([k,v])=>`<div class="ac"><b>${v.i} ${v.n}</b><div style="display:flex;gap:6px;margin-top:6px">${[1,5,30].map(m=>`<button class="ab" data-a="ev" data-k="${k}" data-m="${m}">${m}분</button>`).join("")}</div></div>`).join("")+
         `<button class="ab red" data-a="evstop" style="width:100%">이벤트 중지</button>`;
+    }else if(tab==="stats"){
+      const T0=Date.now(),act=ms=>users.filter(u=>T0-(u.t||0)<ms).length;
+      const byc={};users.forEach(u=>{const k=u.cls||"";if(k)byc[k]=(byc[k]||0)+1});
+      const top=Object.entries(byc).sort((a,b)=>b[1]-a[1]),mx=top.length?top[0][1]:1;
+      const st=users.map(u=>u.best|0).filter(x=>x>0).sort((a,b)=>a-b),avg=st.length?Math.round(st.reduce((a,b)=>a+b,0)/st.length):0,med=st.length?st[Math.floor(st.length/2)]:0;
+      const rbs=users.reduce((a,u)=>a+(u.rb|0),0);
+      const tier={};ranks.forEach(r=>{const k=HG().tier(r.rp);tier[k]=(tier[k]||0)+1});
+      const cell=(n,l)=>`<div class="ac" style="flex:1;min-width:72px;text-align:center;margin:0"><div style="font-size:22px;font-weight:900;color:#fdcb6e">${n}</div><small>${l}</small></div>`;
+      h+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${cell(users.length,"전체 유저")}${cell(act(864e5),"24시간 접속")}${cell(act(6048e5),"7일 접속")}${cell(act(2592e6),"30일 접속")}</div>`+
+        `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${cell(avg,"평균 최고 스테이지")}${cell(med,"중앙값")}${cell(st.length?st[st.length-1]:0,"최고 스테이지")}${cell(rbs,"환생 합계")}</div>`+
+        `<div class="ac"><b>🧙 직업 인기 (${top.length}종)</b>`+(top.map(([k,n])=>`<div style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px"><span style="width:62px">${esc(HG().CLSN[k]||k)}</span><div style="flex:1;background:#0004;border-radius:6px;overflow:hidden"><div style="width:${Math.max(4,Math.round(n/mx*100))}%;background:#6c5ce7;padding:2px 6px;font-weight:900">${n}</div></div></div>`).join("")||"<br><small>아직 없어요</small>")+`</div>`+
+        `<div class="ac"><b>🏆 대련 랭크 분포 (${ranks.length}명)</b>`+(Object.entries(tier).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div style="margin-top:4px;font-size:12px">${esc(k)} · <b>${n}명</b></div>`).join("")||"<br><small>아직 없어요</small>")+`</div>`+
+        `<div class="ac"><b>🚨 관리 현황</b><br><small>정지 ${Object.values(bans).filter(b=>b&&!b.deleted).length}명 · 삭제 ${Object.values(bans).filter(b=>b&&b.deleted).length}명 · 채팅 금지 ${Object.keys(mutes).length}명 · 신고 ${reports.length}건 · 관리자 ${Object.keys(admins).filter(k=>admins[k]).length}명</small></div>`;
+    }else if(tab==="notice"){
+      const nt=cfg.notice,on=nt&&nt.msg&&(!nt.until||nt.until>now()),lk=!!cfg.chatOff;
+      h+=`<div class="ac"><b>📢 전체 공지</b><br><small>모든 유저 화면 위에 안내 문구가 떠요</small>${on?`<div style="margin:6px 0;padding:6px 8px;background:#7a1f3d;border-radius:10px;font-size:12px">진행 중: ${esc(nt.msg)}${nt.until?` <small>(남은 ${Math.max(1,Math.round((nt.until-now())/6e4))}분)</small>`:" <small>(계속)</small>"}</div>`:""}`+
+        `<input id="ntmsg" maxlength="80" placeholder="공지 문구 (80자)" style="margin-top:6px"><div style="display:flex;gap:6px;margin-top:6px"><select id="ntdur" style="flex:1;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770"><option value="10">10분</option><option value="60">1시간</option><option value="360">6시간</option><option value="1440">24시간</option><option value="0">계속 (직접 내리기)</option></select><button class="ab gold" data-a="ntset">올리기</button>${on?`<button class="ab red" data-a="ntoff">내리기</button>`:""}</div></div>`+
+        `<div class="ac"><b>💬 채팅 관리</b> ${lk?'<span style="color:#ff7a93">잠금 중</span>':"열려 있음"}<br><small>잠그면 관리자 말고는 채팅을 보낼 수 없어요</small><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="ab ${lk?"gold":"red"}" data-a="chatlock">${lk?"🔓 채팅 열기":"🔒 채팅 잠그기"}</button><button class="ab red" data-a="chatwipe">🗑️ 채팅 전체 지우기</button></div></div>`+
+        `<div class="ac"><b>🎁 모두에게 선물</b><br><small>접속하면 자동으로 받아요 (${users.length}명, 최대 💎100000)</small><div style="display:flex;gap:6px;margin-top:6px"><input id="gfg" type="number" min="0" placeholder="💎 개수" style="flex:1"><input id="gfd" type="number" min="0" placeholder="💰 골드" style="flex:1"></div><button class="ab gold" data-a="giftall" style="width:100%;margin-top:6px">🎁 전체 지급</button></div>`;
+    }else if(tab==="ranks"){
+      h+=`<div class="ac"><b>🏆 대련 랭킹 (${ranks.length}명)</b><br><small>${cfg.season?"마지막 시즌 시작: "+new Date(cfg.season).toLocaleString("ko-KR"):"아직 시즌 초기화를 한 적 없어요"}</small><div style="margin-top:6px"><button class="ab red" data-a="season">🔄 새 시즌 시작 (점수 초기화)</button></div></div>`+
+        (ranks.slice(0,40).map((r,i)=>`<div class="ac"><b>${i+1}. ${esc(r.name||"?")}</b> <small>${esc(HG().CLSN[r.cls]||"")} · ${HG().tier(r.rp)} · ${r.rp|0}점 · ${r.w|0}승 ${r.l|0}패</small><div style="margin-top:6px"><button class="ab red" data-a="rkdel" data-i="${r.id}">랭킹에서 지우기</button></div></div>`).join("")||'<div class="ac"><small>아직 랭킹이 없어요</small></div>');
     }else if(tab==="chat"&&insp){
       h+=`<div class="ac"><b>🔍 ${esc(insp.n||"?")} 님의 채팅 (${insp.list?insp.list.length:"…"}개)</b><br><small>이 사람이 쓴 글만 보여요 (최근 3일 안)</small><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="ab" data-a="inback">← 신고 목록</button>${mutes[insp.u]?`<button class="ab" data-a="unmute" data-u="${esc(insp.u)}">금지 해제</button>`:`<button class="ab red" data-a="rmute2" data-u="${esc(insp.u)}" data-n="${esc(insp.n||"")}">채팅 금지</button>`}${insp.list&&insp.list.length?`<button class="ab red" data-a="inall">이 사람 글 모두 삭제</button>`:""}</div></div>`+
         (insp.err?`<div class="ac">⚠️ ${esc(insp.err)}</div>`:insp.list?(insp.list.map(m=>`<div class="ac"><small>${new Date(m.t||0).toLocaleString("ko-KR")}</small>${m.a?" 📢":""}<br>${esc(m.m)}<div style="margin-top:6px"><button class="ab" data-a="indel" data-m="${esc(m.id)}">삭제</button></div></div>`).join("")||'<div class="ac"><small>남아 있는 글이 없어요</small></div>'):'<div class="ac">불러오는 중...</div>');
@@ -3688,6 +3735,28 @@ async function openPanel(){
     const b=e.target.closest("[data-a]");if(!b)return;
     const a=b.dataset.a,i=b.dataset.i,u=users.find(x=>x.id===i)||{name:"?"};
     if(a==="ban"){const r=prompt(`'${u.name}' 밴 사유 (선택)`,"");if(r===null)return;run(()=>D.set(D.ref(db,"heroIdleBans/"+i),{reason:r.slice(0,60),t:Date.now(),by:uid}),"밴했어요")}
+    else if(a==="gift"){
+      const g=prompt(`'${u.name}' 님에게 보낼 💎 개수 (0~100000)`,"100");if(g===null)return;
+      const gd=prompt("💰 골드 (0이면 없음)","0");if(gd===null)return;
+      const msg=(prompt("메모 (선택)","")||"").slice(0,40);
+      const gv=Math.max(0,Math.min(1e5,Math.floor(+g||0))),dv=Math.max(0,Math.min(1e15,Math.floor(+gd||0)));
+      if(!gv&&!dv)return HG().toast("보낼 게 없어요");
+      const gid=now().toString(36)+Math.random().toString(36).slice(2,5);
+      run(()=>D.set(D.ref(db,"heroIdleGifts/"+i+"/"+gid),{gems:gv,gold:dv,msg,t:now(),by:uid}),"🎁 선물을 보냈어요 (접속하면 받아요)");
+    }
+    else if(a==="giftall"){
+      const gv=Math.max(0,Math.min(1e5,Math.floor(+($("gfg").value)||0))),dv=Math.max(0,Math.min(1e15,Math.floor(+($("gfd").value)||0)));
+      if(!gv&&!dv)return HG().toast("개수를 써 주세요");
+      const ids=[...new Set(users.map(x=>x.id))];
+      if(!confirm(`${ids.length}명에게 ${gv?"💎"+gv+" ":""}${dv?"💰"+dv:""} 선물을 보낼까요?`))return;
+      run(async()=>{for(let k=0;k<ids.length;k+=40){const o={};ids.slice(k,k+40).forEach(x=>{o["heroIdleGifts/"+x+"/"+now().toString(36)+Math.random().toString(36).slice(2,6)]={gems:gv,gold:dv,msg:"전체 선물",t:now(),by:uid}});await D.update(D.ref(db),o)}},ids.length+"명에게 선물을 보냈어요");
+    }
+    else if(a==="ntset"){const m=(($("ntmsg")&&$("ntmsg").value)||"").trim().slice(0,80);if(!m)return HG().toast("공지 문구를 써 주세요");const mins=+($("ntdur").value)||0;run(()=>D.set(D.ref(db,"heroIdleConfig/notice"),{msg:m,until:mins?now()+mins*6e4:0,t:now(),by:uid}),"공지를 올렸어요")}
+    else if(a==="ntoff")run(()=>D.remove(D.ref(db,"heroIdleConfig/notice")),"공지를 내렸어요");
+    else if(a==="chatlock")run(()=>cfg.chatOff?D.remove(D.ref(db,"heroIdleConfig/chatOff")):D.set(D.ref(db,"heroIdleConfig/chatOff"),true),cfg.chatOff?"채팅을 열었어요":"채팅을 잠갔어요");
+    else if(a==="chatwipe"){if(!confirm("채팅을 전부 지울까요?"))return;run(async()=>{const v=(await D.get(D.ref(db,"heroIdleChat"))).val()||{},ids=Object.keys(v);for(let k=0;k<ids.length;k+=100){const o={};ids.slice(k,k+100).forEach(x=>{o["heroIdleChat/"+x]=null});await D.update(D.ref(db),o)}},"채팅을 모두 지웠어요")}
+    else if(a==="rkdel"){if(!confirm("이 사람을 랭킹에서 지울까요? (다음 대련 때 다시 올라와요)"))return;run(()=>D.remove(D.ref(db,"heroIdleRank/"+i)),"랭킹에서 지웠어요")}
+    else if(a==="season"){if(!confirm("새 시즌을 시작할까요?\n모든 유저의 대련 점수·승패가 0으로 돌아가요. 되돌릴 수 없어요."))return;run(async()=>{const t=now();for(let k=0;k<ranks.length;k+=30){const o={};ranks.slice(k,k+30).forEach(r=>{o["heroIdleRank/"+r.id+"/rp"]=0;o["heroIdleRank/"+r.id+"/w"]=0;o["heroIdleRank/"+r.id+"/l"]=0});await D.update(D.ref(db),o)}await D.set(D.ref(db,"heroIdleConfig/season"),t)},"새 시즌을 시작했어요")}
     else if(a==="inspect"){insp={u:b.dataset.u,n:b.dataset.n,list:null};draw();CH.byUser(insp.u).then(l=>{if(insp){insp.list=l;draw()}}).catch(e=>{if(insp){insp.err=errMsg(e);draw()}})}
     else if(a==="inback"){insp=null;draw()}
     else if(a==="indel"){const m=b.dataset.m;D.remove(D.ref(db,"heroIdleChat/"+m)).then(()=>{if(insp&&insp.list)insp.list=insp.list.filter(x=>x.id!==m);HG().toast("지웠어요");draw()}).catch(e=>HG().toast("실패: "+errMsg(e)))}
@@ -3881,7 +3950,7 @@ async function deleteMine(){
   ["heroIdle","heroIdlePub","heroIdleRank","heroIdleQueue","heroIdleMatch"].forEach(p=>{o[p+"/"+u]=null});
   try{await D.update(D.ref(db),o)}catch(e){window.__noSave=false;throw e}
 }
-const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,now,get uid(){return cur&&cur.uid},get role(){return role}};
+const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,now,get cfg(){return cfg},get uid(){return cur&&cur.uid},get role(){return role}};
 (async()=>{
   const fb=await loadFB();
   window.HeroCloud=api;window.__cloudRes(fb?api:null);
