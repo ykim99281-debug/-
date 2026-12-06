@@ -62,12 +62,14 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 #progress b{width:14px;height:14px;border-radius:50%;background:#0005;border:2px solid #fff6}
 #progress b.on{background:#fdcb6e}
 #progress b.boss{border-color:#ff7675;border-radius:4px}
-.fl{position:absolute;font-weight:900;font-size:20px;pointer-events:none;text-shadow:0 2px 0 #000a;animation:fly .8s forwards;z-index:5}
-.fl.crit{font-size:30px;color:#fdcb6e}
-.fl.gold{color:#f9ca24;font-size:16px}
+.fl{position:absolute;font-weight:900;font-size:22px;pointer-events:none;color:#fff;-webkit-text-stroke:3px #1a1230;paint-order:stroke fill;text-shadow:0 3px 0 #000a;animation:dmgpop .85s cubic-bezier(.2,.8,.3,1) forwards;z-index:5;white-space:nowrap}
+.fl.crit{font-size:34px;color:#ffd84a;-webkit-text-stroke:4px #7a1f00;text-shadow:0 0 14px #ff9f1a,0 3px 0 #000a;animation-name:critpop}
+.fl.gold{color:#f9ca24;font-size:16px;-webkit-text-stroke:2.5px #3a2a00}
 .fl.hurtn{color:#ff7675}
 .fl.heal{color:#55efc4}
 @keyframes fly{to{transform:translateY(-60px);opacity:0}}
+@keyframes dmgpop{0%{transform:translateY(8px) scale(.4);opacity:0}14%{transform:translateY(-6px) scale(1.35);opacity:1}30%{transform:translateY(-14px) scale(1)}100%{transform:translateY(-72px) scale(.9);opacity:0}}
+@keyframes critpop{0%{transform:translateY(8px) scale(.3) rotate(-8deg);opacity:0}12%{transform:translateY(-8px) scale(1.7) rotate(4deg);opacity:1}26%{transform:translateY(-16px) scale(1.15) rotate(-2deg)}100%{transform:translateY(-84px) scale(1);opacity:0}}
 #bolt{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 #bolt.go{animation:flash .3s}
 @keyframes flash{0%{opacity:.9}100%{opacity:0}}
@@ -1826,7 +1828,8 @@ function playAttack(D,f){
     const dd=dashDist(f)+"px";
     mv.animate([{transform:"none"},{transform:`translateX(${dd}) rotate(5deg)`,offset:.4},{transform:`translateX(${dd}) rotate(5deg)`,offset:.62},{transform:"none"}],{duration:dur,easing:"ease-out"});
     wp&&wp.animate([{transform:"rotate(-40deg)"},{transform:"rotate(-40deg)",offset:.15},{transform:"rotate(95deg)",offset:.42},{transform:"rotate(95deg)",offset:.62},{transform:"rotate(0deg)"}],{duration:dur});
-    setTimeout(()=>fx(FX.slash,m.cx-6,m.cy,Math.min(80,m.w*0.9),Math.min(80,m.w*0.9),[{transform:"scale(.4) rotate(-20deg)",opacity:1},{transform:"scale(1.15) rotate(10deg)",opacity:0}],{duration:240,easing:"ease-out"}),dur*.38);
+    setTimeout(()=>{fx(FX.slash,m.cx-6,m.cy,Math.min(110,m.w*1.2),Math.min(110,m.w*1.2),[{transform:"scale(.4) rotate(-20deg)",opacity:1},{transform:"scale(1.2) rotate(10deg)",opacity:0}],{duration:260,easing:"ease-out"});
+      const c0=(CLS[S.cls]&&CLS[S.cls].color)||"#fff";slashLine(m.cx,m.cy-6,170,-35,c0,0,230);slashLine(m.cx,m.cy+4,130,28,"#fff",50,200)},dur*.38);
     return dur*.4;
   }
   mv.animate([{transform:"none"},{transform:"translateX(-8px) rotate(-3deg)",offset:.3},{transform:"none"}],{duration:dur});
@@ -1852,6 +1855,17 @@ function monHurt(f,crit){
   f.sprite.animate([{filter:"brightness(2.6) saturate(.2)"},{filter:"brightness(1)"}],{duration:200});
   const sz=Math.min(m.w,70)*(crit?1:.7);
   fx(FX.spark,m.cx+(Math.random()*16-8),m.cy+(Math.random()*16-8),sz,sz,[{transform:"scale(.3) rotate(0)",opacity:1},{transform:"scale(1.1) rotate(25deg)",opacity:0}],{duration:240,easing:"ease-out"});
+  impactFx(m,crit);
+}
+let impT=0;
+function impactFx(m,crit){                         // 타격 이펙트: 섬광 + 충격파 + 튀는 불꽃 + 화면 흔들림
+  const now=performance.now();if(!crit&&now-impT<90)return;impT=now;
+  const col=(CLS[S.cls]&&CLS[S.cls].color)||"#ffe27a";
+  glow(m.cx,m.cy,crit?130:64,col,crit?380:240,0,crit?1.5:1.2);
+  ring(m.cx,m.cy,crit?"#ffd84a":col,crit?120:70,crit?360:260);
+  burst(m.cx,m.cy,{n:crit?14:6,colors:[col,"#fff","#ffe27a"],dist:crit?85:50,size:crit?9:6,dur:crit?460:320,grav:18});
+  for(let i=0;i<(crit?3:1);i++)slashLine(m.cx,m.cy,(crit?150:90)+i*10,Math.random()*180-90,i?col:"#fff",i*30,crit?240:170);
+  if(crit){shakeB(5,170);flashScr("#fff",110,.32)}else shakeB(1.6,110);
 }
 function monAttackFx(f,blocked){
   if(!f.el)return;
