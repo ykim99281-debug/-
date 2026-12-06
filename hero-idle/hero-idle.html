@@ -466,7 +466,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
   <div id="lerr"></div>
   <div style="display:flex;gap:8px"><button class="btn" id="lgo" style="flex:1;padding:14px">로그인</button><button class="btn" id="lup" style="flex:1;padding:14px;background:#4b4770;font-size:14px">회원가입</button></div>
   <div id="lstat" style="margin-top:8px;font-size:12px;color:#cdbdf5;min-height:1.3em">☁️ 클라우드 연결 중...</div>
-  <button id="loff" style="margin-top:6px;background:none;border:0;color:#b8b3dd;font-size:12px;font-weight:700;text-decoration:underline;font-family:inherit">오프라인으로 시작 (이 기기에만 저장)</button>
+  <button class="btn" id="loff" style="width:100%;margin-top:8px;padding:13px;background:#2f2a58;border:2px solid #6c5ce7">👤 게스트로 플레이 <small style="display:block;font-weight:700;font-size:11px;opacity:.8;margin-top:2px">로그인 없이 바로 시작 · 이 기기에만 저장돼요</small></button>
   <small>☁️ 계정으로 로그인하면 <b>어느 기기에서든</b> 이어서 할 수 있어요. 뇌절RPG에서 쓰던 아이디·비밀번호 그대로 로그인돼요. 처음이면 회원가입!</small>
 </div></div>
 
@@ -500,7 +500,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
     $("lgo").disabled=$("lup").disabled=true;err("⏳ 처리 중...");
     try{
       const C=await window.__cloudP;
-      if(!C)return err("⚠️ 클라우드에 연결할 수 없어요. 인터넷을 확인하거나 오프라인으로 시작해요");
+      if(!C)return err("⚠️ 클라우드에 연결할 수 없어요. 인터넷을 확인하거나 게스트로 플레이해요");
       const r=await C.login(nick,pw,signup);
       if(r.err)return err(r.err);
       try{localStorage.setItem("hero_last_nick",nick)}catch(e){}
@@ -515,11 +515,11 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
     $("lname").addEventListener("keydown",e=>{if(e.key==="Enter")$("lpw").focus()});
     $("lpw").addEventListener("keydown",e=>{if(e.key==="Enter")go(false)});
     $("loff").onclick=()=>{
-      const nick=$("lname").value.trim().normalize("NFC");
-      if(!nick||nick.length>10)return err("오프라인으로 하려면 아이디를 1~10글자로 써줘요");
+      const nick=$("lname").value.trim().normalize("NFC")||"게스트";
+      if(nick.length>10)return err("아이디는 1~10글자로 해줘요");
       window.HeroAuth.setCache({n:nick,off:1});location.reload();
     };
-    window.__cloudP.then(C=>{$("lstat").textContent=C?"☁️ 클라우드 연결됨":"⚠️ 클라우드 연결 안 됨 — 오프라인으로 시작할 수 있어요"});
+    window.__cloudP.then(C=>{$("lstat").textContent=C?"☁️ 클라우드 연결됨":"⚠️ 클라우드 연결 안 됨 — 게스트로 플레이할 수 있어요"});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
@@ -3425,7 +3425,7 @@ offline();refreshUI();
 if(S.cls)$("clsIc").innerHTML=HEROES[S.cls]();
 else chooseClass();
 $("acctName").textContent=window.__user;
-{const c=HeroAuth.cache();$("acctSub").textContent=c&&c.off?"💾 오프라인 (이 기기에만 저장)":"☁️ 연결 중...";}
+{const c=HeroAuth.cache();if(c&&c.off)$("logoutBtn").textContent="로그인";$("acctSub").textContent=c&&c.off?"👤 게스트 · 이 기기에만 저장돼요":"☁️ 연결 중...";}
 }
 let prev=performance.now(),uiT=0,freezeUntil=0;
 function loop(t){
@@ -3989,7 +3989,7 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
   window.HeroCloud=api;window.__cloudRes(fb?api:null);
   const c=HeroAuth.cache();
   if(!c)return;
-  if(c.off){stat("💾 오프라인 (이 기기에만 저장)");return}
+  if(c.off){stat("👤 게스트 · 이 기기에만 저장돼요");return}
   if(!fb){stat("⚠️ 클라우드에 연결 안 됨 — 이 기기에만 저장 중");return}
   const u=fb.auth.currentUser;
   if(!u||u.uid!==c.u){window.__noSave=true;HeroAuth.clearCache();location.reload();return}   // 로그인이 풀렸으면 다시 로그인
