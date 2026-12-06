@@ -190,7 +190,8 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 #admOv.show{display:flex}
 #admBox{width:100%;max-width:460px;background:#1a1730;border:2px solid #fdcb6e;border-radius:18px;padding:14px;color:#fff;font-family:inherit}
 #admBox h2{margin:0 0 8px;text-align:center;color:#fdcb6e;font-size:20px}
-.at{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.sec{font-size:13px;font-weight:900;color:#fdcb6e;margin:14px 4px 6px;display:flex;align-items:center;gap:6px}.sec::after{content:"";flex:1;height:1px;background:#fff2}#pg4 .row .btn{width:92px;min-width:0!important;padding:9px 4px!important;font-size:13px;white-space:nowrap}#pg4 .row .btn[style*="padding:7px"]{width:92px}
+.at{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}.at button{padding:6px 2px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}.at button i{font-style:normal;font-size:18px}.at button span{white-space:nowrap}#admx{background:#d6304555!important;border-color:#ff7675aa!important}
 .at button,.ab{border:2px solid #fff3;background:#0004;color:#fff;border-radius:10px;padding:7px 10px;font-weight:800;font-size:13px;font-family:inherit}
 .at button.on{border-color:#fdcb6e}
 .ab.red{border-color:#ff7a93}.ab.gold{background:#6c5ce7;border-color:#a29bfe}
@@ -203,8 +204,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 #evBar{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:95;background:#000b;border:1px solid #fdcb6e;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:#ffd36a;display:none;white-space:nowrap}
 /* 로그인 */
 /* 채팅 · 문서 */
-#tabs{overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;padding-left:11px;padding-right:11px;white-space:nowrap}
+.tab{flex:1 1 0;min-width:0;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}.tab i{font-style:normal;font-size:19px;line-height:1.1}.tab b{font-size:11.5px;font-weight:900}
 #chatList{height:250px;overflow-y:auto;background:#0004;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .cm{background:#2b2655;border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.35;word-break:break-all;align-self:flex-start;max-width:92%}
 .cm.me{background:#4a3fa8;align-self:flex-end}
@@ -342,13 +342,13 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
   </div>
 
   <div id="tabs">
-    <button class="tab on" data-t="0">💪 강화</button>
-    <button class="tab" data-t="1">✨ 스킬</button>
-    <button class="tab" data-t="2">🗡️ 장비</button>
-    <button class="tab" data-t="3">🐾 펫</button>
-    <button class="tab" data-t="4">🔥 환생</button>
-    <button class="tab" data-t="5">⚔️ 대련</button>
-    <button class="tab" data-t="6">💬 채팅</button>
+    <button class="tab on" data-t="0"><i>💪</i><b>강화</b></button>
+    <button class="tab" data-t="1"><i>✨</i><b>스킬</b></button>
+    <button class="tab" data-t="2"><i>🗡️</i><b>장비</b></button>
+    <button class="tab" data-t="3"><i>🐾</i><b>펫</b></button>
+    <button class="tab" data-t="4"><i>🔥</i><b>환생</b></button>
+    <button class="tab" data-t="5"><i>⚔️</i><b>대련</b></button>
+    <button class="tab" data-t="6"><i>💬</i><b>채팅</b></button>
   </div>
 
   <div id="panel">
@@ -417,10 +417,12 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
         <button class="btn gold" id="rebBtn">환생</button>
       </div>
       <div class="note">환생하면 스테이지·골드·강화 레벨이 처음으로 돌아가고 직업을 다시 고를 수 있어요. 하지만 💎 보석·장비·펫·영혼은 그대로 남아요. 영혼 덕분에 다음엔 훨씬 빨리 강해져요!</div>
+      <div class="sec">📊 내 정보</div>
       <div class="row">
         <div class="ic">📊</div>
         <div class="tx"><b>기록</b><small>최고 스테이지 <b id="bestS">1</b> · 처치한 몬스터 <b id="kills">0</b></small></div>
       </div>
+      <div class="sec">👤 계정 · 데이터</div>
       <div class="row">
         <div class="ic">👤</div>
         <div class="tx"><b>계정: <span id="acctName"></span> <span id="acctRole"></span></b><small id="acctSub">☁️ 연결 중...</small></div>
@@ -431,11 +433,13 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
         <div class="tx"><b>저장 코드</b><small>다른 기기로 옮기거나 백업할 때 써요</small></div>
         <div style="display:flex;flex-direction:column;gap:6px"><button class="btn" id="expBtn" style="min-width:80px;padding:7px 8px">내보내기</button><button class="btn" id="impBtn" style="min-width:80px;padding:7px 8px">불러오기</button></div>
       </div>
+      <div class="sec">📜 약관</div>
       <div class="row">
         <div class="ic">📜</div>
         <div class="tx"><b>이용약관 · 개인정보 처리방침</b><small>채팅 규칙과 내 정보가 어떻게 쓰이는지 볼 수 있어요</small></div>
         <div style="display:flex;flex-direction:column;gap:6px"><button class="btn" data-doc="terms" style="min-width:80px;padding:7px 8px">이용약관</button><button class="btn" data-doc="privacy" style="min-width:80px;padding:7px 8px">개인정보</button></div>
       </div>
+      <div class="sec">⚠️ 위험 구역</div>
       <div class="row">
         <div class="ic">☁️</div>
         <div class="tx"><b>내 클라우드 데이터 삭제</b><small>서버에 있는 내 게임 데이터·랭킹을 지워요 (뇌절RPG 계정은 그대로)</small></div>
@@ -460,7 +464,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
   <input id="lpw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" maxlength="24">
   <label class="agr"><input type="checkbox" id="lagree"><span>회원가입하면 <a class="lnk" data-doc="terms">이용약관</a>과 <a class="lnk" data-doc="privacy">개인정보 처리방침</a>에 동의한 것으로 봐요. (회원가입할 때 체크해 주세요)</span></label>
   <div id="lerr"></div>
-  <div style="display:flex;gap:8px"><button class="btn" id="lgo" style="flex:1;padding:14px">로그인</button><button class="btn" id="lup" style="flex:1;padding:14px;background:#4b4770">회원가입</button></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="lgo" style="flex:1;padding:14px">로그인</button><button class="btn" id="lup" style="flex:1;padding:14px;background:#4b4770;font-size:14px">회원가입</button></div>
   <div id="lstat" style="margin-top:8px;font-size:12px;color:#cdbdf5;min-height:1.3em">☁️ 클라우드 연결 중...</div>
   <button id="loff" style="margin-top:6px;background:none;border:0;color:#b8b3dd;font-size:12px;font-weight:700;text-decoration:underline;font-family:inherit">오프라인으로 시작 (이 기기에만 저장)</button>
   <small>☁️ 계정으로 로그인하면 <b>어느 기기에서든</b> 이어서 할 수 있어요. 뇌절RPG에서 쓰던 아이디·비밀번호 그대로 로그인돼요. 처음이면 회원가입!</small>
@@ -3671,8 +3675,8 @@ async function openPanel(){
     HG().toast(ids.length+"개 계정을 삭제했어요");
   };
   const draw=()=>{
-    const T=(k,l)=>`<button data-t="${k}" class="${tab===k?"on":""}">${l}</button>`;
-    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("stats","📊 통계")}${T("notice","📢 공지")}${T("ranks","🏆 랭킹")}${T("events","🎉 이벤트")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx">닫기</button></div>`;
+    const T=(k,l)=>{const i=l.indexOf(" ");return `<button data-t="${k}" class="${tab===k?"on":""}"><i>${l.slice(0,i)}</i><span>${l.slice(i+1)}</span></button>`};
+    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("stats","📊 통계")}${T("notice","📢 공지")}${T("ranks","🏆 랭킹")}${T("events","🎉 이벤트")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx"><i>✖️</i><span>닫기</span></button></div>`;
     if(tab==="users"){
       const list=users.filter(u=>!q||String(u.name).includes(q)).sort((a,b)=>(b.t||0)-(a.t||0));
       h+=`<input id="admq" placeholder="이름 검색" value="${esc(q)}"><div style="max-height:52vh;overflow:auto;margin-top:8px">`+(list.map(u=>{
