@@ -409,6 +409,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
     </div>
     <div class="pg" id="pg4">
       <div class="row"><div class="ic" id="clsIc"></div><div class="tx"><b>내 직업: <span id="clsName"></span></b><small id="clsDesc"></small></div><button class="btn" id="changeBtn" style="min-width:84px">🔄 직업<br>바꾸기</button></div>
+      <div class="row"><div class="ic">🔊</div><div class="tx"><b>효과음</b><small>공격·스킬·뽑기 소리를 켜고 꺼요</small></div><button class="btn" id="sfxBtn">켜짐</button></div>
       <div class="row" style="display:block"><b>🎚️ 난이도</b><small style="display:block;margin:2px 0 8px;opacity:.8" id="diffInfo"></small><div class="seg" id="diffSeg" style="margin:0"><button data-d="e">😊 쉬움</button><button data-d="n">😐 보통</button><button data-d="h">😈 어려움</button></div></div>
       <div class="row"><div class="ic">👻</div><div class="tx"><b>영혼 <span id="soul">0</span>개</b><small>영혼 1개당 공격력·골드 +10% (영구!)</small></div></div>
       <div class="row">
@@ -528,6 +529,40 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 "use strict";
 /* ================= 설정 ================= */
 const SAVE_KEY=window.__saveKey||null;   // 로그인한 계정 전용 저장 칸
+/* ================= 효과음 (코드로 만든 소리 · 파일 없음) ================= */
+const SFX=(()=>{
+  let ac=null,on=true,last={},vol=.5;
+  try{on=localStorage.getItem("hero_sfx")!=="0"}catch(e){}
+  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==="suspended")ac.resume().catch(()=>{});return ac};
+  const tone=(type,f0,f1,dur,v,at=0)=>{const a=ctx();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v*vol),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)};
+  const noise=(dur,v,f,at=0)=>{const a=ctx();if(!a)return;const t=a.currentTime+at,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type="bandpass";fl.frequency.value=f;g.gain.setValueAtTime(Math.max(.0002,v*vol),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl).connect(g).connect(a.destination);s.start(t)};
+  const arp=(fs,gap,type,dur,v)=>fs.forEach((f,i)=>tone(type,f,f,dur,v,i*gap));
+  const S={
+    click:()=>tone("square",620,520,.05,.08),
+    hit:()=>{noise(.07,.28,1800);tone("triangle",220,110,.08,.18)},
+    crit:()=>{noise(.1,.4,2600);tone("sawtooth",520,180,.14,.22);tone("square",880,440,.08,.12)},
+    kill:()=>{tone("triangle",420,160,.16,.2);noise(.1,.2,900)},
+    boss:()=>{tone("sawtooth",160,50,.5,.3);noise(.4,.3,500)},
+    clear:()=>arp([523,659,784,1046],.08,"triangle",.18,.22),
+    die:()=>{tone("sawtooth",330,70,.6,.25)},
+    skill:()=>{tone("sawtooth",300,900,.25,.18);noise(.25,.2,2200)},
+    heal:()=>arp([523,659,784],.07,"sine",.2,.2),
+    buy:()=>{tone("square",700,1000,.09,.12);tone("square",1000,1400,.09,.1,.07)},
+    gem:()=>arp([1318,1760],.06,"sine",.15,.18),
+    equip:()=>{tone("triangle",300,200,.1,.2);noise(.08,.2,1200)},
+    pull:()=>arp([440,554,659],.07,"triangle",.15,.2),
+    rare:()=>arp([523,659,784,1046,1318,1568],.09,"triangle",.28,.24),
+    pet:()=>arp([784,988,1175,1568],.08,"sine",.2,.22),
+    rebirth:()=>{tone("sawtooth",110,880,.9,.2);arp([523,659,784,1046,1318],.12,"triangle",.4,.2)},
+    toast:()=>tone("sine",880,880,.08,.1),
+    err:()=>tone("square",180,140,.15,.14),
+  };
+  return {
+    play(n,gap){if(!on||document.hidden)return;const t=Date.now();if(t-(last[n]||0)<(gap==null?60:gap))return;last[n]=t;try{S[n]&&S[n]()}catch(e){}},
+    get on(){return on},
+    set(v){on=!!v;try{localStorage.setItem("hero_sfx",on?"1":"0")}catch(e){}if(on)SFX.play("buy",0)},
+  };
+})();
 const stageCount=s=>Math.min(s,10);      // 1스테이지=1마리, 2스테이지=2마리 … 최대 10마리
 const isBossStage=s=>s%10===0;           // 10스테이지마다 보스
 const UP={
@@ -1564,6 +1599,7 @@ function dragonFx(){
 let lsT=0;
 function dealDamage(f,d,crit,quiet){
   if(!f||f.dead)return;
+  if(!quiet)SFX.play(crit?"crit":"hit",crit?90:70);
   if(S.cls==="ber"&&hp<gc().maxHp*0.5)d*=1.6;          // 광전사 패시브: 체력이 낮을수록 강해져요
   f.hp-=d;
   if(S.cls==="asn"||S.cls==="vmp"){                   // 흡혈 (어쌔신 10%, 뱀파이어 7%)
@@ -1598,18 +1634,20 @@ function heroHit(quiet){
 }
 function killFoe(f,quiet){
   f.dead=true;
+  if(!quiet)SFX.play(f.boss?"boss":"kill",40);
   const c=gc();
   const g=goldFor(S.stage)*(f.boss?5:1)*c.goldMul;
   S.gold+=g;S.earned=(S.earned||0)+g;gpsAcc+=g;S.totalKills++;
   if(!quiet&&f.el){float("+"+fmt(g),"gold",f.sprite);deathFx(f);f.el.remove()}
   hp=Math.min(c.maxHp,hp+c.maxHp*0.08);
   if(S.cls==="nec")summonAlly(f,quiet);                 // 네크로맨서 패시브: 죽인 몬스터를 소환해요
-  if(Math.random()<(S.cls==="beg"?0.12:0.04)*(evOn("gem3")?3:1)){S.gems++;if(!quiet)toast("💎 보석 발견!")}
+  if(Math.random()<(S.cls==="beg"?0.12:0.04)*(evOn("gem3")?3:1)){S.gems++;if(!quiet){SFX.play("gem",100);toast("💎 보석 발견!")}}
   if(S.cls==="alch"&&Math.random()<0.25){const hh=c.maxHp*0.2;hp=Math.min(c.maxHp,hp+hh);if(!quiet)float("🧪+"+fmt(hh),"heal","heroBox")}
   if(aliveF().length===0){            // 몰려온 몬스터를 모두 처치 → 스테이지 클리어
     const first=S.stage>=S.best,bs=isBossStage(S.stage);
     const gem=(bs?(first?5+Math.floor(S.stage/10):2):(first?2:1))*(evOn("gem3")?3:1);
     S.gems+=gem;
+    if(!quiet)SFX.play("clear",300);
     if(!quiet)toast(bs?`🏆 보스 클리어! 💎+${gem}`:`✅ 스테이지 ${S.stage} 클리어! 💎+${gem}`);
     S.stage++;S.kill=0;if(S.stage>S.best)S.best=S.stage;
     hp=c.maxHp;
@@ -1618,7 +1656,7 @@ function killFoe(f,quiet){
 }
 function heroDie(){
   const c=gc();clearAllies();
-  toast("😵 쓰러졌어요! 이전 스테이지로 후퇴…");
+  SFX.play("die",500);toast("😵 쓰러졌어요! 이전 스테이지로 후퇴…");
   S.stage=Math.max(1,S.stage-1);S.kill=0;hp=c.maxHp;spawn();
 }
 function useSkill(id,quiet){
@@ -1626,7 +1664,7 @@ function useSkill(id,quiet){
   if(!S.cls||!d0||!owned(id)||(skCd[id]||0)>0)return;
   if(d0.kind==="heal"&&hp>=gc().maxHp*0.999)return;
   const c=gc(),inf=skInfo(id),v=skVals(id);
-  skCd[id]=inf.cd;
+  skCd[id]=inf.cd;if(!quiet)SFX.play(d0.kind==="heal"?"heal":"skill",120);
   const wid=monId;
   const delay=quiet?0:playSkillFx(id);                       // 연출이 끝나는(맞는) 시점
   const run=(fn,ms)=>{if(quiet||ms<=0)fn();else setTimeout(()=>{if(monId===wid&&!paused)fn()},ms)};
@@ -2905,7 +2943,7 @@ function buyUp(k){
   const n=plan(k);if(!n)return;
   const cost=totalCost(k,n);
   if(S.gold<cost)return;
-  S.gold-=cost;S.lv[k]+=n;dirty=true;
+  S.gold-=cost;S.lv[k]+=n;dirty=true;SFX.play("buy",50);
   if(k==="hp")hp=Math.min(gc().maxHp,hp+gc().maxHp*0.3);
   refreshUI();
 }
@@ -2929,7 +2967,7 @@ function pull(n){
   $("gachaRes").innerHTML=res.map(r=>`<span class="gr" style="border:2px solid ${RAR[TIER_RAR[r.i]].c}" title="${SLOTS[r.k].items[r.i][1]}">${SLOTS[r.k].items[r.i][0]}</span>`).join("")+
     (n===1?`<small style="width:100%">[${RAR[TIER_RAR[res[0].i]].n}] ${SLOTS[res[0].k].items[res[0].i][1]} 획득!${res[0].auto?" ✅ 자동 장착":""}</small>`:
       (res.some(r=>r.auto)?`<small style="width:100%">✅ 더 좋은 장비는 자동으로 장착했어요</small>`:""));
-  selSlot=res.reduce((a,r)=>r.i>a.i?r:a,res[0]).k;
+  selSlot=res.reduce((a,r)=>r.i>a.i?r:a,res[0]).k;SFX.play(res.some(r=>TIER_RAR[r.i]>=3)?"rare":"pull",0);
   refreshUI();
 }
 function equip(i){
@@ -2956,7 +2994,7 @@ function buyPet(i){
   const p=PETS[i];
   if(S.pets[i])return;
   if(S.gems<p.cost){toast("💎 보석이 부족해요!");return}
-  S.gems-=p.cost;S.pets[i]=1;dirty=true;toast(`${p.e} ${p.n} 영입!`);refreshUI();
+  S.gems-=p.cost;S.pets[i]=1;dirty=true;SFX.play("pet",0);toast(`${p.e} ${p.n} 영입!`);refreshUI();
 }
 function modal(t,p,cb,confirmOnly){
   $("mt").textContent=t;$("mp").innerHTML=p;$("modal").classList.add("show");
@@ -2987,7 +3025,7 @@ function chooseClass(cb,cancelable){
 function rebirth(){
   const g=soulGain();if(g<=0)return;
   modal("🔥 환생할까요?",`스테이지·골드·강화가 처음으로 돌아가요.<br>👻 영혼 <b>+${g}</b> 을 받아요!<br><small>(취소할 수 있어요)</small>`,()=>{
-    if(soulGain()<=0)return;
+    if(soulGain()<=0)return;SFX.play("rebirth",0);
     const d=def();
     S.soul+=g;S.rb=(S.rb||0)+1;
     {const nx=Object.keys(CLS).filter(k=>CLS_NEED[k]===S.rb).map(k=>CLS[k].n).join(", ");if(nx)setTimeout(()=>toast("🔓 새 직업 해금: "+nx),400)}
@@ -3024,6 +3062,8 @@ $("diffSeg").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;S.dif
 $("autoBtn").onclick=()=>{S.auto=!S.auto;refreshUI()};
 $("changeBtn").onclick=()=>chooseClass(null,true);
 $("rebBtn").onclick=rebirth;$("resetBtn").onclick=reset;
+{const sb=$("sfxBtn"),rs=()=>{sb.textContent=SFX.on?"켜짐":"꺼짐";sb.classList.toggle("off",!SFX.on)};rs();sb.onclick=()=>{SFX.set(!SFX.on);rs()}}
+document.addEventListener("click",e=>{const b=e.target.closest("button,.tab,.it");if(b&&!b.closest("#chBox"))SFX.play("click",40)},true);
 $("logoutBtn").onclick=()=>{if(confirm("로그아웃할까요? (진행 상황은 저장돼요)")){save();HeroAuth.logout()}};
 $("expBtn").onclick=()=>{
   save();const code="HI1."+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
