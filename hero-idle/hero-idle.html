@@ -175,7 +175,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
 .seg{display:flex;gap:6px;margin-bottom:8px}
 .seg button{flex:1;border:2px solid #fff3;background:#0003;color:#fff;border-radius:10px;padding:8px;font-weight:800}
 .seg button.on{background:#6c5ce7;border-color:#a29bfe}
-.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .w{background:#272250;border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;opacity:.35}
 .w.have{opacity:1;box-shadow:0 0 0 2px #fdcb6e inset}
 .w i{display:block;font-style:normal;font-size:26px}
@@ -536,23 +536,23 @@ const UP={
   spd :{name:"공격속도",icon:"⚡",base:60,g:1.25,max:120},
   crit:{name:"치명타",  icon:"🎯",base:50,g:1.22,max:70},
 };
-const RAR=[{n:"일반",c:"#b2bec3"},{n:"고급",c:"#55efc4"},{n:"희귀",c:"#4aa3ff"},{n:"영웅",c:"#c56cf0"},{n:"전설",c:"#ffa502"},{n:"신화",c:"#ff4757"}];
-const TIER_RAR=[0,0,1,1,2,2,3,3,4,5];
-const TW=[40,25,15,9,5,3,1.5,0.4,0.09,0.01];
+const RAR=[{n:"일반",c:"#b2bec3"},{n:"고급",c:"#55efc4"},{n:"희귀",c:"#4aa3ff"},{n:"영웅",c:"#c56cf0"},{n:"전설",c:"#ffa502"},{n:"신화",c:"#ff4757"},{n:"초월",c:"#00e5ff"}];
+const TIER_RAR=[0,0,1,1,2,2,3,3,4,5,5,6];
+const TW=[40,25,15,9,5,3,1.5,0.4,0.09,0.01,0.004,0.001];
 const SLOT_KEYS=["w","h","a","b"];
 const SLOTS={
   w:{n:"무기",ic:"⚔️",unit:"공격력",fmt:v=>"+"+fmt(v*100)+"%",
-     vals:[0.1,0.25,0.5,1,2,4,8,16,32,64],
-     items:[["🪵","나무 막대기"],["🪨","돌멩이"],["🗡️","단검"],["⚔️","기사의 검"],["🪓","전투 도끼"],["🏹","요정의 활"],["🪄","마법 지팡이"],["🔱","번개 삼지창"],["🐉","용의 검"],["✨","전설의 검"]]},
+     vals:[0.1,0.25,0.5,1,2,4,8,16,32,64,128,256],
+     items:[["🪵","나무 막대기"],["🪨","돌멩이"],["🗡️","단검"],["⚔️","기사의 검"],["🪓","전투 도끼"],["🏹","요정의 활"],["🪄","마법 지팡이"],["🔱","번개 삼지창"],["🐉","용의 검"],["✨","전설의 검"],["☄️","혜성 검"],["🪐","창세의 검"]]},
   h:{n:"투구",ic:"⛑️",unit:"치명타 확률",fmt:v=>"+"+(v*100).toFixed(0)+"%p",
-     vals:[0.01,0.02,0.03,0.04,0.06,0.08,0.10,0.12,0.15,0.20],
-     items:[["🧢","야구모자"],["👒","밀짚모자"],["🎩","마술모자"],["⛑️","안전모"],["🪖","철모"],["🎓","학사모"],["👑","왕관"],["🦁","사자 투구"],["🐲","용머리 투구"],["💎","다이아 왕관"]]},
+     vals:[0.01,0.02,0.03,0.04,0.06,0.08,0.10,0.12,0.15,0.20,0.25,0.32],
+     items:[["🧢","야구모자"],["👒","밀짚모자"],["🎩","마술모자"],["⛑️","안전모"],["🪖","철모"],["🎓","학사모"],["👑","왕관"],["🦁","사자 투구"],["🐲","용머리 투구"],["💎","다이아 왕관"],["🌟","별의 왕관"],["🪐","우주의 왕관"]]},
   a:{n:"갑옷",ic:"🦺",unit:"체력",fmt:v=>"+"+fmt(v*100)+"%",
-     vals:[0.1,0.25,0.5,1,2,4,8,16,32,64],
-     items:[["👕","낡은 티셔츠"],["🧥","가죽 코트"],["🥋","도복"],["🦺","철 조끼"],["🎽","전사의 갑옷"],["👘","비단 로브"],["🛡️","기사 갑옷"],["🐢","거북 갑옷"],["🦕","용비늘 갑옷"],["🌌","은하수 갑옷"]]},
+     vals:[0.1,0.25,0.5,1,2,4,8,16,32,64,128,256],
+     items:[["👕","낡은 티셔츠"],["🧥","가죽 코트"],["🥋","도복"],["🦺","철 조끼"],["🎽","전사의 갑옷"],["👘","비단 로브"],["🛡️","기사 갑옷"],["🐢","거북 갑옷"],["🦕","용비늘 갑옷"],["🌌","은하수 갑옷"],["🧿","수호신의 갑옷"],["🔮","창세의 갑옷"]]},
   b:{n:"신발",ic:"👟",unit:"공격속도",fmt:v=>"+"+(v*100).toFixed(0)+"%",
-     vals:[0.03,0.06,0.09,0.12,0.16,0.20,0.25,0.30,0.40,0.50],
-     items:[["🩴","슬리퍼"],["👟","운동화"],["🥾","등산화"],["👢","가죽 부츠"],["🛼","롤러 부츠"],["⛸️","아이스 부츠"],["🕊️","날개 신발"],["⚡","번개 신발"],["🚀","로켓 부츠"],["🌠","유성 신발"]]},
+     vals:[0.03,0.06,0.09,0.12,0.16,0.20,0.25,0.30,0.40,0.50,0.6,0.75],
+     items:[["🩴","슬리퍼"],["👟","운동화"],["🥾","등산화"],["👢","가죽 부츠"],["🛼","롤러 부츠"],["⛸️","아이스 부츠"],["🕊️","날개 신발"],["⚡","번개 신발"],["🚀","로켓 부츠"],["🌠","유성 신발"],["🌈","무지개 신발"],["🛸","UFO 부츠"]]},
 };
 const PR=[500,3000,8000,15000,60000,200000,600000,3000000,15000000,80000000];   // 스킬 가격 (강한 스킬일수록 비싸요)
 const STAR=[2,2,3,3,4,4,5,6,7,8];
@@ -883,6 +883,12 @@ const PETS=[
   {n:"여우",  e:"🦊",cost:250, t:"gold",v:0.50},
   {n:"드래곤",e:"🐲",cost:500, t:"atk", v:1.00},
   {n:"유니콘",e:"🦄",cost:1000,t:"gold",v:1.00},
+  {n:"펭귄",  e:"🐧",cost:2000, t:"atk", v:2.00},
+  {n:"판다",  e:"🐼",cost:4000, t:"gold",v:2.00},
+  {n:"불사조",e:"🦅",cost:8000, t:"atk", v:4.00},
+  {n:"황금 거북",e:"🐢",cost:16000,t:"gold",v:4.00},
+  {n:"크라켄",e:"🐙",cost:40000,t:"atk", v:8.00},
+  {n:"우주 고래",e:"🐋",cost:100000,t:"gold",v:8.00},
 ];
 const CLS_NEED={war:0,mage:0,arc:0,asn:1,pal:1,ber:2,nec:3,dgn:4,beg:0,pir:2,bard:3,alch:4,nin:5,cln:6,bot:7,sam:8,chf:9,ice:10,bmb:11,vmp:12,thr:13,hnt:14,kni:15,shm:16,ang:17,dmn:18,fsh:19,frm:20};   // 필요한 환생 횟수 (환생할수록 새 직업이 열려요)
 const CM={war:{a:1,h:2.2,s:1,c:0},mage:{a:1.3,h:.8,s:1,c:0},arc:{a:1,h:1,s:1.6,c:.1},asn:{a:1.7,h:.3,s:1.35,c:.15},pal:{a:1,h:1.8,s:1,c:0},ber:{a:1.4,h:1.2,s:1.1,c:0},nec:{a:1.3,h:.9,s:1,c:0},dgn:{a:1.25,h:1.4,s:1.2,c:.05},beg:{a:.7,h:.8,s:1,c:0},pir:{a:1.3,h:1.1,s:1.15,c:.1},bard:{a:1,h:1,s:1.25,c:0},alch:{a:1.15,h:1,s:1,c:0},nin:{a:1.2,h:.7,s:1.4,c:.1},cln:{a:.9,h:1.1,s:1,c:0},bot:{a:1.1,h:1.5,s:1,c:0},sam:{a:1.45,h:.9,s:1.1,c:.2},chf:{a:1,h:1.3,s:1,c:0},ice:{a:1.3,h:.9,s:1,c:0},bmb:{a:1.2,h:.9,s:1,c:0},vmp:{a:1.25,h:.8,s:1.1,c:.05},thr:{a:1.3,h:.8,s:1.1,c:0},hnt:{a:1.1,h:1,s:1.3,c:.1},kni:{a:1.05,h:1.9,s:1,c:0},shm:{a:1.2,h:.9,s:1,c:.05},ang:{a:1.1,h:1.2,s:1.1,c:.05},dmn:{a:1.35,h:.9,s:1,c:.1},fsh:{a:.95,h:1.1,s:1.2,c:.1},frm:{a:.95,h:1.6,s:1,c:0}};
@@ -2773,7 +2779,7 @@ function buildSkills(){
 }
 function buildEquip(){
   $("slots").innerHTML=SLOT_KEYS.map(k=>`<button class="slot" data-slot="${k}" id="es_${k}"><span class="sn">${SLOTS[k].n}</span><span class="e"></span><span class="rn"></span><span class="sv"></span></button>`).join("");
-  $("wGrid").innerHTML=Array.from({length:10},(_,i)=>`<div class="it" data-it="${i}" id="it_${i}"><i class="eqb">장착</i><span class="e"></span><span class="nm"></span><span class="ct"></span></div>`).join("");
+  $("wGrid").innerHTML=Array.from({length:12},(_,i)=>`<div class="it" data-it="${i}" id="it_${i}"><i class="eqb">장착</i><span class="e"></span><span class="nm"></span><span class="ct"></span></div>`).join("");
 }
 function buildPets(){
   $("petList").innerHTML=PETS.map((p,i)=>`<div class="row"><div class="ic">${p.e}</div><div class="tx"><b>${p.n}</b><small>${p.t==="atk"?"⚔️ 공격력":"💰 골드"} +${p.v*100}%</small></div><button class="btn gem" data-pet="${i}" id="pb${i}"></button></div>`).join("");
@@ -2881,7 +2887,7 @@ function refreshEquip(){
   setT($("slTitle"),`${sl.n} 강화 Lv.${S.gl[selSlot]}`);
   setT($("slDesc"),`${sl.unit} ${sl.fmt(slotEff(selSlot))} 적용 중 · 강화 1레벨당 효과 +10%`);
   const gb=$("glBtn"),gcost=glCost(selSlot);setT(gb,"💰 "+fmt(gcost));gb.classList.toggle("off",S.gold<gcost);
-  for(let i=0;i<10;i++){
+  for(let i=0;i<12;i++){
     const it=$("it_"+i),n=S.items[selSlot][i]||0,d=sl.items[i];
     setT(it.querySelector(".e"),d[0]);setT(it.querySelector(".nm"),d[1]);
     setT(it.querySelector(".ct"),n?"x"+n:"");
@@ -3445,8 +3451,14 @@ window.HeroGame={
   toast:t=>toast(t),
   setEvent(e,off){EVT.t=e&&e.type||null;EVT.u=e&&+e.until||0;EVT.off=off||0;dirty=true},
   setStage(n){n=Math.max(1,Math.min(3000,Math.round(+n)||1));S.stage=n;if(n>S.best)S.best=n;S.kill=0;spawn();refreshUI();toast("스테이지 "+n+"(으)로 이동!")},
-  gift(o){const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;refreshUI();save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd):""))},
+  gift(o){let ex="";
+    if(o.cls&&CLS[o.cls]){S.cu[o.cls]=true;ex+=CLS[o.cls].n+" 직업 해금 "}
+    if(+o.pet>=0&&o.pet!==undefined&&o.pet!==null&&PETS[+o.pet]){S.pets[+o.pet]=1;ex+=PETS[+o.pet].e+" "}
+    if(typeof o.it==="string"){const [k,i]=o.it.split(":"),ii=+i;if(SLOTS[k]&&SLOTS[k].items[ii]){addItem(k,ii);dirty=true;ex+=SLOTS[k].items[ii][0]+" "}}
+    const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;refreshUI();save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd)+" ":"")+ex)},
   pvpSeason(n){n=+n||0;if(n>(S.pvpSeason||0)){const p=pvp();p.rp=0;p.w=0;p.l=0;p.streak=0;S.pvpSeason=n;try{pvRefresh()}catch(e){}save();toast("🏆 새 시즌이 시작됐어요! 대련 점수가 초기화됐어요")}},
+  catalog(){return {cls:Object.keys(CLS).map(k=>[k,CLS[k].n]),pets:PETS.map((p,i)=>[i,p.e+" "+p.n]),items:SLOT_KEYS.map(k=>[k,SLOTS[k].n,SLOTS[k].items.map((x,i)=>[i,x[0]+" "+x[1]+" ("+RAR[TIER_RAR[i]].n+")"])])}},
+  grantAll(w){if(w==="pets")PETS.forEach((_,i)=>S.pets[i]=1);else SLOT_KEYS.forEach(k=>{SLOTS[k].items.forEach((_,i)=>{if(!S.items[k][i])S.items[k][i]=1});S.eq[k]=SLOTS[k].items.length-1});dirty=true;refreshUI();save();toast("🛠️ 받았어요!")},
   tier:rp=>{const r=rankOf(rp);return r.e+" "+r.t.n},
   perks(on){
     window.__adm=!!on;                                  // 관리자 권한: 코인 무한 · 모든 직업/스킬 해금 (권한이 없어지면 원래대로)
@@ -3676,7 +3688,7 @@ async function openPanel(){
   };
   const draw=()=>{
     const T=(k,l)=>{const i=l.indexOf(" ");return `<button data-t="${k}" class="${tab===k?"on":""}"><i>${l.slice(0,i)}</i><span>${l.slice(i+1)}</span></button>`};
-    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("stats","📊 통계")}${T("notice","📢 공지")}${T("ranks","🏆 랭킹")}${T("events","🎉 이벤트")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx"><i>✖️</i><span>닫기</span></button></div>`;
+    let h=`<div class="at">${T("users","👥 유저 ("+users.length+")")}${T("stats","📊 통계")}${T("notice","📢 공지")}${T("ranks","🏆 랭킹")}${T("events","🎉 이벤트")}${T("grant","🎁 보급")}${T("chat","💬 채팅 ("+reports.length+")")}${T("server","⚙️ 서버")}${T("me","🧪 내 설정")}${sup?T("admins","🛡️ 관리자"):""}<button id="admx"><i>✖️</i><span>닫기</span></button></div>`;
     if(tab==="users"){
       const list=users.filter(u=>!q||String(u.name).includes(q)).sort((a,b)=>(b.t||0)-(a.t||0));
       h+=`<input id="admq" placeholder="이름 검색" value="${esc(q)}"><div style="max-height:52vh;overflow:auto;margin-top:8px">`+(list.map(u=>{
@@ -3725,7 +3737,14 @@ async function openPanel(){
         `<div class="ac"><b>🩺 서버 진단</b><br><small>저장·읽기가 막히면 어느 줄이 문제인지 보여줘요</small><div style="margin-top:6px"><button class="ab" data-a="diag">진단하기</button></div></div>`+
         (sup?`<div class="ac"><b>🗑️ 전체 삭제 (최고관리자)</b><br><small>관리자를 뺀 모든 유저의 이 게임 계정 데이터를 지워요</small><div style="margin-top:6px"><button class="ab red" data-a="wipe">전체 삭제</button></div></div>`:"");
     }else if(tab==="me"){
-      h+=`<div class="ac"><b>🧪 내 설정</b><br><small>관리자 권한: 코인 무한 · 💎 다이아 무한 · 환생 무한(스테이지 제한 없음) · 모든 직업과 스킬 해금 (권한이 없어지면 원래대로 돌아가요)</small></div><div class="ac"><b>스테이지 이동</b><div style="display:flex;gap:6px;margin-top:6px"><input id="admlv" type="number" min="1" max="9999" value="${HG().info().stage}"><button class="ab gold" data-a="setstage">이동</button></div></div>`;
+      h+=`<div class="ac"><b>🧪 내 설정</b><br><small>관리자 권한: 코인 무한 · 💎 다이아 무한 · 환생 무한(스테이지 제한 없음) · 모든 직업과 스킬 해금 (권한이 없어지면 원래대로 돌아가요)</small></div><div class="ac"><b>🎒 나에게 지급</b><div style="display:flex;gap:6px;margin-top:6px"><button class="ab gold" data-a="selfpets">🐾 펫 전부</button><button class="ab gold" data-a="selfitems">🗡️ 아이템 전부</button></div></div><div class="ac"><b>스테이지 이동</b><div style="display:flex;gap:6px;margin-top:6px"><input id="admlv" type="number" min="1" max="9999" value="${HG().info().stage}"><button class="ab gold" data-a="setstage">이동</button></div></div>`;
+    }else if(tab==="grant"){
+      const ct=HG().catalog(),sel=(id,arr,ph)=>`<select id="${id}" style="width:100%;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770;margin-top:6px"><option value="">${ph}</option>${arr.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select>`;
+      const its=[].concat(...ct.items.map(g=>g[2].map(x=>[g[0]+":"+x[0],g[1]+" · "+x[1]])));
+      h+=`<div class="ac"><b>🎁 직업·펫·아이템 보급</b><br><small>받는 사람이 접속하면 자동으로 받아요. 비워 둔 칸은 보내지 않아요.</small>`+
+        `<select id="gtu" style="width:100%;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770;margin-top:8px"><option value="*">👥 전체 유저 (${users.length}명)</option>${users.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>`+
+        sel("gtc",ct.cls,"🧙 직업 해금 (선택)")+sel("gtp",ct.pets,"🐾 펫 (선택)")+sel("gti",its,"🗡️ 아이템 (선택)")+
+        `<div style="display:flex;gap:6px;margin-top:6px"><input id="gtg" type="number" min="0" placeholder="💎 (선택)" style="flex:1"><input id="gtd" type="number" min="0" placeholder="💰 (선택)" style="flex:1"></div><button class="ab gold" data-a="grant" style="width:100%;margin-top:8px">🎁 보내기</button></div>`;
     }else if(tab==="admins"){
       const ids=Object.keys(admins).filter(k=>admins[k]);
       h+=ids.map(k=>{const u=users.find(x=>x.id===k);return `<div class="ac"><b>${esc(u?u.name:k.slice(0,8)+"…")}</b> ${admins[k]==="super"?"👑 최고관리자":"🛡️ 관리자"} ${admins[k]==="super"?"":`<button class="ab" data-a="dismiss" data-i="${k}" style="margin-left:8px">해임</button>`}</div>`}).join("")||'<div class="ac">관리자 없음</div>';
@@ -3748,6 +3767,16 @@ async function openPanel(){
       const gid=now().toString(36)+Math.random().toString(36).slice(2,5);
       run(()=>D.set(D.ref(db,"heroIdleGifts/"+i+"/"+gid),{gems:gv,gold:dv,msg,t:now(),by:uid}),"🎁 선물을 보냈어요 (접속하면 받아요)");
     }
+    else if(a==="grant"){
+      const o={t:now(),by:uid,msg:"운영자 보급"},c=$("gtc").value,pe=$("gtp").value,it=$("gti").value,gv=Math.max(0,Math.min(1e5,Math.floor(+$("gtg").value||0))),dv=Math.max(0,Math.min(1e15,Math.floor(+$("gtd").value||0)));
+      if(c)o.cls=c;if(pe!=="")o.pet=+pe;if(it)o.it=it;if(gv)o.gems=gv;if(dv)o.gold=dv;
+      if(Object.keys(o).length<=3)return HG().toast("보낼 걸 골라 주세요");
+      const tg=$("gtu").value,ids=tg==="*"?[...new Set(users.map(x=>x.id))]:[tg];
+      if(tg==="*"&&!confirm(ids.length+"명에게 보낼까요?"))return;
+      run(async()=>{for(let k=0;k<ids.length;k+=40){const m={};ids.slice(k,k+40).forEach(x=>{m["heroIdleGifts/"+x+"/"+now().toString(36)+Math.random().toString(36).slice(2,6)]=o});await D.update(D.ref(db),m)}},ids.length+"명에게 보냈어요 (접속하면 받아요)");
+    }
+    else if(a==="selfpets")HG().grantAll("pets");
+    else if(a==="selfitems")HG().grantAll("items");
     else if(a==="giftall"){
       const gv=Math.max(0,Math.min(1e5,Math.floor(+($("gfg").value)||0))),dv=Math.max(0,Math.min(1e15,Math.floor(+($("gfd").value)||0)));
       if(!gv&&!dv)return HG().toast("개수를 써 주세요");
