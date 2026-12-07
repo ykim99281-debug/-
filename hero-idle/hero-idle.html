@@ -1586,7 +1586,7 @@ function renderFoes(){
     d.style.cssText=`left:${f.cx-f.size/2}px;bottom:${f.bot}px;width:${f.size}px;z-index:${10-f.row}`;
     d.innerHTML=`<div class="fbar"><i></i></div><div class="mv"><div class="emo" style="width:${f.size}px;height:${f.size}px;animation-delay:${(-Math.random()*1.2).toFixed(2)}s"></div></div>`;
     const sp=d.querySelector(".emo");sp.innerHTML=f.kind[1]();
-    if(f.loop)sp.firstChild.style.filter=`hue-rotate(${f.loop*70}deg) saturate(1.2)`;
+    if(f.loop){const e=sp.firstChild;e.style.filter=e.classList&&e.classList.contains("mimg")?`brightness(${(.92-Math.min(.2,f.loop*.04)).toFixed(2)}) contrast(1.12) saturate(1.15) drop-shadow(0 0 ${3+Math.min(5,f.loop)}px #b36bff)`:`hue-rotate(${f.loop*70}deg) saturate(1.2)`}
     f.el=d;f.mv=d.querySelector(".mv");f.sprite=sp;f.bar=d.querySelector(".fbar i");
     f.bar.style.width=(f.hp/f.max*100)+"%";
     const col=AURA[f.ti]||(f.boss?"#ffd36a":null);
@@ -1851,7 +1851,7 @@ function playAttack(D,f){
   const dur=D*1000,h=rel($("hero")),m=rel(spOf(f)),wp=$("hero").querySelector(".wp"),mv=$("heroMv");
   const ox=h.x+h.w*0.78,oy=h.y+h.h*0.62;
   const him=$("hero").querySelector(".himg"),AT=HATK[S.cls]&&$("hero").querySelector(".atkspr")?HATK[S.cls]:null;
-  const D2=AT?Math.min(620,Math.max(300,dur)):dur;
+  const D2=AT?Math.max(100,Math.min(620,dur)):dur;
   if(AT)$("hero").querySelector(".atkspr").animate([{backgroundPositionX:"0px"},{backgroundPositionX:`${-AT.n*AT.w}px`}],{duration:D2,easing:`steps(${AT.n},end)`});
   if(him&&!AT){const q=MELEE.includes(S.cls)?1:.6;him.animate([{transform:"translateX(-50%) rotate(0) scale(1,1)"},{transform:`translateX(-50%) rotate(${-9*q}deg) scale(${1+.06*q},${1-.06*q})`,offset:.28},{transform:`translateX(-50%) rotate(${12*q}deg) scale(${1-.05*q},${1+.07*q})`,offset:.46},{transform:"translateX(-50%) rotate(0) scale(1,1)"}],{duration:dur,easing:"ease-out"})}
   if(AT&&S.cls==="beg"){                            // 거지: 동전을 던져요 (애니메이션 4번째 프레임에서 손을 떠나요)
