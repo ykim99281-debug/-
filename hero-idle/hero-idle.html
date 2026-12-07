@@ -421,7 +421,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
     </div>
     <div class="pg" id="pg4">
       <div class="row"><div class="ic" id="clsIc"></div><div class="tx"><b>내 직업: <span id="clsName"></span></b><small id="clsDesc"></small></div><button class="btn" id="changeBtn" style="min-width:84px">🔄 직업<br>바꾸기</button></div>
-      <div class="note" style="margin-top:0">🔖 버전 12-06 · 몬스터 그림 · 전 지역</div>
+      <div class="note" style="margin-top:0">🔖 버전 <b id="verTxt"></b> · 몬스터 그림 · 전 지역 <button class="btn" id="verBtn" style="margin-left:8px;padding:3px 8px;font-size:11px;width:auto">🔄 업데이트 확인</button></div>
       <div class="row"><div class="ic">🔊</div><div class="tx"><b>효과음</b><small>공격·스킬·뽑기 소리를 켜고 꺼요</small></div><button class="btn" id="sfxBtn">켜짐</button></div>
       <div class="row" style="display:block"><b>🎚️ 난이도</b><small style="display:block;margin:2px 0 8px;opacity:.8" id="diffInfo"></small><div class="seg" id="diffSeg" style="margin:0"><button data-d="e">😊 쉬움</button><button data-d="n">😐 보통</button><button data-d="h">😈 어려움</button></div></div>
       <div class="row"><div class="ic">👻</div><div class="tx"><b>영혼 <span id="soul">0</span>개</b><small>영혼 1개당 공격력·골드 +10% (영구!)</small></div></div>
@@ -4273,18 +4273,45 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
 })();
 </script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
-/* 자동 업데이트: 새 버전이 올라오면 알려 주고, 앱을 다시 열 때 저장 후 새로고침해요 */
-if(/^https?:/.test(location.protocol)){(()=>{
-  let base=null,newer=false;
-  const sig=async()=>{const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text();let h=t.length;for(let i=0;i<t.length;i+=97)h=(h*31+t.charCodeAt(i))|0;return h};
-  const chk=async()=>{try{const h=await sig();if(base===null){base=h;return}if(h!==base&&!newer){newer=true;try{window.HeroGame&&HeroGame.toast("🆕 새 버전이 나왔어요! 앱을 다시 열면 적용돼요")}catch(e){}}}catch(e){}};
-  addEventListener("load",()=>setTimeout(chk,3000));
+/* 버전 + 자동 업데이트: 새 버전이 올라오면 알려 주고 적용해요 (itch.io에 올린 파일도 최신 버전을 받아와요) */
+const GAME_VER="2026.12.07-b";
+(()=>{
+  const el=$=>document.getElementById($);
+  const tag=document.createElement("div");tag.id="verTag";tag.textContent="v"+GAME_VER;
+  tag.style.cssText="position:fixed;left:6px;bottom:3px;z-index:2;font:600 9px/1 system-ui,sans-serif;color:#fff;opacity:.38;pointer-events:none";
+  document.body.appendChild(tag);
+  const vt=el("verTxt");if(vt)vt.textContent="v"+GAME_VER;
+  const vb=el("verBtn");if(vb)vb.onclick=()=>{if(window.__chkUpdate)window.__chkUpdate();else try{window.HeroGame&&HeroGame.toast("v"+GAME_VER+" · 웹 주소로 접속했을 때 확인할 수 있어요")}catch(e){}};
+  if(!/^https?:/.test(location.protocol))return;
+  const PAGES="https://ykim99281-debug.github.io/hero-idle/";
+  const own=/github\.io$/.test(location.hostname);
+  const src=()=>(own?location.pathname:PAGES)+"?v="+Date.now();
+  let newer=false,remote=null,html=null,busy=false;
+  const verOf=t=>{const m=t.match(/const GAME_VER="([^"]+)"/);return m?m[1]:null};
+  const toast=m=>{try{window.HeroGame&&HeroGame.toast(m)}catch(e){}};
+  const save=()=>{try{window.HeroCloud&&HeroCloud.push&&HeroCloud.push(true)}catch(e){}};
+  const chk=async(force)=>{
+    if(busy)return;busy=true;
+    try{
+      const t=await (await fetch(src(),{cache:"no-store"})).text();
+      const v=verOf(t);
+      if(v&&v!==GAME_VER&&t.length>100000){newer=true;remote=v;html=t;
+        if(!own){                                     // itch.io 등: 받아온 최신 파일로 바로 바꿔요
+          toast("🆕 새 버전 v"+v+" 적용 중...");save();
+          setTimeout(()=>{location.replace(URL.createObjectURL(new Blob([html],{type:"text/html"})))},900);
+        }else if(!force)toast("🆕 새 버전 v"+v+"이 나왔어요! 앱을 다시 열면 적용돼요");
+      }else if(force)toast("✅ 최신 버전이에요 (v"+GAME_VER+")");
+    }catch(e){if(force)toast("⚠️ 업데이트를 확인하지 못했어요")}
+    busy=false;
+  };
+  window.__chkUpdate=async()=>{await chk(true);if(newer&&own){save();setTimeout(()=>location.reload(),400)}};
+  addEventListener("load",()=>setTimeout(chk,2500));
   setInterval(chk,300000);
   document.addEventListener("visibilitychange",()=>{
-    if(document.visibilityState==="hidden"){if(newer)try{window.HeroCloud&&HeroCloud.push&&HeroCloud.push(true)}catch(e){}}
-    else{const go=()=>{try{window.HeroCloud&&HeroCloud.push&&HeroCloud.push(true)}catch(e){}setTimeout(()=>location.reload(),300)};if(newer)go();else chk().then(()=>{if(newer)go()})}
+    if(document.visibilityState==="hidden"){if(newer)save()}
+    else{const go=()=>{save();setTimeout(()=>location.reload(),300)};if(newer&&own)go();else chk().then(()=>{if(newer&&own)go()})}
   });
-})()}
+})();
 </script>
 </body>
 </html>
