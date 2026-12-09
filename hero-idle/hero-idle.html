@@ -4035,7 +4035,7 @@ async function openPanel(){
         `<select id="gtu" style="width:100%;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770;margin-top:8px"><option value="*">👥 전체 유저 (${users.length}명)</option>${users.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select>`+
         sel("gtc",ct.cls,"🧙 직업 해금 (선택)")+sel("gtp",ct.pets,"🐾 펫 (선택)")+sel("gti",its,"🗡️ 아이템 (선택)")+
         `<div style="display:flex;gap:6px;margin-top:6px"><input id="gtg" type="number" min="0" placeholder="💎 (선택)" style="flex:1"><input id="gtd" type="number" min="0" placeholder="💰 (선택)" style="flex:1"></div><button class="ab gold" data-a="grant" style="width:100%;margin-top:8px">🎁 보내기</button></div>`;
-      h+=`<div class="ac"><b>🎫 기프티콘 보내기</b><br><small>한 명에게만 보내요. 받은 사람 보관함에 그림·번호가 저장돼요 (본인만 볼 수 있어요)</small><select id="gcu" style="width:100%;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770;margin-top:8px">${users.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select><input id="gcti" maxlength="30" placeholder="제목 (예: 스타벅스 아메리카노)" style="width:100%;margin-top:6px"><input id="gctx" maxlength="200" placeholder="쿠폰 번호/메모 (선택)" style="width:100%;margin-top:6px"><input id="gcimg" type="file" accept="image/*" style="width:100%;margin-top:6px"><button class="ab gold" data-a="gcsend" style="width:100%;margin-top:8px">🎫 보내기</button><button class="ab gold" data-a="gcpre" style="width:100%;margin-top:6px">🪙 10만 골드 쿠폰 바로 보내기</button></div>`;
+      h+=`<div class="ac"><b>🎫 기프티콘 보내기</b><br><small>한 명에게만 보내요. 받은 사람 보관함에 그림·번호가 저장돼요 (본인만 볼 수 있어요)</small><select id="gcu" style="width:100%;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770;margin-top:8px"><option value="*">👥 전체 유저 (10만 골드 쿠폰 전용)</option>${users.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select><input id="gcti" maxlength="30" placeholder="제목 (예: 스타벅스 아메리카노)" style="width:100%;margin-top:6px"><input id="gctx" maxlength="200" placeholder="쿠폰 번호/메모 (선택)" style="width:100%;margin-top:6px"><input id="gcimg" type="file" accept="image/*" style="width:100%;margin-top:6px"><button class="ab gold" data-a="gcsend" style="width:100%;margin-top:8px">🎫 보내기</button><button class="ab gold" data-a="gcpre" style="width:100%;margin-top:6px">🪙 10만 골드 쿠폰 바로 보내기</button></div>`;
     }else if(tab==="admins"){
       const ids=Object.keys(admins).filter(k=>admins[k]);
       h+=ids.map(k=>{const u=users.find(x=>x.id===k);return `<div class="ac"><b>${esc(u?u.name:k.slice(0,8)+"…")}</b> ${admins[k]==="super"?"👑 최고관리자":"🛡️ 관리자"} ${admins[k]==="super"?"":`<button class="ab" data-a="dismiss" data-i="${k}" style="margin-left:8px">해임</button>`}</div>`}).join("")||'<div class="ac">관리자 없음</div>';
@@ -4066,10 +4066,12 @@ async function openPanel(){
       if(tg==="*"&&!confirm(ids.length+"명에게 보낼까요?"))return;
       run(async()=>{for(let k=0;k<ids.length;k+=40){const m={};ids.slice(k,k+40).forEach(x=>{m["heroIdleGifts/"+x+"/"+now().toString(36)+Math.random().toString(36).slice(2,6)]=o});await D.update(D.ref(db),m)}},ids.length+"명에게 보냈어요 (접속하면 받아요)");
     }
-    else if(a==="gcpre"){const tg=$("gcu").value;if(!tg)return;run(()=>D.set(D.ref(db,"heroIdleGifts/"+tg+"/"+now().toString(36)+Math.random().toString(36).slice(2,6)),{t:now(),by:uid,msg:"🎫 10만 골드 쿠폰",gold:1e5,gc:{ti:"10만 골드 쿠폰",tx:"쿠폰번호 1123",img:HG().cpImg}}),"🪙 쿠폰을 보냈어요 (접속하면 받아요)")}
+    else if(a==="gcpre"){const tg=$("gcu").value;if(!tg)return;const ids=tg==="*"?[...new Set(users.map(x=>x.id))]:[tg];if(tg==="*"&&!confirm(ids.length+"명에게 10만 골드 쿠폰을 보낼까요?"))return;
+      const o={t:now(),by:uid,msg:"🎫 10만 골드 쿠폰",gold:1e5,gc:{ti:"10만 골드 쿠폰",tx:"쿠폰번호 1123",img:HG().cpImg}};
+      run(async()=>{for(let k=0;k<ids.length;k+=5){const m={};ids.slice(k,k+5).forEach(x=>{m["heroIdleGifts/"+x+"/"+now().toString(36)+Math.random().toString(36).slice(2,6)]=o});await D.update(D.ref(db),m)}},"🪙 "+ids.length+"명에게 쿠폰을 보냈어요 (접속하면 받아요)")}
     else if(a==="gcsend"){
       const ti=$("gcti").value.trim(),tx=$("gctx").value.trim(),f=$("gcimg").files[0],tg=$("gcu").value;
-      if(!ti||!tg||(!tx&&!f))return HG().toast("제목과 번호/그림 중 하나는 필요해요");
+      if(tg==="*")return HG().toast("직접 만든 쿠폰은 한 명씩만 보낼 수 있어요");if(!ti||!tg||(!tx&&!f))return HG().toast("제목과 번호/그림 중 하나는 필요해요");
       const fin=img=>{const gc={ti};if(tx)gc.tx=tx;if(img)gc.img=img;run(()=>D.set(D.ref(db,"heroIdleGifts/"+tg+"/"+now().toString(36)+Math.random().toString(36).slice(2,6)),{t:now(),by:uid,msg:"🎫 기프티콘 도착",gc}),"🎫 기프티콘을 보냈어요 (접속하면 받아요)")};
       if(!f)return fin("");
       const im=new Image();im.onload=()=>{let w=im.width,h=im.height,m=900;if(Math.max(w,h)>m){const r=m/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}
@@ -4301,7 +4303,7 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
 </script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
 /* 버전 + 자동 업데이트: 새 버전이 올라오면 알려 주고 적용해요 (itch.io에 올린 파일도 최신 버전을 받아와요) */
-const GAME_VER="2026.12.09-c";
+const GAME_VER="2026.12.09-d";
 (()=>{
   const el=$=>document.getElementById($);
   const tag=document.createElement("div");tag.id="verTag";tag.textContent="v"+GAME_VER;
