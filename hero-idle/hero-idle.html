@@ -3745,7 +3745,7 @@ window.HeroGame={gcOpen,cpImg:CPIMG,
     if(+o.pet>=0&&o.pet!==undefined&&o.pet!==null&&PETS[+o.pet]){S.pets[+o.pet]=1;ex+=PETS[+o.pet].e+" "}
     if(typeof o.it==="string"){const [k,i]=o.it.split(":"),ii=+i;if(SLOTS[k]&&SLOTS[k].items[ii]){addItem(k,ii);dirty=true;ex+=SLOTS[k].items[ii][0]+" "}}
     if(o.gc&&typeof o.gc==="object"){S.gc=S.gc||[];S.gc.unshift({ti:String(o.gc.ti||"기프티콘").slice(0,30),tx:String(o.gc.tx||"").slice(0,200),t:o.t||Date.now()});if(typeof o.gc.img==="string"&&o.gc.img.startsWith("data:image/")){try{localStorage.setItem("heroGcImg_"+S.gc[0].t,o.gc.img)}catch(e){}}S.gc.length=Math.min(S.gc.length,10);dirty=true;ex+="🎫 기프티콘 ";setTimeout(()=>gcOpen(0),600)}
-    const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;refreshUI();save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd)+" ":"")+ex)},
+    const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;if(S._adm){S._adm.gold=(S._adm.gold||0)+gd;S._adm.gems=(S._adm.gems||0)+g}refreshUI();save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd)+" ":"")+ex)},
   pvpSeason(n){n=+n||0;if(n>(S.pvpSeason||0)){const p=pvp();p.rp=0;p.w=0;p.l=0;p.streak=0;S.pvpSeason=n;try{pvRefresh()}catch(e){}save();toast("🏆 새 시즌이 시작됐어요! 대련 점수가 초기화됐어요")}},
   catalog(){return {cls:Object.keys(CLS).map(k=>[k,CLS[k].n]),pets:PETS.map((p,i)=>[i,p.e+" "+p.n]),items:SLOT_KEYS.map(k=>[k,SLOTS[k].n,SLOTS[k].items.map((x,i)=>[i,x[0]+" "+x[1]+" ("+RAR[TIER_RAR[i]].n+")"])])}},
   grantAll(w){if(w==="pets")PETS.forEach((_,i)=>S.pets[i]=1);else SLOT_KEYS.forEach(k=>{SLOTS[k].items.forEach((_,i)=>{if(!S.items[k][i])S.items[k][i]=1});S.eq[k]=SLOTS[k].items.length-1});dirty=true;refreshUI();save();toast("🛠️ 받았어요!")},
@@ -3936,7 +3936,7 @@ function startSession(){
     const nb=$("ntBar"),nt=cfg.notice;
     if(nt&&nt.msg&&(!nt.until||nt.until>now())){nb.style.display="block";nb.textContent="📢 "+nt.msg;nb.style.top=bar.style.display==="block"?"34px":"6px"}else nb.style.display="none";
   },500);
-  claimGifts();setInterval(claimGifts,60000);
+  claimGifts();setInterval(claimGifts,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)claimGifts()});
   push(true);
   stat("☁️ 클라우드 연결됨");
 }
@@ -4301,7 +4301,7 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
 </script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
 /* 버전 + 자동 업데이트: 새 버전이 올라오면 알려 주고 적용해요 (itch.io에 올린 파일도 최신 버전을 받아와요) */
-const GAME_VER="2026.12.09-b";
+const GAME_VER="2026.12.09-c";
 (()=>{
   const el=$=>document.getElementById($);
   const tag=document.createElement("div");tag.id="verTag";tag.textContent="v"+GAME_VER;
