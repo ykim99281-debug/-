@@ -375,12 +375,12 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
         <button data-a="1" class="on">x1</button><button data-a="10">x10</button><button data-a="0">MAX</button>
       </div>
       <div id="upList"></div>
-      <div class="note">💡 앱을 꺼놔도 골드가 쌓여요! 보스를 잡으면 💎 보석을 얻고, 보석으로 장비와 펫을 뽑아요.</div>
+      <div class="note">💡 앱을 꺼놔도 골드가 쌓여요! 보스를 잡으면 💎 보석을 얻고, 보석으로 장비와 펫을 뽑아요.<br>🧮 보너스 계산: 같은 종류끼리(예: 펫끼리)는 <b>더해지고</b>, 종류가 다르면(강화·장비·영혼·아크) 서로 <b>곱해져요.</b></div>
     </div>
     <!-- 스킬 -->
     <div class="pg" id="pg1">
       <div id="skList"></div>
-      <div class="note">✨ 스킬은 직업마다 달라요! 💰 코인으로 살 수 있고, 강한 스킬일수록 비싸요. 산 스킬은 코인으로 강화하면 더 세져요. 자동이 켜져 있으면 쿨타임마다 알아서 써요.</div>
+      <div class="note">✨ 스킬은 직업마다 달라요! 💰 골드로 살 수 있고, 강한 스킬일수록 비싸요. 산 스킬은 골드로 강화하면 더 세져요. 자동이 켜져 있으면 쿨타임마다 알아서 써요.</div>
     </div>
     <!-- 장비 -->
     <div class="pg" id="pg2">
@@ -432,7 +432,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
       <div class="row"><div class="ic">🔷</div><div class="tx"><b>아크 다이아 <span id="arkN">0</span></b><small>고급 재화 · 영구 강화와 펫/직업을 살 수 있어요</small></div><button class="btn" id="arkBtn">상점 가기</button></div>
       <div class="row"><div class="ic">❓</div><div class="tx"><b>도움말 · 튜토리얼</b><small>게임 하는 법을 차근차근 알려줘요</small></div><button class="btn" id="tutBtn" style="width:auto;padding:6px 12px">보기</button></div>
       <div class="row"><div class="ic">🌐</div><div class="tx"><b>Language / 언어</b><small>English · 한국어</small></div><button class="btn" data-lang="en" style="width:auto;padding:6px 10px">EN</button><button class="btn" data-lang="ko" style="width:auto;padding:6px 10px;margin-left:4px">한국어</button></div>
-      <div class="row"><div class="ic">🎫</div><div class="tx"><b>기프티콘 보관함 <span id="gcN"></span></b><small>운영자가 보내준 쿠폰이 여기 모여요 (그림은 받은 기기에만 저장돼요)</small></div><button class="btn" id="gcBtn">열기</button></div>
+      <div class="row"><div class="ic">🎫</div><div class="tx"><b>기프티콘 보관함 <span id="gcN"></span></b><small>운영자가 보내준 쿠폰이 여기 모여요 (그림은 클라우드에도 저장돼요)</small></div><button class="btn" id="gcBtn">열기</button></div>
       <div class="row"><div class="ic">🔑</div><div class="tx"><b>쿠폰 번호 등록</b><input id="cpIn" placeholder="쿠폰 번호" style="width:100%;margin-top:4px"></div><button class="btn" id="cpBtn">등록</button></div>
       <div class="row"><div class="ic">🔊</div><div class="tx"><b>효과음</b><small>공격·스킬·뽑기 소리를 켜고 꺼요</small></div><button class="btn" id="sfxBtn">켜짐</button></div>
       <div class="row" style="display:block"><b>🎚️ 난이도</b><small style="display:block;margin:2px 0 8px;opacity:.8" id="diffInfo"></small><div class="seg" id="diffSeg" style="margin:0"><button data-d="e">😊 쉬움</button><button data-d="n">😐 보통</button><button data-d="h">😈 어려움</button></div></div>
@@ -451,7 +451,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
       <div class="sec">👤 계정 · 데이터</div>
       <div class="row">
         <div class="ic">👤</div>
-        <div class="tx"><b>계정: <span id="acctName"></span> <span id="acctRole"></span></b><small id="acctSub">☁️ 연결 중...</small></div>
+        <div class="tx"><b>계정: <span id="acctName"></span> <span id="acctRole"></span></b><small id="acctSub"></small></div>
         <button class="btn" id="logoutBtn">로그아웃</button>
       </div>
       <div class="row">
@@ -490,7 +490,7 @@ html,body{margin:0;height:100%;background:#12101f;color:#fff;font-family:"Preten
   <input id="lpw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" maxlength="24">
   <label class="agr"><input type="checkbox" id="lagree"><span>회원가입하면 <a class="lnk" data-doc="terms">이용약관</a>과 <a class="lnk" data-doc="privacy">개인정보 처리방침</a>에 동의한 것으로 봐요. (회원가입할 때 체크해 주세요)</span></label>
   <div id="lerr"></div>
-  <div style="text-align:right;margin-bottom:6px"><button class="btn" data-lang="en" style="width:auto;padding:4px 10px;font-size:12px">English</button> <button class="btn" data-lang="ko" style="width:auto;padding:4px 10px;font-size:12px">한국어</button></div><div style="display:flex;gap:8px"><button class="btn" id="lgo" style="flex:1;padding:14px">로그인</button><button class="btn" id="lup" style="flex:1;padding:14px;background:#4b4770;font-size:14px">회원가입</button></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="lgo" style="flex:1;padding:14px">로그인</button><button class="btn" id="lup" style="flex:1;padding:14px;background:#4b4770;font-size:14px">회원가입</button></div>
   <div id="lstat" style="margin-top:8px;font-size:12px;color:#cdbdf5;min-height:1.3em">☁️ 클라우드 연결 중...</div>
   <button class="btn" id="loff" style="width:100%;margin-top:8px;padding:13px;background:#2f2a58;border:2px solid #6c5ce7">👤 게스트로 플레이 <small style="display:block;font-weight:700;font-size:11px;opacity:.8;margin-top:2px">로그인 없이 바로 시작 · 이 기기에만 저장돼요</small></button>
   <small>☁️ 계정으로 로그인하면 <b>어느 기기에서든</b> 이어서 할 수 있어요. 뇌절RPG에서 쓰던 아이디·비밀번호 그대로 로그인돼요. 처음이면 회원가입!</small>
@@ -3235,10 +3235,10 @@ function enhanceSlot(){
 function upSkill(id){
   const d=DEF[id];if(!d)return;
   if(!owned(id)){
-    if(S.gold<d.price){toast("💰 코인이 부족해요");return}
+    if(S.gold<d.price){toast("💰 골드가 부족해요");return}
     S.gold-=d.price;S.own[id]=true;toast(`${d.ic} ${d.n} 구매 완료!`);refreshUI();return;
   }
-  const c=skCost(id);if(S.gold<c){toast("💰 코인이 부족해요");return}
+  const c=skCost(id);if(S.gold<c){toast("💰 골드가 부족해요");return}
   S.gold-=c;S.sk[id]=skLv(id)+1;refreshUI();
 }
 function buyPet(i){
@@ -3717,7 +3717,7 @@ offline();refreshUI();
 if(S.cls)$("clsIc").innerHTML=clsArt(S.cls);
 else chooseClass();
 $("acctName").textContent=window.__user;
-{const c=HeroAuth.cache();if(c&&c.off)$("logoutBtn").textContent="로그인";$("acctSub").textContent=c&&c.off?"👤 게스트 · 이 기기에만 저장돼요":"☁️ 연결 중...";}
+{const c=HeroAuth.cache();if(c&&c.off)$("logoutBtn").textContent="로그인";$("acctSub").textContent=c&&c.off?"👤 게스트 · 이 기기에만 저장돼요":"";}
 }
 let prev=performance.now(),uiT=0,freezeUntil=0;
 function loop(t){
@@ -3744,7 +3744,7 @@ function arkShop(){const ov=$("pg7");
  const au=S.arkU=S.arkU||{},cost=k=>{const r=ARKU.find(x=>x[0]===k);return (r[5]||1)+Math.floor((au[k]|0)/3)};
  const rows=ARKU.map(([k,n,d,u,MAX])=>{const lv=au[k]|0;return '<div class="row"><div class="tx"><b>'+n+' Lv.'+lv+'/'+MAX+'</b><small>영구 '+d+' (현재 +'+lv*u+(d.includes("%p")?"%p":"%")+')</small></div><button class="btn" data-ak="'+k+'"'+(lv>=MAX?' disabled':'')+'>🔷 '+(lv>=MAX?"MAX":cost(k))+'</button></div>'}).join("");
  const SH=[["pet","🐾","랜덤 펫","없는 펫 하나를 받아요",3],["cls","🧙","랜덤 직업 해금","잠긴 직업 하나를 열어요",5],["box","🗡️","랜덤 장비 상자","상위 등급 장비 1개 (겹치면 강화)",2],["gem","💎","다이아 100개","다이아 100개로 바꿔요 (반복 가능)",1],["gld","💰","골드 보따리","지금 수입 기준 10분 치 골드",1],["soul","👻","영혼 1개","영혼 +1 (공격력·골드 +10% 영구)",8]];
- ov.innerHTML='<div class="note" style="margin-top:0;text-align:center;font-size:15px">🔷 아크 다이아 <b id="arkB" style="font-size:22px">'+(S.ark|0)+'</b> 개</div><div class="note" style="margin:6px 0">📈 영구 강화</div>'+rows+'<div class="note" style="margin:6px 0">🛍️ 교환</div>'+SH.map(x=>'<div class="row"><div class="tx"><b>'+x[1]+' '+x[2]+'</b><small>'+x[3]+'</small></div><button class="btn" data-ak="'+x[0]+'">🔷 '+x[4]+'</button></div>').join("")+'<div class="note">얻는 법: 아주 귀해요! 환생 +1 · 대련 10승마다 +1 · 200스테이지마다 +1(처음 도달 시) · 운영자 선물</div>';
+ ov.innerHTML='<div class="note" style="margin-top:0;text-align:center;font-size:15px">🔷 아크 다이아 <b id="arkB" style="font-size:22px">'+(S.ark|0)+'</b> 개</div><div class="note" style="margin:6px 0">📈 영구 강화</div>'+rows+'<div class="note" style="margin:6px 0">🛍️ 교환</div>'+SH.map(x=>'<div class="row"><div class="tx"><b>'+x[1]+' '+x[2]+'</b><small>'+x[3]+'</small></div><button class="btn" data-ak="'+x[0]+'">🔷 '+x[4]+'</button></div>').join("")+'<div class="note">🔷 아크 다이아는 현금으로 살 수 없고 <b>플레이로만</b> 얻어요. 영구 강화는 항목마다 상한이 있어요.</div><div class="note">얻는 법: 아주 귀해요! 환생 +1 · 대련 10승마다 +1 · 200스테이지마다 +1(처음 도달 시) · 운영자 선물</div>';
  ov.onclick=e=>{const b=e.target.closest("[data-ak]");if(!b)return;const k=b.dataset.ak,sh=SH.find(x=>x[0]===k);let c=sh?sh[4]:cost(k);if((S.ark|0)<c)return toast("아크 다이아가 부족해요");
   if(k==="pet"){const L=PETS.map((_,i)=>i).filter(i=>!S.pets[i]);if(!L.length)return toast("펫을 다 모았어요");const i=L[Math.random()*L.length|0];S.pets[i]=1;toast("🐾 "+PETS[i].e+" "+PETS[i].n+" 획득!")}
   else if(k==="cls"){const L=Object.keys(CLS).filter(x=>!S.cu[x]);if(!L.length)return toast("모든 직업이 열려 있어요");const x=L[Math.random()*L.length|0];S.cu[x]=true;toast("🧙 "+CLS[x].n+" 직업 해금!")}
@@ -3766,9 +3766,9 @@ function gcUpd(){const n=(S.gc||[]).length,e=$("gcN");if(e)e.textContent=n?"("+n
 function gcOpen(i){const L=S.gc||[];let ov=$("gcOv");if(!ov){ov=document.createElement("div");ov.id="gcOv";ov.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:14px";document.body.appendChild(ov)}
  const esc2=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  if(!L.length){ov.innerHTML='<div style="background:#1a1730;border:2px solid #ffd54f;border-radius:16px;padding:20px;color:#fff;text-align:center;max-width:340px;width:100%"><div style="font-size:40px">🎫</div><p>받은 기프티콘이 아직 없어요</p><button class="btn" id="gcX">닫기</button></div>'}
- else{i=Math.max(0,Math.min(L.length-1,i|0));let im0="";try{im0=localStorage.getItem("heroGcImg_"+L[i].t)||""}catch(e){}const g=L[i];
+ else{i=Math.max(0,Math.min(L.length-1,i|0));let im0="";try{im0=localStorage.getItem("heroGcImg_"+L[i].t)||""}catch(e){}if(!im0&&window.HeroCloud&&HeroCloud.gcLoad){const tt=L[i].t;HeroCloud.gcLoad(tt).then(im=>{if(im){try{localStorage.setItem("heroGcImg_"+tt,im)}catch(e){}if(ov.style.display==="flex"&&(S.gc||[])[i]&&S.gc[i].t===tt)gcOpen(i)}}).catch(()=>{})}const g=L[i];
   ov.innerHTML='<div style="background:#1a1730;border:2px solid #ffd54f;border-radius:16px;padding:14px;color:#fff;text-align:center;max-width:360px;width:100%;max-height:92vh;overflow:auto"><div style="font-size:18px;font-weight:700;margin-bottom:8px">🎫 '+esc2(g.ti)+'</div>'+(im0?'<img src="'+im0+'" style="max-width:100%;border-radius:10px;background:#fff">':'')+(g.tx?'<div style="margin:10px 0;padding:10px;background:#0006;border-radius:10px;word-break:break-all;user-select:all;font-size:15px">'+esc2(g.tx)+'</div>':'')+'<div style="font-size:11px;opacity:.7;margin:6px 0">'+new Date(g.t).toLocaleDateString()+' · '+(i+1)+'/'+L.length+' · 꾹 눌러 복사/캡처하세요</div><div style="display:flex;gap:6px;justify-content:center"><button class="btn" id="gcP" style="width:auto">◀</button><button class="btn" id="gcX" style="width:auto">닫기</button><button class="btn" id="gcNx" style="width:auto">▶</button><button class="btn" id="gcD" style="width:auto">🗑️</button></div></div>';
-  const q=id=>ov.querySelector(id);q("#gcP").onclick=()=>gcOpen(i-1);q("#gcNx").onclick=()=>gcOpen(i+1);q("#gcD").onclick=()=>{if(confirm("이 기프티콘을 보관함에서 지울까요? (다시 못 봐요)")){try{localStorage.removeItem("heroGcImg_"+L[i].t)}catch(e){}L.splice(i,1);dirty=true;save();gcUpd();gcOpen(Math.min(i,L.length-1))}}}
+  const q=id=>ov.querySelector(id);q("#gcP").onclick=()=>gcOpen(i-1);q("#gcNx").onclick=()=>gcOpen(i+1);q("#gcD").onclick=()=>{if(confirm("이 기프티콘을 보관함에서 지울까요? (다시 못 봐요)")){try{localStorage.removeItem("heroGcImg_"+L[i].t)}catch(e){}try{window.HeroCloud&&HeroCloud.gcDel&&HeroCloud.gcDel(L[i].t)}catch(e){}L.splice(i,1);dirty=true;save();gcUpd();gcOpen(Math.min(i,L.length-1))}}}
  ov.querySelector("#gcX").onclick=()=>{ov.style.display="none"};ov.style.display="flex";gcUpd()}
 document.addEventListener("click",e=>{const t=e.target;if(!t)return;if(t.id==="gcBtn")gcOpen(0);else if(t.id==="cpBtn"){const v=$("cpIn");cpUse(v.value);v.value=""}});
 setTimeout(gcUpd,800);
@@ -3784,14 +3784,14 @@ window.HeroGame={gcOpen,cpImg:CPIMG,cpT:CPT,cpCard,
     if(+o.pet>=0&&o.pet!==undefined&&o.pet!==null&&PETS[+o.pet]){S.pets[+o.pet]=1;ex+=PETS[+o.pet].e+" "}
     if(typeof o.it==="string"){const [k,i]=o.it.split(":"),ii=+i;if(SLOTS[k]&&SLOTS[k].items[ii]){addItem(k,ii);dirty=true;ex+=SLOTS[k].items[ii][0]+" "}}
     const ak=Math.max(0,Math.min(1e5,Math.floor(+o.ark||0)));if(ak){arkAdd(ak);ex+="🔷"+ak+" "}
-    if(o.gc&&typeof o.gc==="object"){S.gc=S.gc||[];S.gc.unshift({ti:String(o.gc.ti||"기프티콘").slice(0,30),tx:String(o.gc.tx||"").slice(0,200),t:o.t||Date.now()});if(typeof o.gc.img==="string"&&o.gc.img.startsWith("data:image/")){try{localStorage.setItem("heroGcImg_"+S.gc[0].t,o.gc.img)}catch(e){}}S.gc.length=Math.min(S.gc.length,10);dirty=true;ex+="🎫 기프티콘 ";setTimeout(()=>gcOpen(0),600)}
-    const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;if(S._adm){S._adm.gold=(S._adm.gold||0)+gd;S._adm.gems=(S._adm.gems||0)+g}refreshUI();save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd)+" ":"")+ex)},
+    if(o.gc&&typeof o.gc==="object"){S.gc=S.gc||[];S.gc.unshift({ti:String(o.gc.ti||"기프티콘").slice(0,30),tx:String(o.gc.tx||"").slice(0,200),t:o.t||Date.now()});if(typeof o.gc.img==="string"&&o.gc.img.startsWith("data:image/")){try{localStorage.setItem("heroGcImg_"+S.gc[0].t,o.gc.img)}catch(e){}}try{window.HeroCloud&&HeroCloud.gcSave&&HeroCloud.gcSave(S.gc[0],o.gc.img||"")}catch(e){}S.gc.length=Math.min(S.gc.length,10);dirty=true;ex+="🎫 기프티콘 ";setTimeout(()=>gcOpen(0),600)}
+    const g=Math.max(0,Math.min(1e5,+o.gems||0)),gd=Math.max(0,Math.min(1e18,+o.gold||0));S.gems+=g;S.gold+=gd;S.earned=(S.earned||0)+gd;if(S._adm){S._adm.gold=(S._adm.gold||0)+gd;S._adm.gems=(S._adm.gems||0)+g}try{refreshUI()}catch(e){}save();toast("🎁 선물이 도착했어요! "+(g?"💎"+g+" ":"")+(gd?"💰"+fmt(gd)+" ":"")+ex)},
   pvpSeason(n){n=+n||0;if(n>(S.pvpSeason||0)){const p=pvp();p.rp=0;p.w=0;p.l=0;p.streak=0;S.pvpSeason=n;try{pvRefresh()}catch(e){}save();toast("🏆 새 시즌이 시작됐어요! 대련 점수가 초기화됐어요")}},
   catalog(){return {cls:Object.keys(CLS).map(k=>[k,CLS[k].n]),pets:PETS.map((p,i)=>[i,p.e+" "+p.n]),items:SLOT_KEYS.map(k=>[k,SLOTS[k].n,SLOTS[k].items.map((x,i)=>[i,x[0]+" "+x[1]+" ("+RAR[TIER_RAR[i]].n+")"])])}},
   grantAll(w){if(w==="pets")PETS.forEach((_,i)=>S.pets[i]=1);else SLOT_KEYS.forEach(k=>{SLOTS[k].items.forEach((_,i)=>{if(!S.items[k][i])S.items[k][i]=1});S.eq[k]=SLOTS[k].items.length-1});dirty=true;refreshUI();save();toast("🛠️ 받았어요!")},
   tier:rp=>{const r=rankOf(rp);return r.e+" "+r.t.n},
   perks(on){
-    window.__adm=!!on;                                  // 관리자 권한: 코인 무한 · 모든 직업/스킬 해금 (권한이 없어지면 원래대로)
+    window.__adm=!!on;                                  // 관리자 권한: 골드 무한 · 모든 직업/스킬 해금 (권한이 없어지면 원래대로)
     if(on){
       if(!S._adm){S._adm={gold:S.gold,gems:S.gems,rb:S.rb|0,soul:S.soul|0,cu:Object.assign({},S.cu),own:Object.assign({},S.own)}}
       Object.keys(CLS).forEach(k=>{S.cu[k]=true});Object.keys(DEF).forEach(id=>{S.own[id]=true});
@@ -3867,7 +3867,7 @@ const esc=x=>String(x).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"
 const nickEmail=n=>"g"+[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,"0")).join("")+"@brainrpg.local";
 const ERR={"auth/email-already-in-use":"이미 있는 아이디예요. 로그인해 주세요.","auth/invalid-credential":"아이디 또는 비밀번호가 맞지 않아요.","auth/user-not-found":"없는 아이디예요. 회원가입을 눌러 주세요.","auth/wrong-password":"비밀번호가 맞지 않아요.","auth/weak-password":"비밀번호는 6자 이상이어야 해요.","auth/too-many-requests":"시도가 너무 많아요. 잠시 후 다시 해 주세요.","auth/network-request-failed":"인터넷 연결을 확인해 주세요.","auth/operation-not-allowed":"이메일 로그인이 꺼져 있어요 (Firebase 콘솔에서 켜야 해요).",PERMISSION_DENIED:"서버 규칙이 막고 있어요 (hero-idle 규칙을 Firebase에 게시했는지 확인하세요)."};
 const errMsg=e=>ERR[e&&e.code]||ERR[e&&e.message]||(/permission/i.test(String(e&&(e.code||e.message)))?ERR.PERMISSION_DENIED:"오류: "+(e&&(e.code||e.message)||e));
-const EV={coin3:{n:"코인 3배",i:"💰"},gem3:{n:"보석 3배",i:"💎"},atk2:{n:"공격력 2배",i:"⚔️"},god:{n:"받는 피해 절반",i:"🛡️"}};
+const EV={coin3:{n:"골드 3배",i:"💰"},gem3:{n:"보석 3배",i:"💎"},atk2:{n:"공격력 2배",i:"⚔️"},god:{n:"받는 피해 절반",i:"🛡️"}};
 const HG=()=>window.HeroGame;
 let FB=null,cur=null,role=null,roleKnown=false,ys=0,cfg={},ev=null,cloudOn=true,pushT=0,pushing=false,warned=false,sessionOn=false;
 const now=()=>Date.now()+ys;
@@ -4067,7 +4067,7 @@ async function openPanel(){
         `<div class="ac"><b>🩺 서버 진단</b><br><small>저장·읽기가 막히면 어느 줄이 문제인지 보여줘요</small><div style="margin-top:6px"><button class="ab" data-a="diag">진단하기</button></div></div>`+
         (sup?`<div class="ac"><b>🗑️ 전체 삭제 (최고관리자)</b><br><small>관리자를 뺀 모든 유저의 이 게임 계정 데이터를 지워요</small><div style="margin-top:6px"><button class="ab red" data-a="wipe">전체 삭제</button></div></div>`:"");
     }else if(tab==="me"){
-      h+=`<div class="ac"><b>🧪 내 설정</b><br><small>관리자 권한: 코인 무한 · 💎 다이아 무한 · 환생 무한(스테이지 제한 없음) · 모든 직업과 스킬 해금 (권한이 없어지면 원래대로 돌아가요)</small></div><div class="ac"><b>🎒 나에게 지급</b><div style="display:flex;gap:6px;margin-top:6px"><button class="ab gold" data-a="selfpets">🐾 펫 전부</button><button class="ab gold" data-a="selfitems">🗡️ 아이템 전부</button></div></div><div class="ac"><b>스테이지 이동</b><div style="display:flex;gap:6px;margin-top:6px"><input id="admlv" type="number" min="1" max="9999" value="${HG().info().stage}"><button class="ab gold" data-a="setstage">이동</button></div></div>`;
+      h+=`<div class="ac"><b>🧪 내 설정</b><br><small>관리자 권한: 골드 무한 · 💎 다이아 무한 · 환생 무한(스테이지 제한 없음) · 모든 직업과 스킬 해금 (권한이 없어지면 원래대로 돌아가요)</small></div><div class="ac"><b>🎒 나에게 지급</b><div style="display:flex;gap:6px;margin-top:6px"><button class="ab gold" data-a="selfpets">🐾 펫 전부</button><button class="ab gold" data-a="selfitems">🗡️ 아이템 전부</button></div></div><div class="ac"><b>스테이지 이동</b><div style="display:flex;gap:6px;margin-top:6px"><input id="admlv" type="number" min="1" max="9999" value="${HG().info().stage}"><button class="ab gold" data-a="setstage">이동</button></div></div>`;
     }else if(tab==="grant"){
       const ct=HG().catalog(),sel=(id,arr,ph)=>`<select id="${id}" style="width:100%;padding:8px;border-radius:10px;background:#1a1730;color:#fff;border:2px solid #4b4770;margin-top:6px"><option value="">${ph}</option>${arr.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select>`;
       const its=[].concat(...ct.items.map(g=>g[2].map(x=>[g[0]+":"+x[0],g[1]+" · "+x[1]])));
@@ -4323,10 +4323,13 @@ async function deleteMine(){
   if(!FB||!cur)throw new Error("login");
   const {D,db}=FB,u=cur.uid,o={};
   window.__noSave=true;
-  ["heroIdle","heroIdlePub","heroIdleRank","heroIdleQueue","heroIdleMatch"].forEach(p=>{o[p+"/"+u]=null});
+  ["heroIdle","heroIdlePub","heroIdleRank","heroIdleQueue","heroIdleMatch","heroIdleBox"].forEach(p=>{o[p+"/"+u]=null});
   try{await D.update(D.ref(db),o)}catch(e){window.__noSave=false;throw e}
 }
-const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,now,get cfg(){return cfg},get uid(){return cur&&cur.uid},get role(){return role}};
+const gcSave=async(g,img)=>{if(!FB||!cur||!img)return;try{await FB.D.set(FB.D.ref(FB.db,"heroIdleBox/"+cur.uid+"/"+g.t),{ti:String(g.ti||"").slice(0,30),tx:String(g.tx||"").slice(0,200),img,t:g.t})}catch(e){console.warn("gcSave",e)}};
+const gcLoad=async t=>{if(!FB||!cur)return"";try{const v=(await FB.D.get(FB.D.ref(FB.db,"heroIdleBox/"+cur.uid+"/"+t))).val();return v&&v.img||""}catch(e){return""}};
+const gcDel=async t=>{if(!FB||!cur)return;try{await FB.D.remove(FB.D.ref(FB.db,"heroIdleBox/"+cur.uid+"/"+t))}catch(e){}};
+const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,gcSave,gcLoad,gcDel,now,get cfg(){return cfg},get uid(){return cur&&cur.uid},get role(){return role}};
 (async()=>{
   const fb=await loadFB();
   window.HeroCloud=api;window.__cloudRes(fb?api:null);
@@ -4343,7 +4346,7 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
 </script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
 /* 버전 + 자동 업데이트: 새 버전이 올라오면 알려 주고 적용해요 (itch.io에 올린 파일도 최신 버전을 받아와요) */
-const GAME_VER="2026.12.10-d";
+const GAME_VER="2026.12.10-e";
 (()=>{
   const el=$=>document.getElementById($);
   const tag=document.createElement("div");tag.id="verTag";tag.textContent="v"+GAME_VER;
@@ -4397,9 +4400,9 @@ const GAME_VER="2026.12.10-d";
 const EN=()=>window.LANG==="en";
 const ST=[
  {t:["🎮 용사 키우기에 오신 걸 환영해요!","🎮 Welcome to Hero Idle!"],b:["용사는 <b>자동으로 싸워요.</b> 몬스터를 잡으면 💰골드가 쌓이고, 보스를 잡으면 다음 스테이지로 가요. 앱을 꺼놔도 골드가 쌓여요!","Your hero <b>fights automatically.</b> Defeat monsters to earn 💰 gold; beat the boss to advance a stage. Gold keeps piling up even while the app is closed!"],sel:"#battle"},
- {t:["📊 내 능력치","📊 Your stats"],b:["⚔️ 공격력 · ❤️ 체력 · ⏱️ 공격속도 · 💰 초당 골드예요. 강해질수록 더 높은 스테이지로 갈 수 있어요.","⚔️ Attack · ❤️ HP · ⏱️ Attack speed · 💰 Gold per second. The stronger you get, the higher stages you can reach."],sel:"#sGps"},
+ {t:["📊 내 능력치","📊 Your stats"],b:["⚔️ 공격력 · ❤️ 체력 · ⏱️ 공격속도 · 💰 초당 골드예요. 강해질수록 더 높은 스테이지로 갈 수 있어요. 같은 종류 보너스는 더해지고, 다른 종류끼리는 곱해져요.","⚔️ Attack · ❤️ HP · ⏱️ Attack speed · 💰 Gold per second. The stronger you get, the higher stages you can reach. Bonuses of the same kind add up; different kinds multiply."],sel:"#sGps"},
  {t:["💪 강화","💪 Upgrade"],b:["골드로 공격력·체력·속도·치명타를 올려요. 골드가 모이면 가장 먼저 여기부터 눌러요! x1 · x10 · MAX로 한꺼번에 올릴 수 있어요.","Spend gold on Attack, HP, Speed and Crit. Spend your gold here first! Use x1 · x10 · MAX to buy in bulk."],tab:0,sel:'.tab[data-t="0"]'},
- {t:["✨ 스킬","✨ Skills"],b:["직업마다 다른 스킬이 있어요. 아이콘을 누르면 발동하고, <b>자동 ON</b>이면 쿨타임마다 알아서 써요. 스킬은 코인으로 사고 강화할 수 있어요.","Each class has different skills. Tap an icon to cast; with <b>Auto ON</b> they fire at cooldown. Buy and upgrade skills with coins."],tab:1,sel:'.tab[data-t="1"]'},
+ {t:["✨ 스킬","✨ Skills"],b:["직업마다 다른 스킬이 있어요. 아이콘을 누르면 발동하고, <b>자동 ON</b>이면 쿨타임마다 알아서 써요. 스킬은 골드로 사고 강화할 수 있어요.","Each class has different skills. Tap an icon to cast; with <b>Auto ON</b> they fire at cooldown. Buy and upgrade skills with gold."],tab:1,sel:'.tab[data-t="1"]'},
  {t:["🗡️ 장비","🗡️ Gear"],b:["💎보석으로 무기·투구·갑옷·신발을 뽑아요. 더 좋은 장비는 자동으로 장착되고, 같은 장비가 또 나오면 효과가 더 강해져요.","Draw weapons, helms, armor and boots with 💎 gems. Better gear equips automatically, and duplicates make it stronger."],tab:2,sel:'.tab[data-t="2"]'},
  {t:["🐾 펫","🐾 Pets"],b:["펫을 모으면 용사 옆에서 같이 싸우고 공격력·골드가 올라요.","Collect pets: they fight beside you and boost attack and gold."],tab:3,sel:'.tab[data-t="3"]'},
  {t:["🔥 환생","🔥 Rebirth"],b:["스테이지가 막히면 환생하세요! 스테이지·골드·강화는 처음으로 돌아가지만 <b>👻영혼</b>을 받아 영구적으로 강해지고, 환생할수록 새 직업이 열려요.","Stuck? Rebirth! Stage, gold and upgrades reset, but you earn <b>👻 souls</b> for permanent power, and new classes unlock as you rebirth."],tab:4,sel:'.tab[data-t="4"]'},
@@ -4407,15 +4410,18 @@ const ST=[
  {t:["💬 채팅","💬 Chat"],b:["다른 용사들과 이야기해요. 욕설·광고·개인정보는 금지예요.","Chat with other heroes. No profanity, ads or personal info."],tab:6,sel:'.tab[data-t="6"]'},
  {t:["🔷 아크 다이아","🔷 Ark Diamond"],b:["아주 귀한 재화예요! 환생·대련 승리·높은 스테이지 도달로 얻고, 아크 탭에서 영구 강화·펫·직업·장비로 바꿔요.","A very rare currency! Earn it from Rebirths, duel wins and reaching high stages, then spend it in the Ark tab on permanent upgrades, pets, classes and gear."],tab:7,sel:'.tab[data-t="7"]'},
  {t:["⚙️ 설정과 기프티콘","⚙️ Settings & coupons"],b:["설정에서 난이도·소리·언어를 바꾸고, 운영자가 보낸 🎫기프티콘은 보관함에서 볼 수 있어요. 쿠폰 번호도 여기서 등록해요.","Change difficulty, sound and language in Settings. 🎫 Gift coupons from the admin are in the box there, and you can register coupon codes too."],tab:4,sel:'#pg4'},
- {t:["🎉 준비 완료!","🎉 You're ready!"],b:["오른쪽 위 ❓ 버튼을 누르면 이 안내를 언제든 다시 볼 수 있어요. 즐거운 모험 되세요!","Tap the ❓ button at the top anytime to see this guide again. Have a great adventure!"],sel:""}
+ {t:["🎉 준비 완료!","🎉 You're ready!"],b:["오른쪽 위 ❓ 버튼을 누르면 이 안내를 언제든 다시 볼 수 있어요. 🔓 대련·채팅 탭은 스테이지 10부터, 🔷아크 탭은 환생하면 열려요. 즐거운 모험 되세요!","Tap the ❓ button at the top anytime to see this guide again. 🔓 The Duel and Chat tabs unlock at stage 10, and the 🔷 Ark tab after your first Rebirth. Have a great adventure!"],sel:""}
 ];
 let ov,i=0;
 const L=a=>a[EN()?1:0];
+const tabOk=t=>{try{const a=!!window.__adm||!!window.__noTut,b=S.best|0,r=S.rb|0;if(t===5||t===6)return a||b>=10||r>0;if(t===7)return a||(S.ark|0)>0||r>0||b>=200||!!S.arkM;return true}catch(e){return true}};
+window.__tabOk=tabOk;
+const stepOk=x=>x.tab==null||tabOk(x.tab);
 function ensure(){if(ov)return;ov=document.createElement("div");ov.id="tutOv";ov.style.cssText="position:fixed;inset:0;z-index:99997;display:none;pointer-events:auto";
  ov.innerHTML='<div id="tutHole" style="position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.72);border:2px solid #ffd54f;transition:all .25s;pointer-events:none"></div><div id="tutCard" style="position:fixed;left:12px;right:12px;background:#1a1730;border:2px solid #ffd54f;border-radius:16px;padding:14px;color:#fff;max-width:440px;margin:0 auto;box-shadow:0 8px 30px #000a"><div id="tutT" style="font-weight:900;font-size:17px;margin-bottom:6px"></div><div id="tutB" style="font-size:14px;line-height:1.5"></div><div style="display:flex;align-items:center;gap:6px;margin-top:12px"><small id="tutN" style="opacity:.7;flex:1"></small><button class="btn" id="tutSkip" style="width:auto;padding:6px 10px;background:#4b4770"></button><button class="btn" id="tutPrev" style="width:auto;padding:6px 10px"></button><button class="btn" id="tutNext" style="width:auto;padding:6px 14px"></button></div></div>';
  document.body.appendChild(ov);
- ov.querySelector("#tutSkip").onclick=end;ov.querySelector("#tutPrev").onclick=()=>show(i-1);ov.querySelector("#tutNext").onclick=()=>i>=ST.length-1?end():show(i+1)}
-function show(n){i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];ensure();ov.style.display="block";
+ ov.querySelector("#tutSkip").onclick=end;ov.querySelector("#tutPrev").onclick=()=>show(i-1,-1);ov.querySelector("#tutNext").onclick=()=>i>=ST.length-1?end():show(i+1,1)}
+function show(n,dir){n=Math.max(0,Math.min(ST.length-1,n));dir=dir||1;while(n>0&&n<ST.length-1&&!stepOk(ST[n]))n+=dir;i=n;const s=ST[i];ensure();ov.style.display="block";
  if(s.tab!=null){const t=document.querySelector('.tab[data-t="'+s.tab+'"]');if(t)t.click()}
  ov.querySelector("#tutT").textContent=L(s.t);ov.querySelector("#tutB").innerHTML=L(s.b);ov.querySelector("#tutN").textContent=(i+1)+" / "+ST.length;
  ov.querySelector("#tutSkip").textContent=EN()?"Skip":"건너뛰기";ov.querySelector("#tutPrev").textContent=EN()?"◀":"◀";ov.querySelector("#tutPrev").style.visibility=i?"visible":"hidden";ov.querySelector("#tutNext").textContent=i>=ST.length-1?(EN()?"Done":"완료"):(EN()?"Next ▶":"다음 ▶");
@@ -4425,6 +4431,8 @@ function show(n){i=Math.max(0,Math.min(ST.length-1,n));const s=ST[i];ensure();ov
   else{h.style.cssText+=";left:50%;top:40%;width:0;height:0";c.style.top="30%";c.style.bottom="auto"}},280)}
 function end(){if(ov)ov.style.display="none";try{S.tut=1;dirty=true;save()}catch(e){}try{document.querySelector('.tab[data-t="0"]').click()}catch(e){}}
 window.HeroTut={start:()=>show(0)};
+function vis(){[5,6,7].forEach(t=>{const b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.style.display=tabOk(t)?"":"none"});const c=document.getElementById("arkChip");if(c)c.style.display=tabOk(7)?"":"none"}
+vis();setInterval(vis,1000);
 document.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&(t.closest("#helpChip")||t.id==="tutBtn"))show(0)});
 setInterval(()=>{try{if(window.__noTut||!S||!S.cls||S.tut||(S.best|0)>3||(ov&&ov.style.display==="block"))return;const m=document.getElementById("clsModal"),l=document.getElementById("loginModal");if((m&&m.classList.contains("show"))||(l&&l.classList.contains("show")))return;show(0)}catch(e){}},2500);
 })();
