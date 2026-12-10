@@ -1080,13 +1080,13 @@ function calc(){
   const E={};SLOT_KEYS.forEach(k=>E[k]=slotEff(k));
   const rg=rageT>0,gd=goldT>0,rv=skVals(sid(5)),gv=skVals(sid(6));
   let pa=0,pg=0;PETS.forEach((p,i)=>{if(S.pets[i]){if(p.t==="atk")pa+=p.v;else pg+=p.v}});
-  const soul=1+S.soul*0.1,au=S.arkU||{},aA=1+0.05*(au.atk|0),aH=1+0.05*(au.hp|0),aG=1+0.05*(au.gold|0);
+  const soul=1+S.soul*0.1,au=S.arkU||{},aA=1+0.05*(au.atk|0),aH=1+0.05*(au.hp|0),aG=1+0.05*(au.gold|0),aS=1+0.02*(au.spd|0);
   return{
     atk:10*(1+(S.lv.atk-1)*0.6)*(1+E.w)*(1+pa)*soul*aA*CM[S.cls||"war"].a*(rg?rv.atk:1)*(evOn("atk2")?2:1),
     maxHp:100*(1+(S.lv.hp-1)*0.5)*(1+E.a)*soul*aH*CM[S.cls||"war"].h,
-    aspd:Math.min(6,(1+(S.lv.spd-1)*0.03+E.b)*CM[S.cls||"war"].s*(rg?1.5:1)),
-    crit:Math.min(0.9,0.05+(S.lv.crit-1)*0.01+E.h+CM[S.cls||"war"].c),
-    cdmg:S.cls==="asn"?3.5:S.cls==="sam"?3:2,
+    aspd:Math.min(6,(1+(S.lv.spd-1)*0.03+E.b)*aS*CM[S.cls||"war"].s*(rg?1.5:1)),
+    crit:Math.min(0.9,0.05+(S.lv.crit-1)*0.01+E.h+CM[S.cls||"war"].c+0.01*(au.crit|0)),
+    cdmg:(S.cls==="asn"?3.5:S.cls==="sam"?3:2)*(1+0.1*(au.cd|0)),
     goldMul:(1+pg)*soul*aG*(gd?gv.gold:1)*(S.cls==="beg"?2:S.cls==="pir"?1.5:1)*(evOn("coin3")?3:1),
   };
 }
@@ -3728,15 +3728,20 @@ pvInit();
 function arkAdd(n){S.ark=(S.ark|0)+n;dirty=true;arkUpd();if(n>0)toast("🔷 아크 다이아 +"+n)}
 function arkUpd(){const n=S.ark|0;["arkN","arkTop","arkB"].forEach(id=>{const e=$(id);if(e)e.textContent=n})}
 setInterval(()=>{try{if(!S||S.best==null||window.__noSave)return;S.arkM=S.arkM|0;let m=S.arkM;while(m+200<=S.best){m+=200;arkAdd(1)}if(m!==S.arkM){S.arkM=m;save()}}catch(e){}},2000);
-const ARKU=[["atk","⚔️ 공격력","+5%"],["hp","❤️ 체력","+5%"],["gold","💰 골드 획득","+5%"]];
+const ARKU=[["atk","⚔️ 공격력","+5%",5,20],["hp","❤️ 체력","+5%",5,20],["gold","💰 골드 획득","+5%",5,20],["crit","🎯 치명타 확률","+1%p",1,10,2],["cd","💥 치명타 피해","+10%",10,10,2],["spd","⏱️ 공격 속도","+2%",2,10,2]];
 function arkShop(){const ov=$("pg7");
- const au=S.arkU=S.arkU||{},cost=k=>1+Math.floor((au[k]|0)/3),MAX=20;
- const rows=ARKU.map(([k,n,d])=>{const lv=au[k]|0;return '<div class="row"><div class="tx"><b>'+n+' Lv.'+lv+'/'+MAX+'</b><small>영구 '+d+' (현재 +'+lv*5+'%)</small></div><button class="btn" data-ak="'+k+'"'+(lv>=MAX?' disabled':'')+'>🔷 '+(lv>=MAX?"MAX":cost(k))+'</button></div>'}).join("");
- ov.innerHTML='<div class="note" style="margin-top:0;text-align:center;font-size:15px">🔷 아크 다이아 <b id="arkB" style="font-size:22px">'+(S.ark|0)+'</b> 개</div>'+rows+'<div class="row"><div class="tx"><b>🐾 랜덤 펫</b><small>없는 펫 하나를 받아요</small></div><button class="btn" data-ak="pet">🔷 3</button></div><div class="row"><div class="tx"><b>🧙 랜덤 직업 해금</b><small>잠긴 직업 하나를 열어요</small></div><button class="btn" data-ak="cls">🔷 5</button></div><div class="note">얻는 법: 아주 귀해요! 환생 +1 · 대련 10승마다 +1 · 200스테이지마다 +1(처음 도달 시) · 운영자 선물</div>';
- ov.onclick=e=>{const b=e.target.closest("[data-ak]");if(!b)return;const k=b.dataset.ak;let c=k==="pet"?3:k==="cls"?5:cost(k);if((S.ark|0)<c)return toast("아크 다이아가 부족해요");
+ const au=S.arkU=S.arkU||{},cost=k=>{const r=ARKU.find(x=>x[0]===k);return (r[5]||1)+Math.floor((au[k]|0)/3)};
+ const rows=ARKU.map(([k,n,d,u,MAX])=>{const lv=au[k]|0;return '<div class="row"><div class="tx"><b>'+n+' Lv.'+lv+'/'+MAX+'</b><small>영구 '+d+' (현재 +'+lv*u+(d.includes("%p")?"%p":"%")+')</small></div><button class="btn" data-ak="'+k+'"'+(lv>=MAX?' disabled':'')+'>🔷 '+(lv>=MAX?"MAX":cost(k))+'</button></div>'}).join("");
+ const SH=[["pet","🐾","랜덤 펫","없는 펫 하나를 받아요",3],["cls","🧙","랜덤 직업 해금","잠긴 직업 하나를 열어요",5],["box","🗡️","랜덤 장비 상자","상위 등급 장비 1개 (겹치면 강화)",2],["gem","💎","다이아 100개","다이아 100개로 바꿔요 (반복 가능)",1],["gld","💰","골드 보따리","지금 수입 기준 10분 치 골드",1],["soul","👻","영혼 1개","영혼 +1 (공격력·골드 +10% 영구)",8]];
+ ov.innerHTML='<div class="note" style="margin-top:0;text-align:center;font-size:15px">🔷 아크 다이아 <b id="arkB" style="font-size:22px">'+(S.ark|0)+'</b> 개</div><div class="note" style="margin:6px 0">📈 영구 강화</div>'+rows+'<div class="note" style="margin:6px 0">🛍️ 교환</div>'+SH.map(x=>'<div class="row"><div class="tx"><b>'+x[1]+' '+x[2]+'</b><small>'+x[3]+'</small></div><button class="btn" data-ak="'+x[0]+'">🔷 '+x[4]+'</button></div>').join("")+'<div class="note">얻는 법: 아주 귀해요! 환생 +1 · 대련 10승마다 +1 · 200스테이지마다 +1(처음 도달 시) · 운영자 선물</div>';
+ ov.onclick=e=>{const b=e.target.closest("[data-ak]");if(!b)return;const k=b.dataset.ak,sh=SH.find(x=>x[0]===k);let c=sh?sh[4]:cost(k);if((S.ark|0)<c)return toast("아크 다이아가 부족해요");
   if(k==="pet"){const L=PETS.map((_,i)=>i).filter(i=>!S.pets[i]);if(!L.length)return toast("펫을 다 모았어요");const i=L[Math.random()*L.length|0];S.pets[i]=1;toast("🐾 "+PETS[i].e+" "+PETS[i].n+" 획득!")}
   else if(k==="cls"){const L=Object.keys(CLS).filter(x=>!S.cu[x]);if(!L.length)return toast("모든 직업이 열려 있어요");const x=L[Math.random()*L.length|0];S.cu[x]=true;toast("🧙 "+CLS[x].n+" 직업 해금!")}
-  else{if((au[k]|0)>=MAX)return;au[k]=(au[k]|0)+1}
+  else if(k==="box"){const sk=SLOT_KEYS[Math.random()*SLOT_KEYS.length|0],n=SLOTS[sk].items.length,lo=Math.floor(n*0.5),ii=lo+Math.floor(Math.random()*(n-lo));addItem(sk,ii);toast("🗡️ "+SLOTS[sk].items[ii][0]+" 획득!")}
+  else if(k==="gem"){S.gems+=100;toast("💎 +100")}
+  else if(k==="gld"){const g=Math.max(1000,(S.gps||0)*600);S.gold+=g;S.earned=(S.earned||0)+g;toast("💰 +"+fmt(g))}
+  else if(k==="soul"){S.soul+=1;toast("👻 영혼 +1")}
+  else{const r=ARKU.find(x=>x[0]===k);if((au[k]|0)>=r[4])return;au[k]=(au[k]|0)+1}
   S.ark-=c;dirty=true;refreshUI();save();arkUpd();arkShop()}}
 document.addEventListener("click",e=>{if(e.target&&(e.target.id==="arkBtn"||e.target.closest("#arkChip")))document.querySelector('.tab[data-t="7"]').click()});
 setTimeout(arkUpd,800);
@@ -4327,7 +4332,7 @@ const api={login,logout,pushSoon:()=>push(false),push,pvp:PV,chat:CH,deleteMine,
 </script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
 /* 버전 + 자동 업데이트: 새 버전이 올라오면 알려 주고 적용해요 (itch.io에 올린 파일도 최신 버전을 받아와요) */
-const GAME_VER="2026.12.09-i";
+const GAME_VER="2026.12.10-a";
 (()=>{
   const el=$=>document.getElementById($);
   const tag=document.createElement("div");tag.id="verTag";tag.textContent="v"+GAME_VER;
