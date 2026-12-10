@@ -101,7 +101,7 @@
       ],
       "$uid": {
         ".write": "auth != null && ((auth.uid === $uid && !root.child('heroIdleBans/' + $uid).exists()) || root.child('brainRpgAdmins/' + auth.uid).exists())",
-        ".validate": "!newData.exists() || (newData.hasChildren(['name','rp']) && newData.child('rp').isNumber() && newData.child('rp').val() >= 0 && newData.child('rp').val() < 100000 && newData.child('name').isString() && newData.child('name').val().length < 20)"
+        ".validate": "!newData.exists() || (newData.hasChildren(['name','rp']) && newData.child('rp').isNumber() && newData.child('rp').val() >= 0 && newData.child('rp').val() < 100000 && newData.child('t').isNumber() && (newData.child('t').val() === data.child('t').val() || (newData.child('t').val() >= now - 600000 && newData.child('t').val() <= now + 600000)) && (data.exists() || newData.child('rp').val() <= 1000) && (!data.exists() || !data.child('rp').isNumber() || newData.child('rp').val() <= data.child('rp').val() + 60) && (!data.exists() || !data.child('t').isNumber() || !data.child('rp').isNumber() || newData.child('rp').val() <= data.child('rp').val() || newData.child('t').val() >= data.child('t').val() + 10000) && newData.child('name').isString() && newData.child('name').val().length < 20)"
       }
     },
     "heroIdleQueue": {
