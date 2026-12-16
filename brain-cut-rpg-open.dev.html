@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0614;color:#fff;fon
 #quest{padding:8px 12px;font-size:13px;line-height:1.5;pointer-events:auto}#quest .q{cursor:pointer;border-radius:8px;padding:3px 5px;margin:0 -5px 5px}#quest .q small{opacity:.7;font-size:10px}#quest .q.g{background:rgba(124,240,255,.18);outline:1px solid rgba(124,240,255,.6)}
 #gdist{padding:5px 10px;font-size:12px;color:#7cf0ff;cursor:pointer;pointer-events:auto;display:none}
 #quest .q{margin-bottom:5px}#quest .q:last-child{margin:0}
-#quest b{color:var(--yel)}
+#quest b{color:var(--yel)}#pty{line-height:1.4;pointer-events:none}#pty small{opacity:.7;font-size:10px}#pty .pm{display:flex;align-items:center;gap:4px;font-size:11px}#pty i{display:inline-block;width:46px;height:5px;background:#402030;border-radius:3px;overflow:hidden;margin-left:auto}#pty u{display:block;height:100%;background:#4cff8a}
 #hud{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(340px,calc(100vw - 380px));min-width:230px;padding:8px 12px}
 @media(max-width:760px){#hud,#hudmini{position:static!important;transform:none!important;left:auto!important;top:auto!important;width:auto!important;min-width:0!important}#qbtn,#who{padding:0 8px!important;font-size:11px!important}#who{max-width:60px!important}}
 .hrow{display:flex;align-items:center;gap:8px}
@@ -120,14 +120,14 @@ button:hover:not(:disabled){filter:brightness(1.25)}button:active:not(:disabled)
 <div class="vig"></div><div id="danger"></div>
 <div id="ebars"></div>
 <div id="wui" style="display:none">
-  <div id="tl"><div class="glass pill" id="stage">-</div><div class="glass" id="quest"></div><div class="glass" id="gdist"></div><div class="glass" id="s2btn" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:none;place-items:center;justify-content:center;pointer-events:auto;;font-size:12px;white-space:nowrap;border-color:#ff7a93;color:#ffd0da;animation:pu .7s infinite alternate">🌑 시즌 2</div></div>
+  <div id="tl"><div class="glass pill" id="stage">-</div><div class="glass" id="pty" style="display:none;padding:5px 9px;font-size:12px"></div><div class="glass" id="quest"></div><div class="glass" id="gdist"></div><div class="glass" id="s2btn" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:none;place-items:center;justify-content:center;pointer-events:auto;;font-size:12px;white-space:nowrap;border-color:#ff7a93;color:#ffd0da;animation:pu .7s infinite alternate">🌑 시즌 2</div></div>
   <div class="glass" id="hudmini">Lv.1</div>
   <div class="glass" id="hud"><button id="hudx" title="닫기">✕</button>
     <div class="hrow"><div id="lv">Lv.1</div><div class="bar"><i class="hp" id="ph" style="width:100%"></i><span id="phn"></span></div><div id="gold">💰0</div></div>
     <div class="bar thin"><i class="xp" id="xpb" style="width:0%"></i></div>
     <div class="gauge"><span>뇌절</span><div class="pips" id="pips"></div></div>
   </div>
-  <div id="tr"><div style="display:flex;gap:6px"><div class="glass" id="bagb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px;white-space:nowrap">🎒 가방</div><div class="glass" id="admb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:none;place-items:center;font-size:12px;white-space:nowrap;border-color:#ffd84d">🛠 관리자</div><div class="glass" id="viewb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px">👁 보기</div><div class="glass" id="qbtn" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px">화질</div><div class="glass" id="who" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px;white-space:nowrap;max-width:110px;overflow:hidden">🚪</div><div class="glass" id="mute" style="pointer-events:auto">🔊</div></div><canvas id="mm" class="glass" width="112" height="112"></canvas><div class="glass pill" id="pkb" style="pointer-events:auto;cursor:pointer;font-size:12px;text-align:center">🕊️ PK OFF</div><div class="glass pill" id="clock" style="font-size:12px"></div></div>
+  <div id="tr"><div style="display:flex;gap:6px"><div class="glass" id="ptb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px;white-space:nowrap">👥 파티</div><div class="glass" id="bagb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px;white-space:nowrap">🎒 가방</div><div class="glass" id="admb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:none;place-items:center;font-size:12px;white-space:nowrap;border-color:#ffd84d">🛠 관리자</div><div class="glass" id="viewb" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px">👁 보기</div><div class="glass" id="qbtn" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px">화질</div><div class="glass" id="who" style="pointer-events:auto;cursor:pointer;padding:0 10px;height:34px;display:grid;place-items:center;font-size:12px;white-space:nowrap;max-width:110px;overflow:hidden">🚪</div><div class="glass" id="mute" style="pointer-events:auto">🔊</div></div><canvas id="mm" class="glass" width="112" height="112"></canvas><div class="glass pill" id="pkb" style="pointer-events:auto;cursor:pointer;font-size:12px;text-align:center">🕊️ PK OFF</div><div class="glass pill" id="clock" style="font-size:12px"></div></div>
   <div class="glass" id="evb" style="position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%);padding:5px 14px;font-size:13px;display:none;border-color:#ffd84d;color:#ffe9a0;white-space:nowrap;z-index:3"></div>
   <div class="glass" id="boss"><div class="nm"><b id="bn">-</b><i id="bt" style="font-style:normal;color:var(--yel);font-size:12px"></i></div><div class="bar"><i class="he" id="bh" style="width:100%"></i></div></div>
   <div class="glass" id="viewm"></div>
@@ -676,6 +676,41 @@ const innkeeper=mkNPC(9,-4.8,{name:'여관 주인',robe:0x9a4a6a,hair:0x3a2020,s
 const kid=mkNPC(3.2,3.5,{name:'철수',robe:0xffd04d,pants:0x3a5a9a,hair:0x221510,s:.7});
 const smith=mkNPC(8,-13.6,{name:'무기상인',robe:0x6a4a3a,belt:0x222222,hair:0x222222,brows:1,s:1.1});
 const granny=mkNPC(-11,5.5,{name:'순자 할머니',robe:0xb8a0d8,hair:0xdddddd,brows:1,s:.95,cane:true});
+
+/* ================= EXTRA QUEST NPCS ================= */
+const NQ=[
+ {id:'hunter',name:'사냥꾼 박',t:'사냥꾼의 부탁',x:-15,z:-12,look:{robe:0x3a6a3a,belt:0x6a4a22,hair:0x2a1a10,brows:1,s:1.05},type:'kill',en:9,need:4,gold:150,pots:3,xp:90,
+  ask:['어이, 용사 양반! 요즘 산 늑대가 마을 근처까지 내려와서 걱정이야.','늑대 4마리만 잡아 주게. 잡아 주게... 잡아 주게... 아, 나도 말이 길어졌군.'],hint:'산 늑대는 마을 바깥 산길에 있어. 떼로 오니 조심하게!',done:['오오, 대단하군! 이제 양들이 안심하겠어.','이건 사례일세. 받아 주게!'],idle:['늑대 가죽 장갑이 인기라던데... 아, 아니야.']},
+ {id:'guard',name:'경비병 강철',t:'경비병의 순찰',x:12,z:8,look:{robe:0x7a7a88,belt:0xffd04d,hair:0x222222,brows:1,s:1.1},type:'kill',en:1,need:8,gold:220,pots:2,xp:120,
+  ask:['멈춰! ...아, 용사님이시군요. 실례했습니다.','읽씹 고블린들이 자꾸 "1"을 보내서 순찰에 방해가 됩니다.','8마리만 처치해 주실 수 있겠습니까? 답장은 제가 대신... 아니, 처치만 해 주십시오.'],hint:'읽씹 고블린은 마을 바깥 들판에 많습니다. 1이 안 사라진다고 울고 있을 겁니다.',done:['훌륭합니다! 마을이 한결 조용해졌습니다.','이건 경비대의 사례입니다!'],idle:['충성! 오늘도 읽씹 없는 하루입니다.']},
+ {id:'peddler',name:'행상 만복이',t:'만복이의 장사',x:-4,z:-14,look:{robe:0xc87a2a,belt:0x3a2a10,hair:0x553322,s:.95,hat:'straw'},type:'item',item:'jelly',need:5,gold:260,pots:3,xp:110,
+  ask:['어서 오세요, 어서 오세요, 어서 오세요! 만복이 상회입니다!','제가 눈물 젤리 젤리빵을 만들고 싶은데요, 눈물 젤리 5개가 필요해요!','눈물 슬라임이 가끔 떨어뜨립니다. 가져오시면 후하게 쳐 드릴게요!'],hint:'눈물 슬라임을 잡으면 가끔 나와요. 5개요, 5개!',done:['오오오! 이 투명한 눈물... 이 쫄깃한 탄력!','약속한 대로 후하게 드립니다. 또 오세요!'],idle:['젤리빵 대박 나면 용사님께 한 개 드릴게요!']},
+ {id:'post',name:'우체부 총알',t:'급한 편지 배달',x:-9,z:11,look:{robe:0x2a5aa8,belt:0xffffff,hair:0x331a10,s:.9},type:'deliver',to:'tundra',need:1,gold:300,pots:2,xp:150,
+  ask:['헉헉... 용사님! 이 편지를 서쪽 툰드라 야영지의 모험가 아저씨께 전해 주세요!','저는 발이 빠르지만 눈밭에서는... 눈밭에서는... 눈밭에서는 미끄러져서요.','전해 주시고 돌아와서 말해 주시면 수고비를 드릴게요!'],hint:'서쪽 툰드라 야영지(순간이동 지점 근처)의 모험가 아저씨께 편지를 전해 주세요!',done:['전해 주셨다고요?! 와아, 정말 감사합니다!','약속한 수고비예요. 총알 배송 만족도 5점!'],recv:['응? 마을 우체부가 보낸 편지라고? 어디 보자...','"답장은 안 하셔도 됩니다. 읽씹은 괜찮습니다."... 이 녀석, 센스 있군.','고맙네, 용사! 우체부에게 잘 전했다고 말해 주게.'],idle:['편지 배달원들은 항상 바쁘지.']},
+ {id:'tundra',name:'모험가 얼음곰',t:'설원 늑대 사냥',x:-97,z:19,look:{robe:0x5a6a8a,belt:0xcfe6ff,hair:0xdddddd,brows:1,s:1.1},type:'kill',en:12,need:5,gold:500,pots:4,xp:400,
+  ask:['후... 이 추위 속에서 야영을 하는 건 쉽지 않군.','설원 늑대 5마리만 정리해 주면 야영지가 훨씬 안전해질 걸세.','춥다 춥다 춥다... 아니, 이건 늑대 흉내라네.'],hint:'설원 늑대는 야영지 동쪽의 눈밭에 많아. 얼지 않게 조심하게!',done:['역시 용사야! 야영지가 훨씬 조용해졌어.','이건 사례일세. 꼭 받아 주게.'],idle:['눈보라 속에서도 불은 꺼지지 않지.']},
+ {id:'fisher',name:'낚시꾼 월척',t:'월척의 소원',x:106,z:19,look:{robe:0x2a8a9a,belt:0xe5c46b,hair:0x553322,hat:'straw',s:1},type:'kill',en:17,need:5,gold:500,pots:4,xp:420,
+  ask:['낚시는 인내심이야... 그런데 요즘은 물고기보다 이상한 것들이 더 잘 낚이네.','부두 근처를 어슬렁거리는 놈들 5마리만 처치해 주지 않겠나?','월척... 월척... 월척을 낚으려면 조용해야 하거든.'],hint:'부두 주변에서 그 녀석들이 낚싯줄을 엉키게 한다네!',done:['후우, 이제 낚싯줄이 안 엉키겠군!','사례로 이걸 받아 주게. 월척이다!'],idle:['오늘도 월척은 없지만... 괜찮아.']},
+ {id:'smithS',name:'용암 대장장이 불꽃',t:'불꽃의 의뢰',x:28,z:107,look:{robe:0x8a2a1a,belt:0xffb84d,hair:0x222222,brows:1,s:1.15},type:'kill',en:22,need:5,gold:550,pots:5,xp:480,
+  ask:['으하하! 불의 땅의 대장장이 불꽃이다! 땀은 용암이 되고 눈물은 증기가 되지!','내 망치질 소리에 화가 난 놈들이 자꾸 몰려와서 일이 안 돼!','5마리만 쓸어 주게. 보답은 두둑이 하지!'],hint:'남쪽 불의 땅 몬스터들이다. 열기에 지치면 물약을 마셔라!',done:['하하하! 시원하게 처리했구나!','대장장이의 감사 인사다. 받아라!'],idle:['불이 약해지면 마음도 약해지는 법이다.']},
+];
+const NQN=new Map();
+for(const q of NQ){q.n=mkNPC(q.x,q.z,Object.assign({name:q.name},q.look));NQN.set(q.n,q)}
+NQ.byId=id=>NQ.find(q=>q.id===id);
+const nqState=q=>SQ[q.id]||'none';
+function nqProg(q){return q.type==='kill'?`${Math.min(q.need,SQ[q.id+'p']|0)}/${q.need}`:q.type==='item'?`${Math.min(q.need,G[q.item]|0)}/${q.need}`:((SQ[q.id+'p']|0)>=1?'전달 완료':'미전달')}
+function nqDone(q){return q.type==='kill'?(SQ[q.id+'p']|0)>=q.need:q.type==='item'?(G[q.item]|0)>=q.need:(SQ[q.id+'p']|0)>=1}
+function nqLabel(q){return q.type==='kill'?`${ENEMIES[q.en].n} 처치`:q.type==='item'?'눈물 젤리':`편지 → ${NQ.byId(q.to).name}`}
+async function talkNQ(q){const mul=SEASON===2?3:1;
+ for(const g of NQ){if(g.type==='deliver'&&g.to===q.id&&nqState(g)==='active'&&!nqDone(g)){await dialogue(q.name,g.recv);SQ[g.id+'p']=1;SFX.win();toast('✉️ 편지 전달 완료! '+g.name+'에게 돌아가자');updateQuestUI();return}}
+ const st=nqState(q);
+ if(st==='none'){await dialogue(q.name,q.ask);SQ[q.id]='active';SQ[q.id+'p']=0;SFX.win();toast('퀘스트 수락: '+q.t);updateQuestUI();return}
+ if(st==='active'){if(!nqDone(q)){await dialogue(q.name,[q.hint,`(${nqLabel(q)} ${nqProg(q)})`]);return}
+  await dialogue(q.name,q.done);if(q.type==='item')G[q.item]-=q.need;SQ[q.id]='done';const gd=q.gold*mul;G.gold+=gd;G.pots+=q.pots;fxFloat('+'+gd+'G',heroHead(),'#ffd84d');gainXP(q.xp*mul);toast(`보상: 💰${gd} + 🧪물약 ${q.pots}개${mul>1?' (시즌2 ×3)':''}`);try{checkAch&&checkAch()}catch(e){}updateQuestUI();hud();return}
+ await dialogue(q.name,q.idle)}
+function nqKill(i){for(const q of NQ)if(q.type==='kill'&&nqState(q)==='active'&&q.en===i&&(SQ[q.id+'p']|0)<q.need){SQ[q.id+'p']=(SQ[q.id+'p']|0)+1;if(SQ[q.id+'p']>=q.need){setTimeout(()=>toast('퀘스트 목표 달성! '+q.name+'에게 돌아가자'),900);SFX.win()}updateQuestUI()}}
+function nqUI(){let h='';for(const q of NQ){const st=nqState(q),rdy=st==='active'&&nqDone(q);q.n.marker.visible=st==='none'||rdy;q.n.marker.material.map=rdy?markerTex.r:markerTex.q;q.n.marker.material.needsUpdate=true;if(st==='active')h+=`<div class="q${GU.on==='nq_'+q.id?' g':''}" data-g="nq_${q.id}">📝 ${q.t}<br>${rdy?'보고하러 가자 (<span style="color:#7cf0ff">?</span>)':nqLabel(q)+' <b>'+nqProg(q)+'</b>'}<br><small>📍 눌러서 길 안내</small></div>`}return h}
+function nqGuide(key){const q=NQ.byId(key.slice(3));if(!q)return{x:chief.x,z:chief.z,name:'이장님'};if(nqState(q)!=='active'||nqDone(q))return{x:q.n.x,z:q.n.z,name:q.name};if(q.type==='kill')return Object.assign({mon:1},monTarget(q.en));if(q.type==='item')return Object.assign({mon:1},monTarget(0));const t=NQ.byId(q.to).n;return{x:t.x,z:t.z,name:NQ.byId(q.to).name}}
 const ES=[
  {lv:1,hp:40,atk:7,spd:2.7,aggro:11,type:'melee',range:2.1,cd:1.5,xp:14,gold:[3,8],r:.85,def:0},
  {lv:3,hp:70,atk:9,spd:3.2,aggro:14,type:'proj',range:10,cd:2,xp:28,gold:[8,16],r:.7,def:2},
@@ -1325,7 +1360,7 @@ function pickup(o){SFX.ui();const p=heroHead();
  else if(o.kind==='gear'){addGear(o.val)}
  else if(o.kind==='jelly'){G.jelly++;fxFloat('눈물 젤리',p,'#7cffb0');updateQuestUI()}
  else{G.pots++;fxFloat('🧪 물약 +1',p,'#ff8aa0')}hud()}
-function gainXP(n){n=Math.max(1,Math.round(n*.6*(evMul('xp3')?3:1)));G.xp+=n;fxFloat('+'+n+' XP',heroHead().add(new THREE.Vector3(0,.6,0)),'#b78cff');while(G.xp>=need(G.lv)){G.xp-=need(G.lv);levelUp()}hud()}
+function gainXP(n){n=Math.max(1,Math.round(n*.6*(evMul('xp3')?3:1)*(1+.15*ptNear())));G.xp+=n;fxFloat('+'+n+' XP',heroHead().add(new THREE.Vector3(0,.6,0)),'#b78cff');while(G.xp>=need(G.lv)){G.xp-=need(G.lv);levelUp()}hud()}
 function levelUp(){G.lv++;G.max+=5;G.atk+=1;G.hp=G.max;SFX.win();bigText('LEVEL UP!',1,false);ring(hero.position,{color:0xffd84d,max:10,life:1,y:.1});ring(hero.position,{color:0xffffff,max:6,life:.8,y:.2});burst(heroHead(),{color:0xffd84d,n:100,speed:6,life:1.4,up:3});pillar(hero.position.x,hero.position.z,0xffd84d,{w:1.5,life:.9});sparks(heroHead(),{n:80,color:0xffd84d,speed:9,life:1.4,size:.45});lightPulse(0xffd84d,30,.7,heroHead());toast(`레벨 ${G.lv}! 공격력 +1, 최대 HP +5, HP 전부 회복`);if(G.lv===3)setTimeout(()=>toast('🔓 스킬1 해금! (F 키 / 주황 버튼)'),2400);if(G.lv===6)setTimeout(()=>toast('🔓 스킬2 해금! (G 키 / 주황 버튼)'),2400);if(G.lv===9)setTimeout(()=>toast('🔓 스킬3 해금! (H 키)'),2400);if(G.lv===12)setTimeout(()=>toast('🔓 스킬4 해금! (V 키)'),2400);if(G.lv===5&&G.job==='none')setTimeout(()=>toast('✨ 5레벨! 이제 직업을 가질 수 있다! 마을 북서쪽 전직관으로 가보자'),2500)}
 
 /* ================= QUESTS / SHOP ================= */
@@ -1358,16 +1393,17 @@ function bountyLeft(){return ZONES.filter(z=>!G.bd[z.b])}
 function guideTarget(key){
  if(key==='bounty'){let b=null,bd=1e9;for(const z of bountyLeft()){const d=Math.hypot(z.x-hero.position.x,z.z-hero.position.z);if(d<bd){bd=d;b=z}}return b?{x:b.x,z:b.z,name:b.n+' ('+ENEMIES[b.b].n+')'}:{x:chief.x,z:chief.z,name:'이장님'}}
  if(key==='main'){if(qi>=QUESTS.length||qstate!=='active')return{x:chief.x,z:chief.z,name:'이장님'};return monTarget(QUESTS[qi].en)}
+ if(key.startsWith('nq_'))return nqGuide(key);
  if(key==='kid'){if(SQ.kid==='none'||G.jelly>=3)return{x:kid.x,z:kid.z,name:'철수'};return monTarget(0)}
  let b=null,bd=1e9;if(SQ.granny==='none'||G.herb>=4)return{x:granny.x,z:granny.z,name:'순자 할머니'};for(const q of props)if(q.kind==='herb'&&q.alive){const d=Math.hypot(q.x-hero.position.x,q.z-hero.position.z);if(d<bd){bd=d;b=q}}return b?{x:b.x,z:b.z,name:'약초'}:{x:granny.x,z:granny.z,name:'순자 할머니'}}
 function updateGuide(){const a=GU.arrow,bm=GU.beam,gd=$('#gdist');if(GU.on==='bounty'&&!bountyLeft().length)GU.on=null;if(!GU.on||mode!=='world'){a.visible=false;bm.visible=false;gd.style.display='none';return}
  const tg=guideTarget(GU.on);GU.t=tg;const dx=tg.x-hero.position.x,dz=tg.z-hero.position.z,d=Math.hypot(dx,dz);
- if(d<6&&tg.name!==ENEMIES[0].n&&!(GU.on==='main'&&qstate==='active')&&tg.name!=='약초'){toast('📍 도착했어요!');GU.on=null;updateQuestUI();return}
+ if(d<6&&tg.name!==ENEMIES[0].n&&!(GU.on==='main'&&qstate==='active')&&tg.name!=='약초'&&!tg.mon){toast('📍 도착했어요!');GU.on=null;updateQuestUI();return}
  bm.visible=true;bm.position.set(tg.x,hgt(tg.x,tg.z)+35,tg.z);bm.material.uniforms.t.value=T;
  const hv=heroHead().add(new THREE.Vector3(0,.8,0));a.visible=true;a.position.copy(hv);const ph=toScreen(hv),pt=toScreen(new THREE.Vector3(tg.x,hgt(tg.x,tg.z)+2,tg.z));let ddx=pt.x-ph.x,ddy=pt.y-ph.y;if(pt.z>1){ddx=-ddx;ddy=-ddy}a.material.rotation=-Math.atan2(ddx,-ddy);a.scale.setScalar(.85+Math.sin(T*6)*.08);
  gd.style.display='';gd.textContent=`📍 ${tg.name} · ${Math.round(d)}m (눌러서 끄기)`}
 let qi=0,qstate='none',qprog=0;const SQ={kid:'none',granny:'none'};
-function onKill(i){if(qstate==='active'&&QUESTS[qi].en===i){qprog++;if(qprog>=QUESTS[qi].need){qstate='ready';setTimeout(()=>toast('퀘스트 목표 달성! 이장님에게 보고하세요'),900);SFX.win()}updateQuestUI()}}
+function onKill(i){nqKill(i);if(qstate==='active'&&QUESTS[qi].en===i){qprog++;if(qprog>=QUESTS[qi].need){qstate='ready';setTimeout(()=>toast('퀘스트 목표 달성! 이장님에게 보고하세요'),900);SFX.win()}updateQuestUI()}}
 function updateQuestUI(){const el=$('#quest');let h='';
  if(qi>=QUESTS.length)h+='<div class="q">📜 <b>모든 메인 퀘스트 완료!</b></div>';
  else{const q=QUESTS[qi];
@@ -1379,7 +1415,7 @@ function updateQuestUI(){const el=$('#quest');let h='';
  if(SEASON===2){const n=ZONES.length-bountyLeft().length;h+=`<div class="q${GU.on==='bounty'?' g':''}" data-g="bounty">🌑 분신 지역 보스 <b>${n}/${ZONES.length}</b><br><small>${n>=ZONES.length?'모두 처치!':'📍 눌러서 가장 가까운 지역 안내'}</small></div>`}
  if(SQ.kid==='active')h+=`<div class="q${GU.on==='kid'?' g':''}" data-g="kid">🟢 철수의 부탁<br>눈물 젤리 <b>${Math.min(3,G.jelly)}/3</b><br><small>📍 눌러서 길 안내</small></div>`;
  if(SQ.granny==='active')h+=`<div class="q${GU.on==='granny'?' g':''}" data-g="granny">🌿 할머니의 부탁<br>약초 <b>${Math.min(4,G.herb)}/4</b><br><small>📍 눌러서 길 안내</small></div>`;
- el.innerHTML=h;
+ h+=nqUI();el.innerHTML=h;
  kid.marker.visible=SQ.kid==='none'||(SQ.kid==='active'&&G.jelly>=3);granny.marker.visible=SQ.granny==='none'||(SQ.granny==='active'&&G.herb>=4);
  kid.marker.material.map=SQ.kid==='active'?markerTex.r:markerTex.q;granny.marker.material.map=SQ.granny==='active'?markerTex.r:markerTex.q;kid.marker.material.needsUpdate=granny.marker.material.needsUpdate=true}
 let dlgNext=null;
@@ -1416,6 +1452,7 @@ function openJobs(){return new Promise(res=>{mode='dialog';const s=$('#scr');con
  s.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const j=JL[b.dataset.i];if(j.k===G.job){toast('이미 그 직업입니다');return}if(G.gold<cost){toast('골드가 부족합니다');return}if(!adm)G.gold-=cost;applyJob(j.k);SFX.win();bigText('전직 완료!',1,false);burst(heroHead(),{color:0xb78cff,n:100,speed:6,life:1.3,up:3});ring(hero.position,{color:0x66ddff,max:8,life:1,y:.1});toast(`${j.n}(으)로 전직! ${curWeapon().n} 장착`);hud();s.className='';mode='world';res()});
  $('#shopx').onclick=()=>{SFX.ui();s.className='';mode='world';res()}})}
 async function talk(n){
+ if(NQN.has(n)){return talkNQ(NQN.get(n))}
  if(n.chief){tutEvent('talk');
   if(qi>=QUESTS.length){if(SEASON===1){const c=G.s1clear||cleared;await dialogue('이장님',['자네 덕분에 마을이 평화롭네.','평화... 평화... 평화... 아, 또 말이 길어졌군.',...(c?['그런데 말이야... 요즘 이상한 소문이 돌아. 자네가 뇌절 폭발로 만들어 낸 분신들 말일세...','자세한 이야기를 들어 보겠나? (시즌 2)']:[])]);if(c)await openSeason2()}else await dialogue('이장님',['복제 마왕까지 쓰러뜨리다니... 이제 정말 이 세계는 평화일세.','뇌절은... 적당히 하게나. 적당히... 적당히...']);return}
   const q=QUESTS[qi];
@@ -1445,7 +1482,7 @@ function interact(){if(mode!=='world'||!nearTarget)return;ac();SFX.ui();
 function openSeason2(){return new Promise(res=>{mode='dialog';const s=$('#scr');
  s.innerHTML=`<h2 class="ttl" style="font-size:clamp(40px,11vw,72px)">시즌 2</h2><div class="desc"><b>복제된 용사, 마왕이 되다</b><br>뇌절 폭발로 남겨진 수많은 분신이 마왕의 왕관에 반응해 하나로 뭉쳤다.<br>그것은 용사와 똑같은 얼굴, 똑같은 기술로 외친다.<br><b>"내가 진짜 용사다!"</b><br><br><b style="color:#ff7a93">몬스터와 수문장이 훨씬 강해집니다</b><br>(체력 약 2.6배 · 공격 2배 · 방어 1.6배 · 더 빠르고 더 오래 연타)<br>레벨 · 직업 · 장비는 그대로 유지돼요.</div><button class="go" id="s2go">시즌 2 시작</button><button id="s2no" style="pointer-events:auto">나중에</button>`;s.className='on';
  $('#s2go').onclick=()=>{SFX.ui();s.className='';startSeason2();res()};$('#s2no').onclick=()=>{SFX.ui();s.className='';mode='world';res()}})}
-function startSeason2(){G.season=2;SEASON=2;G.s1clear=true;G.bd={};qi=0;qstate='none';qprog=0;cleared=false;applySeason();G.hp=G.max;respawnHero();updateQuestUI();bigText('시즌 2',1,false);SFX.boom();screenFlash(.6,700);toast('🌑 시즌 2 시작! 이장님에게 말을 걸어 보세요');saveGame()}
+function startSeason2(){for(const q of NQ){SQ[q.id]='none';SQ[q.id+'p']=0}G.season=2;SEASON=2;G.s1clear=true;G.bd={};qi=0;qstate='none';qprog=0;cleared=false;applySeason();G.hp=G.max;respawnHero();updateQuestUI();bigText('시즌 2',1,false);SFX.boom();screenFlash(.6,700);toast('🌑 시즌 2 시작! 이장님에게 말을 걸어 보세요');saveGame()}
 function victory2(){if(cleared)return;cleared=true;SFX.win();bigText('SEASON 2 CLEAR!!',6);mode='dialog';const s=$('#scr');
  s.innerHTML=`<h2 class="ttl">시즌 2 CLEAR!</h2><div class="desc">복제 마왕이 무릎을 꿇었다.<br><b>"나는... 너였어. 너의 뇌절이 만든 너."</b><br>"뇌절의 끝은... 같은 말을 안 하는 거였군."<br>복제의 몸은 빛이 되어 용사에게 스며들었다.<br>세계는 다시 평화를 되찾았다. ...아마도.</div><button class="go" id="vback">계속 탐험하기</button>`;s.className='on';
  $('#vback').onclick=()=>{SFX.ui();s.className='';mode='world';updateQuestUI()}}
@@ -1498,11 +1535,11 @@ function presenceSetup(){const f=FB,D=f.D,u=f.auth.currentUser.uid;presOK=true;t
  return D.onValue(D.ref(f.db,'brainRpgLive'),sn=>{const v=sn.val()||{},now=Date.now();const seen=new Set();
   for(const[id,r]of Object.entries(v)){if(id===u||!r||now-(r.t||0)>25000||(r.s||1)!==SEASON)continue;seen.add(id);let e=REM.get(id);
    if(!e||e.job!==r.j){if(e){scene.remove(e.gh.g);disposeObj(e.gh.g)}if(!e&&REM.size>=15)continue;const gh=remoteBuild(r.j||'none'),tag=remoteTag(String(r.name||'?').slice(0,12),r.lv|0,r.j);tag.position.y=3.3;gh.g.add(tag);gh.g.position.set(r.x,hgt(r.x,r.z),r.z);e={gh,tag,job:r.j,tx:r.x,tz:r.z,lv:r.lv,name:r.name,id};e.px={remote:true,alive:false,id,g:gh.g,S:{r:.9,def:0},t:{s:1},b:{hy:2.6},name:r.name};REM.set(id,e)}
-   e.tx=r.x;e.tz=r.z;e.pk=!!r.pk;e.lv=r.lv;{const key=`${r.lv}|${r.pk?1:0}|${Math.round((r.h==null?100:r.h)/10)}`;if(e.key!==key){e.key=key;if(e.tag){e.gh.g.remove(e.tag);if(e.tag.material.map)e.tag.material.map.dispose();e.tag.material.dispose()}const nt=remoteTag(String(r.name||'?').slice(0,12),r.lv|0,r.j,r.pk,r.h==null?100:r.h);nt.position.y=3.3;e.gh.g.add(nt);e.tag=nt}}}
+   e.tx=r.x;e.tz=r.z;e.pk=!!r.pk;e.pt=String(r.pt||'');e.hp=r.h;e.lv=r.lv;{const key=`${r.lv}|${r.pk?1:0}|${Math.round((r.h==null?100:r.h)/10)}`;if(e.key!==key){e.key=key;if(e.tag){e.gh.g.remove(e.tag);if(e.tag.material.map)e.tag.material.map.dispose();e.tag.material.dispose()}const nt=remoteTag(String(r.name||'?').slice(0,12),r.lv|0,r.j,r.pk,r.h==null?100:r.h);nt.position.y=3.3;e.gh.g.add(nt);e.tag=nt}}}
   for(const[id,e]of REM)if(!seen.has(id)){scene.remove(e.gh.g);disposeObj(e.gh.g);REM.delete(id)}})}
 function updateRemote(dt){for(const e of REM.values()){const g=e.gh.g,dx=e.tx-g.position.x,dz=e.tz-g.position.z,d=Math.hypot(dx,dz);if(d>40){g.position.set(e.tx,hgt(e.tx,e.tz),e.tz)}else if(d>.05){const k=Math.min(1,dt*6);g.position.x+=dx*k;g.position.z+=dz*k;g.rotation.y+=angDiff(g.rotation.y,Math.atan2(dx,dz))*Math.min(1,dt*10);const sw=Math.sin(T*12)*.7;e.gh.legs[0].rotation.x=sw;e.gh.legs[1].rotation.x=-sw}else{e.gh.legs[0].rotation.x*=.8;e.gh.legs[1].rotation.x*=.8}g.position.y=hgt(g.position.x,g.position.z)}}
 let lastPres=null;
-function presencePush(){if(!cloudOn||!FB||!FB.auth.currentUser||banned||kicked||mode==='title')return;{const sig=Math.round(hero.position.x*2)+'|'+Math.round(hero.position.z*2)+'|'+(PK.on?1:0)+'|'+Math.round(G.hp/G.max*10)+'|'+G.lv+'|'+G.job+'|'+SEASON,now=Date.now();if(lastPres&&lastPres.sig===sig&&now-lastPres.t<9000)return;lastPres={sig,t:now}}const f=FB,D=f.D;D.set(D.ref(f.db,'brainRpgLive/'+f.auth.currentUser.uid),{name:String(who||'?').slice(0,12),v:BUILD,pk:PK.on?1:0,h:Math.max(0,Math.round(G.hp/G.max*100)),x:Math.round(hero.position.x*10)/10,z:Math.round(hero.position.z*10)/10,j:String(G.job||'none'),lv:G.lv|0,s:SEASON,t:Date.now()}).catch(()=>{})}
+function presencePush(){if(!cloudOn||!FB||!FB.auth.currentUser||banned||kicked||mode==='title')return;{const sig=Math.round(hero.position.x*2)+'|'+Math.round(hero.position.z*2)+'|'+(PK.on?1:0)+'|'+PT.code+'|'+Math.round(G.hp/G.max*10)+'|'+G.lv+'|'+G.job+'|'+SEASON,now=Date.now();if(lastPres&&lastPres.sig===sig&&now-lastPres.t<9000)return;lastPres={sig,t:now}}const f=FB,D=f.D;D.set(D.ref(f.db,'brainRpgLive/'+f.auth.currentUser.uid),{name:String(who||'?').slice(0,12),v:BUILD,pk:PK.on?1:0,pt:PT.code||'',h:Math.max(0,Math.round(G.hp/G.max*100)),x:Math.round(hero.position.x*10)/10,z:Math.round(hero.position.z*10)/10,j:String(G.job||'none'),lv:G.lv|0,s:SEASON,t:Date.now()}).catch(()=>{})}
 
 
 /* ===== PK (player vs player) ===== */
@@ -1601,9 +1638,35 @@ function checkAch(){G.ach=G.ach||{};for(const a of ACH){if(G.ach[a.id])continue;
 function openAch(){mode='dialog';bagOpen=true;const sc=$('#scr');G.ach=G.ach||{};const done=ACH.filter(a=>G.ach[a.id]).length;
  sc.innerHTML=`<h2 style="margin:0;font-family:'Black Han Sans',Jua,sans-serif;font-size:clamp(24px,6vw,34px);font-weight:400;color:#ffe9a0">🏆 업적 (${done}/${ACH.length})</h2><div class="glass" style="padding:10px;width:min(520px,94vw);max-height:64vh;overflow:auto;display:flex;flex-direction:column;gap:6px">${ACH.map(a=>{const[c,t]=a.p(),ok=!!G.ach[a.id];return `<div class="glass" style="padding:6px 10px;text-align:left;font-size:13px;${ok?'border-color:#ffd84d':'opacity:.8'}"><b>${ok?'✅':'⬜'} ${a.n}</b> <span style="opacity:.7">— ${a.d}</span><br><span style="opacity:.8">${ok?'달성!':Math.min(c,t)+' / '+t} · 보상 💰${a.g}${a.pot?' + 🧪'+a.pot:''}</span></div>`}).join('')}</div><button id="ax">돌아가기</button>`;sc.className='on';$('#ax').onclick=()=>{mode='world';openBag()}}
 
+
+/* ================= PARTY ================= */
+const PT={code:''};try{PT.code=(localStorage.getItem('brpgPT')||'').slice(0,6)}catch(e){}
+function ptMembers(){const o=[];if(!PT.code)return o;for(const e of REM.values())if(e.pt===PT.code)o.push(e);return o}
+function ptNear(){let n=0;if(!PT.code||mode==='title')return 0;for(const e of ptMembers()){if(Math.hypot(e.gh.g.position.x-hero.position.x,e.gh.g.position.z-hero.position.z)<50&&++n>=3)break}return n}
+function ptSet(c){PT.code=c;try{localStorage.setItem('brpgPT',c)}catch(e){}lastPres=null;try{presencePush()}catch(e){}partyUI()}
+function partyUI(){const el=$('#pty');if(!el)return;const ms=ptMembers();if(!PT.code){el.style.display='none';return}el.style.display='';
+ el.innerHTML=`👥 <b>파티 ${PT.code}</b> <small>(${ms.length+1}명 · 근처 동료 1명당 XP +15%)</small>`+ms.map(e=>`<div class="pm">${(JOBS.find(j=>j.k===e.job)||{i:'🙂'}).i} ${String(e.name||'?').replace(/</g,'&lt;')} Lv${e.lv|0}<i><u style="width:${Math.max(0,Math.min(100,e.hp==null?100:e.hp))}%"></u></i></div>`).join('')}
+function ptCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=a[Math.random()*a.length|0];return c}
+function openParty(){if(mode!=='world')return;mode='dialog';bagOpen=true;const sc=$('#scr');
+ const ms=ptMembers(),cl=()=>{bagOpen=false;sc.className='';mode='world'};
+ let h=`<h2 style="margin:0;font-family:'Black Han Sans',Jua,sans-serif;font-size:clamp(24px,6vw,34px);font-weight:400;color:#ffe9a0">👥 파티</h2><div class="glass" style="padding:12px;width:min(480px,94vw);display:flex;flex-direction:column;gap:8px;text-align:left;font-size:14px">`;
+ if(!cloudOn)h+=`<div>파티는 <b>클라우드 로그인</b> 상태에서만 만들 수 있어요.<br><small style="opacity:.7">같은 파티 코드를 입력한 유저끼리 서로 보이고, 근처에서 함께 싸우면 경험치 보너스를 받아요.</small></div>`;
+ else if(!PT.code)h+=`<div>같은 코드를 입력한 유저끼리 파티가 돼요. 근처(50m)에 동료가 있으면 사냥할 때 <b>동료 1명당 경험치 +15%</b> (최대 +45%)!</div><button class="go" id="ptnew" style="font-size:18px">🆕 새 파티 만들기</button><div style="display:flex;gap:6px"><input id="ptin" maxlength="6" placeholder="파티 코드" style="flex:1;font-size:18px;text-transform:uppercase;text-align:center;border-radius:10px;border:1px solid #888;background:#1a1030;color:#fff;padding:6px"><button class="go" id="ptjoin" style="font-size:16px;padding:6px 14px">참가</button></div>`;
+ else{h+=`<div style="text-align:center">파티 코드 <b style="font-size:30px;letter-spacing:4px;color:#ffd84d">${PT.code}</b><br><small style="opacity:.7">친구에게 이 코드를 알려 주세요</small></div>`;
+  h+=ms.length?ms.map((e,i)=>`<div class="glass" style="padding:6px 10px;display:flex;align-items:center;gap:8px">${(JOBS.find(j=>j.k===e.job)||{i:'🙂'}).i} <b>${String(e.name||'?').replace(/</g,'&lt;')}</b> Lv${e.lv|0} <span style="opacity:.7">${Math.round(Math.hypot(e.gh.g.position.x-hero.position.x,e.gh.g.position.z-hero.position.z))}m · HP ${e.hp==null?100:e.hp}%</span><button data-tp="${i}" style="margin-left:auto;padding:4px 10px">📍 이동</button></div>`).join(''):`<div style="opacity:.8;text-align:center">아직 접속 중인 동료가 없어요...</div>`;
+  h+=`<div style="display:flex;gap:6px"><button id="ptcopy" style="flex:1">📋 코드 복사</button><button id="ptleave" style="flex:1">🚪 파티 나가기</button></div>`}
+ h+=`</div><button id="ptx">돌아가기</button>`;sc.innerHTML=h;sc.className='on';
+ const g=id=>document.getElementById(id);g('ptx').onclick=()=>{SFX.ui();cl()};
+ if(g('ptnew'))g('ptnew').onclick=()=>{SFX.win();ptSet(ptCode());toast('👥 파티가 만들어졌어요! 코드를 친구에게 알려 주세요');cl()};
+ if(g('ptjoin'))g('ptjoin').onclick=()=>{const c=String(g('ptin').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c.length<3){toast('코드를 입력하세요');return}SFX.win();ptSet(c);toast('👥 파티 '+c+' 참가!');cl()};
+ if(g('ptleave'))g('ptleave').onclick=()=>{SFX.ui();ptSet('');toast('파티에서 나갔어요');cl()};
+ if(g('ptcopy'))g('ptcopy').onclick=()=>{try{navigator.clipboard.writeText(PT.code);toast('코드 복사됨: '+PT.code)}catch(e){toast('코드: '+PT.code)}};
+ sc.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const e=ms[+b.dataset.tp];if(!e)return;const x=e.gh.g.position.x+1.5,z=e.gh.g.position.z+1.5;hero.position.set(x,hgt(x,z),z);groundY=hgt(x,z);PA.iframes=1.5;cl();SFX.win();ring(hero.position,{color:0x66ddff,max:6,life:.8,y:.1});toast('📍 '+e.name+' 님 곁으로 이동!')})}
+setInterval(()=>{try{partyUI()}catch(e){}},1500);
+
 /* ================= ADMIN / EVENTS / BAN ================= */
 const SUPERMAIL="geab980ebaa85eca480@brainrpg.local";
-const BUILD=2026111901,TAG='r12 (메인주소·자동업데이트)';
+const BUILD=2026111901,TAG='r13 (파티·퀘스트NPC)';
 let kicked=false,CFG={};
 let banned=false,ADM={role:null},EVT={type:null,until:0,by:''},srvOff=0,unsubAll=[];
 const EVTS={xp3:{n:'경험치 3배',i:'📈'},gold3:{n:'골드 3배',i:'💰'},atk2:{n:'공격력 2배',i:'⚔️'},god:{n:'받는 피해 절반',i:'🛡️'}};
@@ -1757,7 +1820,7 @@ function applyView(){$('#hud').style.display=V.hud==='full'?'':'none';$('#hudmin
 function renderViewMenu(){const m=$('#viewm');m.innerHTML='<div class="t">화면에 보일 것</div>'+VROWS.map(r=>`<button data-k="${r[0]}">${r[1]}: <b>${r[3][V[r[0]]]}</b></button>`).join('')+'<button data-k="__all">🙈 전부 숨기기 / 🙉 전부 보기</button>';
  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='__all'){const anyOn=V.hud!=='off'||V.quest||V.mm||V.clock||V.hint||V.btns;Object.assign(V,anyOn?{hud:'off',quest:0,mm:0,clock:0,hint:0,btns:0}:{hud:'full',quest:1,mm:1,clock:1,hint:1,btns:1})}else{const r=VROWS.find(x=>x[0]===k),o=r[2];V[k]=o[(o.indexOf(V[k])+1)%o.length]}applyView()})}
 $('#pkb').onclick=()=>{if(mode==='world'){SFX.ui();togglePK()}};
-$('#bagb').onclick=()=>{if(mode==='world'){SFX.ui();openBag()}else if(bagOpen)closeBag()};
+$('#ptb').onclick=()=>{if(mode==='world'){SFX.ui();openParty()}else if(bagOpen){bagOpen=false;$('#scr').className='';mode='world'}};$('#bagb').onclick=()=>{if(mode==='world'){SFX.ui();openBag()}else if(bagOpen)closeBag()};
 $('#admb').onclick=()=>{if(mode==='world'){SFX.ui();openAdmin()}};
 $('#s2btn').onclick=()=>{if(mode==='world'){SFX.ui();openSeason2()}};
 $('#viewb').onclick=()=>{const m=$('#viewm');m.style.display=m.style.display==='flex'?'none':'flex'};
@@ -1843,7 +1906,7 @@ worldG.visible=true;camSmooth.set(-4+Math.sin(camYaw)*6,3,2+Math.cos(camYaw)*6);
 applySeason();updateQuestUI();updateEnv(.01);
 frame();title();
 const ld=$('#load');ld.style.opacity=0;setTimeout(()=>ld.remove(),700);
-window.__game={PETS,setPet,openPetShop,openAch,checkAch,makeGear,addGear,openBag,eqSum,dropItem,stats:()=>({fx:fxList.length,tw:tweens.length,pr:projs.length,hp:hprojs.length,dr:drops.length,rem:REM.size,sc:scene.children.length,tex:renderer.info.memory.textures,geo:renderer.info.memory.geometries,calls:renderer.info.render.calls,wm:wmons.length}),startSeason2,applyJob,setOutfit,setWeapon,hero,camera,G,PA,doAction,tp(x,z){hero.position.set(x,hgt(x,z),z)},talk,chief,get mode(){return mode},get qi(){return qi},get qprog(){return qprog},get qstate(){return qstate},get wmons(){return wmons},get tod(){return tod},setTod(v){tod=v},interact,get nearTarget(){return nearTarget}};
+window.__game={_cl:v=>{cloudOn=v},nqKill,nqDone,partyUI,gainXP,NQ,NQN,talkNQ,SQ,PT,ptSet,openParty,ptNear,REM,PETS,setPet,openPetShop,openAch,checkAch,makeGear,addGear,openBag,eqSum,dropItem,stats:()=>({fx:fxList.length,tw:tweens.length,pr:projs.length,hp:hprojs.length,dr:drops.length,rem:REM.size,sc:scene.children.length,tex:renderer.info.memory.textures,geo:renderer.info.memory.geometries,calls:renderer.info.render.calls,wm:wmons.length}),startSeason2,applyJob,setOutfit,setWeapon,hero,camera,G,PA,doAction,tp(x,z){hero.position.set(x,hgt(x,z),z)},talk,chief,get mode(){return mode},get qi(){return qi},get qprog(){return qprog},get qstate(){return qstate},get wmons(){return wmons},get tod(){return tod},setTod(v){tod=v},interact,get nearTarget(){return nearTarget}};
 </script>
 </body>
 </html>
