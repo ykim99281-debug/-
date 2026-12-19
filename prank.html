@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SYSTEM SCAN</title>
+<meta name="claude:search" content="A prank page that shows a fake phone home screen which appears to get hacked: apps open by themselves, settings switch on, a terminal floods with fake logs, then it reveals it was a joke. Nothing real is accessed or sent. Also called fake hacker screen or hacking simulator.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:#111;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none}
+  body{display:flex;align-items:center;justify-content:center}
+  #phone{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#000;color:#fff}
+  @media(min-width:520px){#phone{width:390px;height:800px;border-radius:38px;border:8px solid #222;box-shadow:0 0 40px #000}}
+
+  /* status bar */
+  #sb{position:absolute;top:0;left:0;right:0;height:28px;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:13px;font-weight:600;pointer-events:none;text-shadow:0 1px 3px #0008}
+  #sb .r{display:flex;gap:6px;align-items:center}
+  #batt{display:inline-block;width:24px;height:11px;border:1.5px solid #fff;border-radius:3px;position:relative}
+  #batt i{position:absolute;inset:1px;background:#fff;width:80%;border-radius:1px;transition:width .4s,background .4s}
+
+  /* home */
+  #home{position:absolute;inset:0;background:linear-gradient(160deg,#1e3c72,#6a3093 55%,#e96443);padding:60px 18px 18px;display:flex;flex-direction:column}
+  #hclock{text-align:center;margin-bottom:22px}
+  #hclock b{display:block;font-size:56px;font-weight:300}
+  #hclock span{font-size:14px;opacity:.85}
+  #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;flex:1;align-content:start}
+  .ic{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px}
+  .ic div{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 2px 6px #0006;transition:transform .15s}
+  .ic.hit div{transform:scale(1.3);filter:brightness(1.5)}
+  #dock{display:flex;justify-content:space-around;background:#fff3;backdrop-filter:blur(10px);border-radius:26px;padding:12px}
+  #dock .ic span{display:none}
+
+  /* notifications */
+  #notes{position:absolute;top:34px;left:8px;right:8px;z-index:60;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+  .note{background:#222e;backdrop-filter:blur(8px);border-radius:16px;padding:10px 12px;font-size:12.5px;animation:drop .35s;border:1px solid #fff2}
+  .note b{display:block;margin-bottom:2px}
+  .note.red{background:#7a0000ee}
+  @keyframes drop{from{transform:translateY(-60px);opacity:0}}
+
+  /* app windows */
+  .app{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;padding-top:34px;background:#111;animation:pop .25s}
+  .app.on{display:flex}
+  @keyframes pop{from{transform:scale(.7);opacity:0}}
+  .app h2{font-size:18px;padding:8px 16px 12px;border-bottom:1px solid #fff2}
+  /* settings */
+  .row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #fff1;font-size:15px}
+  .sw{width:46px;height:26px;border-radius:13px;background:#444;position:relative;transition:background .2s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+  .sw.on{background:#f33}.sw.on::after{left:23px}
+  /* chat */
+  #chat{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+  .b{max-width:78%;padding:9px 12px;border-radius:16px;font-size:14px;animation:pop .2s}
+  .b.in{background:#333;align-self:flex-start}.b.out{background:#2f7cff;align-self:flex-end}.b.bad{background:#a00}
+  /* gallery */
+  #gal{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px}
+  #gal div{aspect-ratio:1;position:relative;font-size:10px}
+  #gal div.up::after{content:"UPLOADING";position:absolute;inset:auto 0 0 0;background:#f33c;text-align:center;padding:2px}
+  /* camera */
+  #camv{flex:1;position:relative;background:#000}
+  #camv canvas{width:100%;height:100%}
+  #rec{position:absolute;top:10px;left:12px;color:#f33;font-weight:bold;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* hack layer */
+  #hack{position:absolute;inset:0;z-index:70;display:none;background:#000;color:#0f0;font-family:"Courier New",monospace}
+  #hack.on{display:block}
+  #rain{position:absolute;inset:0;opacity:.35}
+  #ui{position:absolute;inset:0;display:flex;flex-direction:column;padding:34px 8px 8px;gap:6px}
+  #top{display:flex;justify-content:space-between;font-size:10px;border-bottom:1px solid #0f03;padding-bottom:4px}
+  #top .w{color:#f33;animation:blink 1s steps(2) infinite}
+  #term{flex:1;overflow:hidden;font-size:11.5px;line-height:1.35;background:#000a;border:1px solid #0f03;padding:6px;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+  .l{white-space:pre-wrap;word-break:break-all}
+  .l.err{color:#f44}.l.ok{color:#5f5}.l.warn{color:#fa0}.l.dim{color:#0a0a}
+  #panels{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:28%}
+  .p{background:#000a;border:1px solid #0f03;padding:5px;font-size:10px;overflow:hidden}
+  .p h4{font-size:10px;color:#0ff;margin-bottom:3px}
+  #hex{line-height:1.25;color:#0c0}
+  .bar{margin:3px 0}.bar span{display:block;font-size:9px;color:#8f8}
+  .bar i{display:block;height:6px;background:#0f02;border:1px solid #0f05}
+  .bar b{display:block;height:100%;width:0;background:#0f0;box-shadow:0 0 6px #0f0}
+  #cmd{border-top:1px solid #0f03;padding-top:4px;font-size:12px}
+  #cmd::after{content:"█";animation:blink .8s steps(2) infinite}
+  #count{font-size:38px;color:#f33;text-shadow:0 0 12px #f00;text-align:center;display:none}
+
+  /* overlays */
+  #start,#end{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:40px 20px;background:#0008}
+  #start .t{font-size:15px;margin-bottom:16px}
+  button{background:#fff;color:#000;border:0;border-radius:24px;padding:14px 34px;font:inherit;font-size:16px;font-weight:600}
+  #end{display:none;z-index:120;justify-content:center;background:#000;color:#fff}
+  #endBig{font-size:30px;font-weight:bold;margin-bottom:14px}
+  #endSub{font-size:14px;line-height:1.7;color:#ccc;margin-bottom:20px}
+
+  #start{justify-content:center;background:#000;color:#0f0;font-family:"Courier New",monospace}
+  #start h1{font-size:22px;letter-spacing:3px;margin-bottom:14px;text-shadow:0 0 10px #0f0}
+  #start .t{font-size:12px;color:#0a0;margin-bottom:24px}
+  #start button{background:#000;color:#0f0;border:1px solid #0f0;border-radius:0;letter-spacing:2px}
+  .glitch{animation:gl .12s 8}
+  @keyframes gl{0%{transform:translate(0)}25%{transform:translate(-6px,3px) skewX(4deg);filter:hue-rotate(90deg)}50%{transform:translate(6px,-3px);filter:invert(1)}75%{transform:translate(-3px,-4px) skewX(-4deg)}100%{transform:none}}
+  .alarm #hack{animation:alarm .5s infinite}
+  @keyframes alarm{0%,100%{background:#300}50%{background:#000}}
+  .shake{animation:shake .08s infinite}
+  @keyframes shake{0%{transform:translate(2px,1px)}50%{transform:translate(-2px,-1px)}100%{transform:translate(1px,-2px)}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="sb"><span id="sbt">9:41</span><span class="r"><span>📶</span><span id="batt"><i></i></span></span></div>
+  <div id="notes"></div>
+
+  <div id="home">
+    <div id="hclock"><b id="hc">9:41</b><span id="hd"></span></div>
+    <div id="grid"></div>
+    <div id="dock"></div>
+  </div>
+
+  <div class="app" id="app-set"><h2>설정</h2><div id="setrows"></div></div>
+  <div class="app" id="app-msg"><h2>메시지 · 알 수 없음</h2><div id="chat"></div></div>
+  <div class="app" id="app-gal"><h2>사진</h2><div id="gal"></div></div>
+  <div class="app" id="app-cam"><div id="camv"><canvas id="cc"></canvas><div id="rec">● REC</div></div></div>
+
+  <div id="hack" class="on">
+    <canvas id="rain"></canvas>
+    <div id="ui">
+      <div id="top"><span id="clock">--:--:--</span><span class="w">● UNAUTHORIZED ACCESS</span><span id="netstat">NET --</span></div>
+      <div id="term"></div>
+      <div id="count"></div>
+      <div id="panels">
+        <div class="p"><h4>MEMORY DUMP</h4><div id="hex"></div></div>
+        <div class="p"><h4>PROGRESS</h4><div id="bars"></div></div>
+      </div>
+      <div id="cmd"></div>
+    </div>
+  </div>
+
+  <div id="start"><h1>SYSTEM&nbsp;SCAN</h1><div class="t">화면을 탭해서 시작</div><button id="go">[ START ]</button></div>
+  <div id="end"><div id="endBig"></div><div id="endSub"></div></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = a => a[rnd(0, a.length - 1)];
+  const hx = n => Array.from({length: n}, () => rnd(0, 255).toString(16).padStart(2, "0")).join("");
+  const ip = () => `${rnd(11,223)}.${rnd(0,255)}.${rnd(0,255)}.${rnd(1,254)}`;
+  const mac = () => Array.from({length: 6}, () => hx(1)).join(":").toUpperCase();
+  const phone = $("#phone");
+  let alive = true;
+
+  /* ---- 가짜 앱 아이콘 (실제 브랜드 아님) ---- */
+  const apps = [
+    ["전화","📞","#2ecc71"],["메시지","💬","#3498db"],["사진","🖼️","#e67e22"],["카메라","📷","#555"],
+    ["설정","⚙️","#7f8c8d"],["인터넷","🌐","#2980b9"],["메모","📝","#f1c40f"],["지도","🗺️","#27ae60"],
+    ["음악","🎵","#e74c3c"],["시계","⏰","#34495e"],["계산기","🧮","#8e44ad"],["날씨","⛅","#16a085"],
+    ["파일","📁","#d35400"],["달력","📅","#c0392b"],["연락처","👤","#1abc9c"],["지갑","💳","#2c3e50"]
+  ];
+  const iconEl = (n, e, c) => `<div class="ic" data-n="${n}"><div style="background:${c}">${e}</div><span>${n}</span></div>`;
+  $("#grid").innerHTML = apps.slice(0, 12).map(a => iconEl(...a)).join("");
+  $("#dock").innerHTML = apps.slice(12).map(a => iconEl(...a)).join("");
+  const icon = n => document.querySelector(`.ic[data-n="${n}"]`);
+
+  /* ---- 시계 / 배터리 ---- */
+  function tick() {
+    const d = new Date(), t = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0");
+    $("#sbt").textContent = t; $("#hc").textContent = t;
+    $("#hd").textContent = `${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+    $("#clock").textContent = d.toTimeString().slice(0, 8);
+  }
+  tick(); setInterval(tick, 1000);
+  const setBatt = (p, red) => { const i = $("#batt i"); i.style.width = p + "%"; i.style.background = red ? "#f33" : "#fff"; };
+
+  /* ---- 효과음/진동 ---- */
+  let ac;
+  function beep(f = 880, d = .06, v = .04) {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "square"; o.frequency.value = f; g.gain.value = v;
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch (_) {}
+  }
+  const vibe = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
+
+  /* ---- 알림 배너 ---- */
+  async function note(title, text, red) {
+    const n = document.createElement("div");
+    n.className = "note" + (red ? " red" : "");
+    n.innerHTML = `<b>${title}</b>${text}`;
+    $("#notes").appendChild(n); beep(red ? 300 : 700, .12, .06); vibe(red ? [80, 40, 80] : 50);
+    await sleep(100);
+    setTimeout(() => n.remove(), 3500);
+    while ($("#notes").children.length > 3) $("#notes").firstChild.remove();
+  }
+
+  /* ---- 앱 열기/닫기 ---- */
+  async function tap(name) { const e = icon(name); if (e) { e.classList.add("hit"); await sleep(260); e.classList.remove("hit"); } }
+  const open = id => { document.querySelectorAll(".app").forEach(a => a.classList.remove("on")); $("#" + id).classList.add("on"); };
+  const closeApps = () => document.querySelectorAll(".app").forEach(a => a.classList.remove("on"));
+
+  /* ---- 설정 앱: 스위치가 혼자 켜짐 ---- */
+  const sets = ["원격 관리","카메라 접근","마이크 접근","위치 추적","화면 녹화","키보드 입력 기록","보안 업데이트"];
+  $("#setrows").innerHTML = sets.map((s, i) => `<div class="row"><span>${s}</span><div class="sw ${i === 6 ? "on" : ""}" id="sw${i}"></div></div>`).join("");
+  async function settingsScene() {
+    await tap("설정"); open("app-set"); await sleep(700);
+    for (let i = 0; i < 6; i++) { $("#sw" + i).classList.add("on"); beep(500 + i * 90, .05); vibe(30); await sleep(420); }
+    $("#sw6").classList.remove("on"); beep(200, .2); await sleep(600);
+  }
+
+  /* ---- 메시지 앱 ---- */
+  async function msgScene() {
+    await tap("메시지"); open("app-msg"); const c = $("#chat"); c.innerHTML = "";
+    const say = async (t, cls) => { const b = document.createElement("div"); b.className = "b " + cls; b.textContent = t; c.appendChild(b); beep(cls === "in" ? 600 : 400, .04); await sleep(900); };
+    await say("지금 이 폰 누가 쓰고 있어?", "in");
+    await say("…내 폰인데?", "out");
+    await say("이제 아니야 😈", "bad");
+    await say("너 사진첩 잘 보고 있다", "bad");
+    await sleep(500);
+  }
+
+  /* ---- 사진 앱 ---- */
+  async function galScene() {
+    await tap("사진"); open("app-gal");
+    const g = $("#gal"); g.innerHTML = "";
+    for (let i = 0; i < 18; i++) {
+      const d = document.createElement("div");
+      d.style.background = `linear-gradient(${rnd(0,360)}deg,hsl(${rnd(0,360)},60%,45%),hsl(${rnd(0,360)},60%,25%))`;
+      g.appendChild(d);
+    }
+    await sleep(600);
+    const tiles = [...g.children];
+    for (const t of tiles.sort(() => Math.random() - .5)) { t.classList.add("up"); beep(900, .02, .02); await sleep(150); }
+    await sleep(400);
+  }
+
+  /* ---- 카메라 앱 (실제 카메라 X, 노이즈 화면) ---- */
+  async function camScene() {
+    await tap("카메라"); open("app-cam");
+    const cv = $("#cc"), x = cv.getContext("2d"); cv.width = 130; cv.height = 260;
+    let run = true;
+    (function draw() {
+      if (!run) return;
+      const im = x.createImageData(cv.width, cv.height);
+      for (let i = 0; i < im.data.length; i += 4) { const v = rnd(0, 90); im.data[i] = v * .4; im.data[i+1] = v; im.data[i+2] = v * .4; im.data[i+3] = 255; }
+      x.putImageData(im, 0, 0); x.fillStyle = "#0f06"; x.fillRect(0, (Date.now() / 8) % cv.height, cv.width, 3);
+      requestAnimationFrame(draw);
+    })();
+    $("#rec").textContent = "● REC  접속자: 알 수 없음";
+    beep(1000, .15); await sleep(2300); run = false;
+  }
+
+  /* ---- 화면 붕괴 ---- */
+  async function meltdown() {
+    closeApps();
+    $("#home").classList.add("shake");
+    for (let i = 0; i < 4; i++) { setBatt(rnd(5, 95), true); beep(rnd(150, 900), .08, .05); vibe(60); await sleep(180); }
+    phone.classList.add("glitch"); await sleep(1000);
+    $("#notes").innerHTML = "";
+    await note("⚠ 시스템 오류", "치명적 오류: 커널 접근 거부", true);
+    await sleep(800);
+    phone.style.transition = "opacity .15s"; phone.style.opacity = 0; await sleep(500); phone.style.opacity = 1;
+    $("#home").classList.remove("shake"); setBatt(3, true);
+  }
+
+  /* ---- 해커 터미널 ---- */
+  const term = $("#term"), hexEl = $("#hex"), barsEl = $("#bars"), cmd = $("#cmd");
+  const cv = $("#rain"), cx = cv.getContext("2d");
+  let cols, drops, rainTimer;
+  function sizeRain() { cv.width = phone.clientWidth; cv.height = phone.clientHeight; cols = Math.floor(cv.width / 14); drops = Array.from({length: cols}, () => rnd(-50, 0)); }
+  const glyphs = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789ABCDEF<>/\\|";
+  function startRain() {
+    sizeRain();
+    rainTimer = setInterval(() => {
+      cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.fillStyle = "#0f0"; cx.font = "14px monospace";
+      for (let i = 0; i < cols; i++) {
+        cx.fillText(glyphs[rnd(0, glyphs.length - 1)], i * 14, drops[i] * 14);
+        if (drops[i] * 14 > cv.height && Math.random() > .975) drops[i] = 0; drops[i]++;
+      }
+    }, 50);
+    setInterval(() => { hexEl.textContent = Array.from({length: 7}, () => `0x${hx(2)}${hx(2)} ${hx(4)} ${hx(4)}`).join("\n"); }, 120);
+    setInterval(() => { $("#netstat").textContent = `↑${rnd(100,999)}KB/s`; }, 700);
+  }
+  function line(t, cls = "") { const d = document.createElement("div"); d.className = "l " + cls; d.textContent = t; term.appendChild(d); while (term.children.length > 40) term.firstChild.remove(); return d; }
+  async function type(t, cls = "", sp = 12) { const d = line("", cls); for (const ch of t) { d.textContent += ch; await sleep(sp + rnd(0, 8)); } }
+  async function typeCmd(t) { cmd.textContent = "root@target:~# "; for (const ch of t) { cmd.textContent += ch; await sleep(14 + rnd(0, 16)); } await sleep(200); line("root@target:~# " + t, "dim"); cmd.textContent = "root@target:~# "; }
+  async function flood(n, g, cls = "dim", ms = 22) { for (let i = 0; i < n; i++) { line(g(i), cls); await sleep(ms + rnd(0, ms)); } }
+  async function progress(label, ms = 1500) {
+    const w = document.createElement("div"); w.className = "bar"; w.innerHTML = `<span>${label} <em>0%</em></span><i><b></b></i>`;
+    barsEl.appendChild(w); while (barsEl.children.length > 5) barsEl.firstChild.remove();
+    const b = w.querySelector("b"), e = w.querySelector("em"); let p = 0;
+    while (p < 100) { p = Math.min(100, p + rnd(1, 9)); b.style.width = p + "%"; e.textContent = p + "%"; await sleep(ms / 20 + rnd(0, 35)); }
+  }
+
+  startRain();
+
+  async function hackScene() {
+    const t = ip();
+    await typeCmd("nmap -sS --script vuln " + t);
+    await flood(5, () => `open ${pick([22,80,443,5555,8080,62078,9001])}/tcp on ${t}`, "ok", 40);
+    await progress("PORT SCAN", 700); beep(660);
+    await typeCmd("./exploit --cve CVE-2026-" + rnd(1000, 9999));
+    await flood(6, () => `[+] heap spray @ 0x${hx(4)} ${hx(8)}`, "dim", 22);
+    await type("[!] Privilege escalation SUCCESS", "ok");
+    await progress("ROOT ESCALATION", 800); beep(990); vibe(80);
+    await typeCmd("sysinfo --remote");
+    await type("DEVICE : " + (navigator.platform || "unknown"), "ok");
+    await type("SCREEN : " + screen.width + "x" + screen.height + "  LANG: " + navigator.language, "ok");
+    await type("MAC    : " + mac(), "ok");
+    await typeCmd("access --camera --mic --gps");
+    await type("[+] Camera ... STREAM OPEN", "ok");
+    await type("[+] Mic ...... RECORDING", "ok");
+    await progress("TAKEOVER", 800); beep(1200); vibe([60, 40, 60]);
+    await type("[!!] DEVICE CONTROL: GRANTED", "err");
+    await sleep(500);
+    phone.classList.add("glitch"); await sleep(700); phone.classList.remove("glitch");
+    $("#hack").classList.remove("on");
+  }
+
+  async function finale() {
+    $("#hack").classList.add("on"); document.body.classList.add("alarm");
+    phone.classList.add("glitch"); vibe([200, 100, 200, 100, 400]);
+    const cnt = $("#count"); cnt.style.display = "block";
+    for (let s = 5; s > 0 && alive; s--) { cnt.textContent = "WIPE IN 00:0" + s; beep(300 + (5 - s) * 100, .25, .08); vibe(120); line("!!! DEVICE COMPROMISED !!! " + hx(6).toUpperCase(), "err"); await sleep(1000); }
+    reveal();
+  }
+
+  function reveal() {
+    alive = false; document.body.classList.remove("alarm");
+    $("#end").style.display = "flex";
+    $("#endBig").textContent = "😂 장난이야 ㅋㅋㅋ";
+    $("#endSub").innerHTML = "진짜 해킹 아님.<br>그냥 화면 연출이고<br>폰 아무것도 안 건드렸고 어디로도 안 보냈어.";
+    const b = document.createElement("button"); b.textContent = "다시"; b.onclick = () => location.reload();
+    $("#endSub").after(b);
+  }
+
+  /* ---- 전체 흐름 ---- */
+  async function run() {
+    await hackScene();
+    if (!alive) return;
+    await sleep(500);
+    await note("보안", "알 수 없는 기기가 연결되었습니다");
+    await sleep(1800);
+    await note("시스템", "배터리 온도가 비정상적으로 높습니다", true);
+    await sleep(1500);
+    phone.classList.add("glitch"); await sleep(1000); phone.classList.remove("glitch");
+    if (!alive) return; await settingsScene();
+    if (!alive) return; closeApps(); await sleep(400);
+    await note("⚠ 경고", "원격 관리자가 활성화되었습니다", true);
+    if (!alive) return; await msgScene();
+    if (!alive) return; await galScene();
+    if (!alive) return; await camScene();
+    if (!alive) return; await meltdown();
+    if (!alive) return; await finale();
+  }
+
+  $("#go").addEventListener("click", async () => {
+    $("#start").style.display = "none";
+    try { await document.documentElement.requestFullscreen(); } catch (_) {}
+    beep(440, .08); vibe(40); run();
+  });
+
+  /* 비상 종료: 왼쪽 위 모서리 5번 탭 */
+  let taps = 0, tt;
+  addEventListener("pointerdown", e => {
+    const r = phone.getBoundingClientRect();
+    if (e.clientX - r.left < 60 && e.clientY - r.top < 60) {
+      taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 1500);
+      if (taps >= 5) reveal();
+    }
+  });
+})();
+</script>
+</body>
+</html>
